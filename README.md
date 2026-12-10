@@ -111,17 +111,9 @@ bundle includes open-source components that keep their own licences.
 
 ## Verification
 
-Every published APK lists its SHA-256. To check a download on a computer:
-
-```
-sha256sum DarkCode-Infinite-v3.8.28.apk
-```
-
-The result must match the value published with the release. On Windows:
-
-```powershell
-Get-FileHash .\DarkCode-Infinite-v3.8.28.apk -Algorithm SHA256
-```
+Every published APK lists its SHA-256 next to the download. Compute the hash of the file you
+received with the checksum tool of your system and compare the two strings. A single different
+character means the file was not the one published here.
 
 ---
 
