@@ -1,0 +1,18 @@
+# APKs y binarios no van al repo: se publican como assets de release
+dist/*.apk
+dist/*.zip
+*.apk
+*.zip
+*.so
+*.dex
+
+# herramientas
+.gradle/
+build/
+target/
+*.iml
+.idea/
+
+# sistema
+.DS_Store
+Thumbs.db
