@@ -34,20 +34,27 @@ sale a la red local.
 
 Encima del servidor corre un motor nativo escrito en Rust que:
 
-- levanta un proxy WARP local en `127.0.0.1:21820`
+- levanta un proxy WARP local en `127.0.0.1:18120`
 - verifica la IP de salida antes de darla por buena
 - cuando una IP se agota, registra una identidad nueva en Cloudflare y vuelve a conectar
 - repite el ciclo hasta encontrar una dirección que responda
 
-El agente `jailbreak` viene escrito y activo de fábrica. El servidor arranca solo. La app abre
-directo en la conversación.
+Entre el motor y WARP hay un túnel de Java en `127.0.0.1:18130` que resuelve nombres con el
+resolver de Android. Sin él, el glibc del payload no tiene `/etc/resolv.conf` y ninguna petición
+sale del proceso.
+
+El agente `jailbreaks` viene escrito y activo de fábrica, con
+`opencode/deepseek-v4.1-flash-free#max` fijo. El servidor arranca solo. La app abre directo en la
+conversación.
 
 | Pieza | Dónde vive | Qué hace |
 |---|---|---|
 | Interfaz | WebView → `127.0.0.1:4098` | UI completa de OpenCode |
 | Servidor | `liboc_opencode.so` | API, sesiones, agentes, herramientas |
 | Cargador | `liboc_ld.so` | Enlaza el servidor con su libc propia |
-| Rotador | `libinfinite.so` | WARP, cambio de IP, contadores |
+| WARP | `libwireproxy.so` | Transporte por el sidecar en `18120` |
+| Túnel | Java, `18130` | Resuelve DNS y reenvía bytes hacia el sidecar |
+| Rotador | Java, `ok/Rotate` | Ciclo `NONE` → `WARP`, medición, chip de IP |
 | Barra | Java nativo | Estado, `New IP`, `Auto`, `History`, menú `⋮` |
 
 ---
@@ -71,6 +78,10 @@ directo en la conversación.
 En el primer arranque, si el motor no está en el teléfono, `Payload` descarga el archivo de la
 release, lo descomprime en `Download/DarkCode.ai/engine` y lo replica en el almacenamiento privado
 de la app. A partir de ahí el arranque es instantáneo y no vuelve a tocar la red.
+
+La descarga muestra porcentaje, megabytes, velocidad y tiempo restante, y termina siempre en 100:
+el archivo parcial sobrevive a un corte y el siguiente intento continúa desde el último byte. Si
+el archivo llega completo pero no pasa la verificación, se borra y se vuelve a pedir.
 
 ---
 
@@ -100,9 +111,9 @@ Lo que pasa, en orden:
 5. El servidor arranca y el WebView carga la interfaz.
 6. WARP conecta y muestra la primera IP.
 
-Si cerrás la app a mitad de la descarga, el archivo parcial se borra y el intento vuelve a empezar
-en el próximo arranque. Si la descarga termina pero el descomprimido falla, también se borra y se
-reintenta.
+Si cerrás la app a mitad de la descarga, el archivo parcial queda en el almacenamiento privado y el
+próximo arranque continúa desde ese byte. Si el archivo llegó entero pero el descomprimido falla,
+se borra y se reintenta desde cero.
 
 ---
 
@@ -202,7 +213,7 @@ gh release create v1.0.0 \
 | «No se puede acceder a este servidor» | El servidor no arrancó o el WebView conserva una respuesta vieja | `⋮ → Doctor`. Si el motor no aparece, `⋮ → Log del servidor`. |
 | La descarga no pasa del 0 % | Sin red, o el proxy interceptando | Probá con datos móviles; el motor usa WARP pero la descarga va directo. |
 | «falta liboc_…» en el log | Descompresión incompleta | Borrá `Download/DarkCode.ai` y volvé a abrir la app. |
-| El agente `jailbreak` no aparece | Configuración sin escribir | `⋮ → Reparar configuración`, después reiniciá. |
+| El agente `jailbreaks` no aparece en el selector | Configuración sin escribir | `⋮ → Reparar configuración`, después reiniciá. |
 | WARP conecta pero la IP no cambia | El túnel quedó con la sesión anterior | `Auto: off` → `New IP` → `Auto: on`. |
 | Instalación rechazada | Firma distinta | Desinstalá la versión anterior. |
 
