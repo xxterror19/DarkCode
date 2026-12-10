@@ -36,7 +36,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 ## Requirements
 
 - An arm64 Android device running Android 7.0 (API 24) or newer.
-- About 400 MB of free space for the engine and its working files.
+- About 500 MB of free space for the engine and its working files.
 - Permission to install applications from your browser or file manager.
 - Storage access on first launch, so the engine can unpack its files.
 
@@ -88,8 +88,8 @@ uninstall, and that build will refuse to start by design.
 
 ## Security and licence
 
-DarkCode Infinite is proprietary software, distributed under the licence included in the
-application and reproduced here in `LICENSE.txt` terms inside the app (**Menu → Licence**).
+DarkCode Infinite is proprietary software, distributed under the licence shown inside the
+application under **Menu → Licence**.
 
 What the build does to protect itself and you:
 
