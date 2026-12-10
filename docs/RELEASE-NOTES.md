@@ -1,55 +1,37 @@
-# DarkCode Infinite 3.8.6
+# DarkCode Infinite 3.8.13
 
-## Qué es nuevo
+## Lo que se corrigio
 
-Instalación limpia probada de punta a punta en un Galaxy A30s (Android 11) y en un OPPO A54
-(Android 10). La interfaz carga, el agente responde y WARP entrega la primera dirección.
+### El agente ya responde en cualquier telefono
 
-### El servidor arranca sin `shouldInterceptRequest`
+El motor (`liboc_opencode.so`) corre bajo el glibc que viaja en el payload, y ese libc lee
+`/etc/resolv.conf`. En Android ese archivo no existe, asi que `getaddrinfo` devolvia
+`EAI_AGAIN` para cada hostname y ninguna peticion salia del proceso. El chat se quedaba con la
+fila del usuario y un indicador girando para siempre.
 
-La versión anterior firmaba las peticiones del WebView reescribiendo la respuesta desde
-`shouldInterceptRequest`. Ese camino tiene que bufferear el cuerpo completo antes de devolverlo, y
-el flujo de eventos del servidor nunca termina: el hilo del interceptor quedaba tomado para
-siempre y la página dejaba de cargar cualquier cosa.
+Ahora la app levanta un tunel propio en `127.0.0.1:18130` que resuelve con el resolver de
+Android y reenvia bytes. El motor siempre apunta ahi.
 
-Ahora el WebView dialoga con un proxy de loopback (`ok/Proxy`) que reenvía byte a byte e inyecta
-la credencial, y el servidor escucha dos puertos más arriba:
+### La IP rota de verdad, y se ve
 
-```
-127.0.0.1:4098   proxy   (lo que ve la página)
-127.0.0.1:4100   server
-```
+`libwireproxy.so` ahora viaja dentro del APK en `lib/arm64-v8a`. Antes no estaba y el tunel
+nativo se negaba a arrancar con *"the built-in tunnel is missing from this build"*.
 
-Los upgrades a WebSocket pasan por el mismo camino.
+El tunel local intenta salir por WARP en **cada conexion**, no al arrancar: la ruta sube unos
+segundos despues del boot y cambia en cada rotacion, mientras que el entorno del motor se
+escribe una sola vez.
 
-### Motor descargable
+El boton **New IP** lo maneja la app, no el nativo. El nativo reinicia el tunel y despues lo
+derriba cuando su propia comprobacion falla, y esa comprobacion depende de `curl`, que no
+existe en `/system/bin`. Ahora el ciclo es `NONE` -> `WARP`, la medicion se hace en Java por el
+sidecar y la direccion medida se escribe en el chip.
 
-El APK pesa 4 MB. En el primer arranque baja `darkcode-engine-arm64.zip` (141 MB) desde esta
-release, lo descomprime en `Download/DarkCode.ai/engine` y lo replica en el almacenamiento privado,
-que es el único lugar ejecutable.
+### curl
 
-### Arranque desde almacenamiento privado
+Se instala un sustituto en `files/engine/bin/curl`: pide `http://api.ipify.org` por el proxy con
+`nc` y devuelve el cuerpo, que es una direccion. Sin TLS, sin dependencias.
 
-Desde Android 10 SELinux marca el directorio de datos de la app como `execute_no_trans`. Con
-`targetSdk 28` el `exec` está permitido y además `Download` vuelve al modo legacy, sin scoped
-storage. Es una decisión deliberada: sin ella el motor no arranca, con o sin permisos.
+## Verificado
 
-### Permisos
-
-`WRITE_EXTERNAL_STORAGE` ya no lleva `maxSdkVersion="28"`. En Android 10 el permiso no existía y
-toda escritura en `Download` fallaba con `EACCES`.
-
-## Instalación
-
-1. Instalá `DarkCode-Infinite-v3.8.6.apk`.
-2. Abrí la app y aceptá el permiso de archivos.
-3. Esperá la barra de progreso (≈141 MB).
-4. Listo: la interfaz carga y WARP conecta.
-
-## Verificación
-
-`⋮ → Doctor` debe mostrar `engine: 2.4.5` y `jailbreak: OK`.
-
-## Requisitos
-
-Android 7.0+, `arm64-v8a`, 600 MB libres.
+- Galaxy A30s (Android 11): agente responde, trafico por WARP, rotacion devuelve una direccion nueva.
+- Huawei GFY-LX3 (Android 14): instalacion y arranque.
