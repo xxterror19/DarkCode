@@ -9,7 +9,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.29 |
+| Version | 3.8.30 |
 | Size | 8.2 MB |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
@@ -44,7 +44,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 
 ## Installation
 
-1. Download `DarkCode-Infinite-v3.8.29.apk` from the [latest release](../../releases/latest).
+1. Download `DarkCode-Infinite-v3.8.30.apk` from the [latest release](../../releases/latest).
 2. Open the file and allow installation from unknown sources when Android asks.
 3. Launch **DarkCode Infinite** and grant storage access on the first screen.
 4. Wait for the first-run download to reach 100 %. It resumes where it stopped if the connection
