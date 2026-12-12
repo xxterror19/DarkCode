@@ -3,227 +3,212 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>DarkCode Infinite 3.8.40</title>
-<meta name="description" content="DarkCode Infinite — a light Android shell for the OpenCode engine. 8.1 MB APK, engine downloads on first start.">
-<meta name="theme-color" content="#0b0c0e">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M18 20h12a12 12 0 0 1 0 24H18z' fill='%23e8e6e1'/%3E%3Ccircle cx='45' cy='32' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
-<style>
-  :root {
-    --bg: #0b0c0e;
-    --panel: #121418;
-    --panel-2: #16191e;
-    --line: #23262c;
-    --ink: #e8e6e1;
-    --dim: #8a8f98;
-    --dimmer: #5d636d;
-    --hot: #ff5a36;
-    --ok: #5ad19a;
-    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
-  }
-  * { box-sizing: border-box; }
-  html { -webkit-text-size-adjust: 100%; }
-  body {
-    margin: 0;
-    background:
-      radial-gradient(900px 520px at 50% -220px, rgba(255,90,54,.10), transparent 70%),
-      var(--bg);
-    color: var(--ink);
-    font-family: var(--mono);
-    font-size: 15px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
-  }
-  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 22px 90px; }
-
-  .brand { display: flex; align-items: center; gap: 14px; }
-  .glyph {
-    width: 46px; height: 46px; border-radius: 12px; flex: none;
-    background: var(--panel-2); border: 1px solid var(--line);
-    display: grid; place-items: center; font-weight: 700; font-size: 19px; color: var(--ink);
-  }
-  .glyph span { color: var(--hot); }
-  h1 { font-size: 20px; margin: 0; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
-  .sub { margin: 2px 0 0; color: var(--dim); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
-
-  .hero { margin-top: 46px; }
-  .tag {
-    display: inline-flex; align-items: center; gap: 8px;
-    border: 1px solid var(--line); background: var(--panel);
-    border-radius: 999px; padding: 5px 12px; font-size: 11px;
-    letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
-  }
-  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px rgba(90,209,154,.7); }
-  h2 {
-    margin: 20px 0 10px; font-size: clamp(28px, 6vw, 44px); line-height: 1.12;
-    letter-spacing: -.02em; font-weight: 700;
-  }
-  h2 em { font-style: normal; color: var(--hot); }
-  .lede { margin: 0; max-width: 60ch; color: var(--dim); }
-
-  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
-  .btn {
-    display: inline-flex; align-items: center; gap: 10px;
-    padding: 13px 22px; border-radius: 11px; text-decoration: none;
-    font-family: var(--mono); font-size: 14px; font-weight: 600;
-    background: var(--hot); color: #111; border: 1px solid #ff6a48;
-    transition: transform .12s ease, filter .12s ease;
-  }
-  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  .btn.ghost:hover { border-color: #3a3e46; }
-  .meta { margin-top: 16px; color: var(--dimmer); font-size: 12px; }
-  .meta b { color: var(--dim); font-weight: 600; }
-
-  .scan {
-    display: flex; align-items: center; gap: 18px;
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 12px; padding: 16px;
-  }
-  .scan img {
-    width: 148px; height: 148px; flex: none;
-    border-radius: 8px; image-rendering: pixelated;
-  }
-  .scan p { margin: 0; color: var(--dim); font-size: 13px; }
-  .scan .scan-t { color: var(--ink); font-size: 14px; margin-bottom: 6px; }
-  @media (max-width: 520px) {
-    .scan { flex-direction: column; align-items: flex-start; }
-  }
-
-  section { margin-top: 54px; }
-  h3 {
-    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
-    color: var(--dimmer); margin: 0 0 14px; font-weight: 600;
-  }
-
-  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
-  .card {
-    background: var(--panel); border: 1px solid var(--line);
-    border-radius: 12px; padding: 16px 16px 15px;
-  }
-  .card .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dimmer); }
-  .card .v { margin-top: 6px; font-size: 14px; word-break: break-word; }
-
-  ol { margin: 0; padding-left: 20px; color: var(--dim); }
-  ol li { margin-bottom: 9px; }
-  ol li b { color: var(--ink); font-weight: 600; }
-
-  .sha {
-    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
-    padding: 12px 14px; font-size: 12.5px; color: var(--dim);
-    word-break: break-all; line-height: 1.5;
-  }
-  .sha b { color: var(--ink); font-weight: 600; }
-
-  table { width: 100%; border-collapse: collapse; font-size: 13px; }
-  th, td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); }
-  th { color: var(--dimmer); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
-  td { color: var(--dim); }
-  td:first-child { color: var(--ink); }
-
-  footer {
-    margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line);
-    color: var(--dimmer); font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px 22px;
-    justify-content: space-between;
-  }
-  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px dotted #3a3e46; }
-  footer a:hover { color: var(--ink); }
-</style>
+<title>DarkCode Infinite - a coding agent that runs on your phone</title>
+<meta name="description" content="An 8 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
+<meta name="theme-color" content="#07090c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="DarkCode Infinite">
+<meta property="og:description" content="A complete coding agent that runs on your phone. 8 MB on disk, engine arrives after install.">
+<meta property="og:url" content="https://xxterror19.github.io/DarkCode/">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M18 18h12c9 0 16 6 16 14s-7 14-16 14H18V18zm10 8v12h2c5 0 8-2 8-6s-3-6-8-6h-2z' fill='%234ade9b'/%3E%3C/svg%3E">
+<link rel="stylesheet" href="styles.css">
 </head>
 <body>
-<div class="wrap">
 
-  <div class="brand">
-    <div class="glyph">D<span>.</span></div>
-    <div>
-      <h1>DarkCode Infinite</h1>
-      <p class="sub">android shell · opencode engine</p>
-    </div>
+<header class="top">
+  <div class="wrap top-in">
+    <a class="mark" href="#top">
+      <span class="mark-d">D</span>
+      <span class="mark-t">DarkCode</span>
+    </a>
+    <nav class="nav" aria-label="Sections">
+      <a href="#download">Download</a>
+      <a href="#features">Features</a>
+      <a href="#install">Install</a>
+      <a href="#verify">Verify</a>
+      <a href="#changelog">Changelog</a>
+      <a class="nav-out" href="https://github.com/xxterror19/DarkCode" rel="noopener">GitHub</a>
+    </nav>
   </div>
+</header>
 
-  <div class="hero">
-    <span class="tag"><span class="dot"></span>3.8.40 · build 145 · stable</span>
-    <h2>Eight megabytes on disk.<br>The engine arrives <em>after</em>.</h2>
-    <p class="lede">
-      The APK carries the shell and nothing else. On first start it downloads the arm64 engine,
-      shows a real percentage, and then opens straight into a conversation. No terminal, no
-      manual setup, no fifteen-megabyte payload baked into the package.
-    </p>
+<main id="top">
 
-    <div class="cta">
-      <a class="btn" href="https://github.com/xxterror19/DarkCode/releases/download/v3.8.40/DarkCode-Infinite-v3.8.40.apk" download>Download APK</a>
-      <a class="btn ghost" href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.40">Release notes</a>
+  <section class="hero">
+    <div class="wrap hero-in">
+      <p class="badge"><span class="pulse"></span>3.8.40 &middot; build 145 &middot; stable</p>
+      <h1>A coding agent that runs<br><em>on your phone.</em></h1>
+      <p class="lede">
+        DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
+        on first start it pulls the arm64 engine into private storage, verifies every file, and opens
+        straight into a conversation.
+      </p>
+
+      <div class="cta">
+        <a class="btn btn-main" href="dl/DarkCode-Infinite.apk" download>
+          Download APK
+          <span class="btn-meta">8.1 MB</span>
+        </a>
+        <a class="btn btn-ghost" href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.40" rel="noopener">
+          Release notes
+        </a>
+      </div>
+
+      <ul class="facts">
+        <li><b>8,148,581</b> bytes</li>
+        <li>Android 7.0+</li>
+        <li>arm64-v8a</li>
+        <li>signed v1+v2+v3</li>
+      </ul>
+
+      <div class="direct">
+        <span class="direct-k">Direct link</span>
+        <code id="direct-url">https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk</code>
+        <button class="copy" type="button" data-copy="https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk">Copy</button>
+      </div>
     </div>
-    <p class="meta">
-      <b>8,148,581 bytes</b> · Android 8.0+ · arm64-v8a · signed v1+v2+v3
-    </p>
-  </div>
+  </section>
 
-  <section>
-    <h3>Share</h3>
-    <div class="scan">
-      <img src="qr.png" alt="QR code pointing at the 3.8.40 APK" width="148" height="148">
+  <section id="download" class="band">
+    <div class="wrap two">
       <div>
-        <p class="scan-t">Scan it, install it, pass it on.</p>
-        <p class="scan-s">The code opens the APK download straight away, so the file can move to
-          another phone without anyone typing a URL. Same file, same signature, same checksum.</p>
+        <h2>Download</h2>
+        <p>
+          One file, served from this page. No redirect chain, no login, no mirror. The same build is
+          attached to the release on GitHub if you prefer a second source.
+        </p>
+        <div class="links">
+          <a class="btn btn-main" href="dl/DarkCode-Infinite.apk" download>Download 3.8.40</a>
+          <a class="btn btn-ghost" href="https://github.com/xxterror19/DarkCode/releases/download/v3.8.40/DarkCode-Infinite-v3.8.40.apk" rel="noopener">GitHub mirror</a>
+        </div>
+        <table class="spec">
+          <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
+          <tr><th>Size</th><td>8,148,581 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">a0ac346f0bb0ed42eff2aa189d05918d7f5240baef94ce0b9091564fb8734d84</code></td></tr>
+          <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
+        </table>
+      </div>
+      <aside class="scan">
+        <img src="qr.png" width="164" height="164" alt="QR code pointing at the DarkCode Infinite APK download">
+        <p class="scan-t">Scan, install, pass it on.</p>
+        <p class="scan-s">
+          The code opens the APK straight away, so the file can move from phone to phone without
+          anyone typing a URL.
+        </p>
+      </aside>
+    </div>
+  </section>
+
+  <section id="features" class="band alt">
+    <div class="wrap">
+      <h2>What it does</h2>
+      <div class="grid">
+        <article class="card">
+          <h3>Engine on the device</h3>
+          <p>Downloaded once, unpacked into app-private storage, started inside the sandbox. Nothing on the app listens on your network.</p>
+        </article>
+        <article class="card">
+          <h3>Address rotation</h3>
+          <p>When a free tier runs dry the app takes a new outbound address and measures it before handing it to the engine. The address in use is always on screen.</p>
+        </article>
+        <article class="card">
+          <h3>Dead route marked</h3>
+          <p>A route that stops answering is flagged <b class="hot">death</b> next to the chip, and so is a connection that was cut mid-turn. No silent fallback to the plain address.</p>
+        </article>
+        <article class="card">
+          <h3>History that adds up</h3>
+          <p>One row per rotation, one press to clear the list. Addresses that belong to the phone itself are rejected instead of being counted as rotations.</p>
+        </article>
+        <article class="card">
+          <h3>No account</h3>
+          <p>The bundled agent is bound to a free model and selected on first launch. Change model at any time without losing the conversation.</p>
+        </article>
+        <article class="card">
+          <h3>No telemetry</h3>
+          <p>No analytics, no crash reporting, no advertising SDK. The build checks its own signing certificate on every launch.</p>
+        </article>
       </div>
     </div>
   </section>
 
-  <section>
-    <h3>Checksum</h3>
-    <div class="sha"><b>SHA-256</b><br>a0ac346f0bb0ed42eff2aa189d05918d7f5240baef94ce0b9091564fb8734d84</div>
-  </section>
-
-  <section>
-    <h3>Install</h3>
-    <ol>
-      <li><b>Allow the install.</b> Android will ask once: Settings → Apps → Special access → Install unknown apps → your browser.</li>
-      <li><b>Open the APK.</b> To update an existing copy, install over it — conversations and settings survive.</li>
-      <li><b>Wait for the engine.</b> First start downloads the payload into app-private storage. It takes a minute on mobile data.</li>
-      <li><b>Type.</b> The app opens on a <b>DarkCode</b> conversation in <b>Download</b> with the <b>jailbreaks</b> agent already picked.</li>
-    </ol>
-  </section>
-
-  <section>
-    <h3>In this build</h3>
-    <div class="grid">
-      <div class="card">
-        <div class="k">Conversations</div>
-        <div class="v">A reply that arrives slowly is no longer cut: the route waits for the turn to finish before it rotates.</div>
-      </div>
-      <div class="card">
-        <div class="k">Tunnel</div>
-        <div class="v">A route that dies is marked <b>death</b> next to the chip, and a cut connection counts as a dead route.</div>
-      </div>
-      <div class="card">
-        <div class="k">Storage</div>
-        <div class="v">Addresses that belong to the phone itself are rejected, so the list only ever holds real rotations.</div>
-      </div>
-      <div class="card">
-        <div class="k">Rotation</div>
-        <div class="v"><b>New IP</b> asks for a fresh address without dropping the route, and <b>History</b> now has a <b>Limpiar</b> button.</div>
-      </div>
+  <section id="install" class="band">
+    <div class="wrap narrow">
+      <h2>Install</h2>
+      <ol class="steps">
+        <li>
+          <h3>Allow the install</h3>
+          <p>Android asks once: <b>Settings &rarr; Apps &rarr; Special access &rarr; Install unknown apps &rarr; your browser</b>.</p>
+        </li>
+        <li>
+          <h3>Open the file</h3>
+          <p>Installing over an existing copy keeps conversations, settings and the downloaded engine. The signing key never changes.</p>
+        </li>
+        <li>
+          <h3>Wait for the engine</h3>
+          <p>First start downloads the payload and shows a real percentage. It resumes from the last byte if the connection drops.</p>
+        </li>
+        <li>
+          <h3>Start typing</h3>
+          <p>The workspace opens on a <b>DarkCode</b> conversation with the <b>jailbreaks</b> agent already selected.</p>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section>
-    <h3>Build</h3>
-    <table>
-      <tr><th>Field</th><th>Value</th></tr>
-      <tr><td>Package</td><td>com.morgan.infinite</td></tr>
-      <tr><td>Version</td><td>3.8.40 (145)</td></tr>
-      <tr><td>Engine</td><td>downloaded on first start, arm64-v8a</td></tr>
-      <tr><td>Signature</td><td>SHA-256 51b364ac…44b995</td></tr>
-      <tr><td>Min SDK</td><td>26 · Android 8.0</td></tr>
-    </table>
+  <section id="verify" class="band alt">
+    <div class="wrap narrow">
+      <h2>Verify the file</h2>
+      <p class="muted">
+        Drop the APK you received below. The hash is computed in this browser and never leaves the
+        page, so it works offline once the page has loaded.
+      </p>
+
+      <div class="drop" id="drop" tabindex="0" role="button" aria-label="Choose or drop an APK to hash">
+        <input type="file" id="file" accept=".apk,application/vnd.android.package-archive" hidden>
+        <p class="drop-t">Choose the APK or drop it here</p>
+        <p class="drop-s">SHA-256, computed locally</p>
+      </div>
+
+      <div class="result" id="result" hidden>
+        <p class="result-k" id="result-k">Computed</p>
+        <code class="result-h" id="result-h"></code>
+        <p class="result-v" id="result-v"></p>
+      </div>
+
+      <p class="expected">
+        Expected <code>a0ac346f0bb0ed42eff2aa189d05918d7f5240baef94ce0b9091564fb8734d84</code>
+        <button class="copy" type="button" data-copy="a0ac346f0bb0ed42eff2aa189d05918d7f5240baef94ce0b9091564fb8734d84">Copy</button>
+      </p>
+    </div>
   </section>
 
-  <footer>
-    <span>DarkCode Infinite · 3.8.40</span>
-    <span><a href="https://github.com/xxterror19/DarkCode/releases">All releases</a></span>
-  </footer>
+  <section id="changelog" class="band">
+    <div class="wrap narrow">
+      <h2>3.8.40</h2>
+      <ul class="log">
+        <li><b>A turn survives a route change.</b> The route is no longer re-armed while the engine is working, so an answer cannot be cut by a rotation underneath it.</li>
+        <li><b>New IP waits.</b> Pressing it mid-turn shows a notice and rotates when the engine goes quiet.</li>
+        <li><b>The phone's own address is rejected.</b> Measurements that match a local interface, exactly or by <code>/64</code>, are dropped instead of being stored as WARP rotations.</li>
+        <li><b>History: clean list.</b> Existing junk rows are scrubbed, repeats removed, and a <b>Limpiar</b> button clears the rest.</li>
+        <li><b>death covers cut connections.</b> A socket closed mid-transfer marks the route as dead, not only a refused dial.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.40" rel="noopener">3.8.40 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+    </div>
+  </section>
 
-</div>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot-in">
+    <span>DarkCode Infinite &middot; 3.8.40 (145)</span>
+    <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
+    <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
+  </div>
+</footer>
+
+<script src="app.js" defer></script>
 </body>
 </html>
