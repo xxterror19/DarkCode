@@ -11,7 +11,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.40 |
+| Version | 3.8.41 |
 | Size | 8.2 MB |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
@@ -85,6 +85,32 @@ served.
 Every release publishes a new APK. Installing it over the previous version keeps your data,
 because the signing identity never changes. Only a build signed with a different key requires an
 uninstall, and that build will refuse to start by design.
+
+---
+
+## Tracking upstream
+
+The engine this app carries is built from [OpenCode Infinite](https://gitlab.com/jekooo/opencode-infinite),
+which is where the route, the tunnel and the free-lane behaviour actually live. The tree moves on
+its own schedule, so the baseline is recorded and checked instead of remembered:
+
+```powershell
+.\tools\upstream.ps1            # compare with docs/upstream.json, exit 2 when something moved
+.\tools\upstream.ps1 -Record    # accept the current upstream state as the new baseline
+```
+
+`docs/upstream.json` holds the commit, the release tag and the moment it was taken. The check runs
+every three days and reports one line, not a diff. What it exists to catch, in this order:
+
+| File | Why it matters here |
+|---|---|
+| `engine/warp.rs` | endpoint pool, registration order, `warpStable` defaults |
+| `engine/mod.rs` | `new_ip`, `rotate_until_answer`, the saved settings keys |
+| `warp_direct.rs` | how the tunnel is started, stopped and rotated |
+| `engine/net.rs` | the gate, socket options, timeouts |
+
+When it moves: read the diff of those four first, rebuild with
+`build.ps1 -Version <next> -Code <next>`, publish, then re-record the baseline.
 
 ---
 
