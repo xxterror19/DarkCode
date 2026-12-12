@@ -15,6 +15,8 @@
 </head>
 <body>
 
+<canvas id="rain" class="rain" aria-hidden="true"></canvas>
+
 <header class="top">
   <div class="wrap top-in">
     <a class="mark" href="#top">
@@ -44,14 +46,18 @@
         straight into a conversation.
       </p>
 
-      <div class="cta">
-        <a class="btn btn-main" href="dl/DarkCode-Infinite.apk" download>
+      <div class="dl-box">
+        <button class="btn btn-main" type="button" data-download>
           Download APK
           <span class="btn-meta">8.1 MB</span>
-        </a>
+        </button>
         <a class="btn btn-ghost" href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.40" rel="noopener">
           Release notes
         </a>
+        <div class="dl" hidden>
+          <div class="dl-bar"><i></i></div>
+          <span class="dl-note">0%</span>
+        </div>
       </div>
 
       <ul class="facts">
@@ -60,12 +66,6 @@
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
       </ul>
-
-      <div class="direct">
-        <span class="direct-k">Direct link</span>
-        <code id="direct-url">https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk</code>
-        <button class="copy" type="button" data-copy="https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk">Copy</button>
-      </div>
     </div>
   </section>
 
@@ -74,12 +74,16 @@
       <div>
         <h2>Download</h2>
         <p>
-          One file, served from this page. No redirect chain, no login, no mirror. The same build is
-          attached to the release on GitHub if you prefer a second source.
+          One file, served from this page. The button streams the package and fills the bar with
+          the real byte count; when it reaches 100 % the file is handed to Android.
         </p>
-        <div class="links">
-          <a class="btn btn-main" href="dl/DarkCode-Infinite.apk" download>Download 3.8.40</a>
+        <div class="dl-box">
+          <button class="btn btn-main" type="button" data-download>Download 3.8.40</button>
           <a class="btn btn-ghost" href="https://github.com/xxterror19/DarkCode/releases/download/v3.8.40/DarkCode-Infinite-v3.8.40.apk" rel="noopener">GitHub mirror</a>
+          <div class="dl" hidden>
+            <div class="dl-bar"><i></i></div>
+            <span class="dl-note">0%</span>
+          </div>
         </div>
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
