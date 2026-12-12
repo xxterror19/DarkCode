@@ -74,6 +74,21 @@
   .meta { margin-top: 16px; color: var(--dimmer); font-size: 12px; }
   .meta b { color: var(--dim); font-weight: 600; }
 
+  .scan {
+    display: flex; align-items: center; gap: 18px;
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px;
+  }
+  .scan img {
+    width: 148px; height: 148px; flex: none;
+    border-radius: 8px; image-rendering: pixelated;
+  }
+  .scan p { margin: 0; color: var(--dim); font-size: 13px; }
+  .scan .scan-t { color: var(--ink); font-size: 14px; margin-bottom: 6px; }
+  @media (max-width: 520px) {
+    .scan { flex-direction: column; align-items: flex-start; }
+  }
+
   section { margin-top: 54px; }
   h3 {
     font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
@@ -142,6 +157,18 @@
       <b>8,144,485 bytes</b> · Android 8.0+ · arm64-v8a · signed v1+v2+v3
     </p>
   </div>
+
+  <section>
+    <h3>Share</h3>
+    <div class="scan">
+      <img src="qr.png" alt="QR code pointing at the 3.8.28 APK" width="148" height="148">
+      <div>
+        <p class="scan-t">Scan it, install it, pass it on.</p>
+        <p class="scan-s">The code opens the APK download straight away, so the file can move to
+          another phone without anyone typing a URL. Same file, same signature, same checksum.</p>
+      </div>
+    </div>
+  </section>
 
   <section>
     <h3>Checksum</h3>
