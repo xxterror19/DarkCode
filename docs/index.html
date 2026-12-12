@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DarkCode Infinite 3.8.28</title>
+<meta name="description" content="DarkCode Infinite — a light Android shell for the OpenCode engine. 8.1 MB APK, engine downloads on first start.">
+<meta name="theme-color" content="#0b0c0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0c0e'/%3E%3Cpath d='M18 20h12a12 12 0 0 1 0 24H18z' fill='%23e8e6e1'/%3E%3Ccircle cx='45' cy='32' r='5' fill='%23ff5a36'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0b0c0e;
+    --panel: #121418;
+    --panel-2: #16191e;
+    --line: #23262c;
+    --ink: #e8e6e1;
+    --dim: #8a8f98;
+    --dimmer: #5d636d;
+    --hot: #ff5a36;
+    --ok: #5ad19a;
+    --mono: ui-monospace, "SF Mono", SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+  }
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(900px 520px at 50% -220px, rgba(255,90,54,.10), transparent 70%),
+      var(--bg);
+    color: var(--ink);
+    font-family: var(--mono);
+    font-size: 15px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+  }
+  .wrap { max-width: 860px; margin: 0 auto; padding: 56px 22px 90px; }
+
+  .brand { display: flex; align-items: center; gap: 14px; }
+  .glyph {
+    width: 46px; height: 46px; border-radius: 12px; flex: none;
+    background: var(--panel-2); border: 1px solid var(--line);
+    display: grid; place-items: center; font-weight: 700; font-size: 19px; color: var(--ink);
+  }
+  .glyph span { color: var(--hot); }
+  h1 { font-size: 20px; margin: 0; letter-spacing: .14em; text-transform: uppercase; font-weight: 700; }
+  .sub { margin: 2px 0 0; color: var(--dim); font-size: 12px; letter-spacing: .12em; text-transform: uppercase; }
+
+  .hero { margin-top: 46px; }
+  .tag {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--line); background: var(--panel);
+    border-radius: 999px; padding: 5px 12px; font-size: 11px;
+    letter-spacing: .1em; text-transform: uppercase; color: var(--dim);
+  }
+  .dot { width: 7px; height: 7px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 10px rgba(90,209,154,.7); }
+  h2 {
+    margin: 20px 0 10px; font-size: clamp(28px, 6vw, 44px); line-height: 1.12;
+    letter-spacing: -.02em; font-weight: 700;
+  }
+  h2 em { font-style: normal; color: var(--hot); }
+  .lede { margin: 0; max-width: 60ch; color: var(--dim); }
+
+  .cta { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 28px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 13px 22px; border-radius: 11px; text-decoration: none;
+    font-family: var(--mono); font-size: 14px; font-weight: 600;
+    background: var(--hot); color: #111; border: 1px solid #ff6a48;
+    transition: transform .12s ease, filter .12s ease;
+  }
+  .btn:hover { filter: brightness(1.08); transform: translateY(-1px); }
+  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
+  .btn.ghost:hover { border-color: #3a3e46; }
+  .meta { margin-top: 16px; color: var(--dimmer); font-size: 12px; }
+  .meta b { color: var(--dim); font-weight: 600; }
+
+  section { margin-top: 54px; }
+  h3 {
+    font-size: 11px; letter-spacing: .16em; text-transform: uppercase;
+    color: var(--dimmer); margin: 0 0 14px; font-weight: 600;
+  }
+
+  .grid { display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .card {
+    background: var(--panel); border: 1px solid var(--line);
+    border-radius: 12px; padding: 16px 16px 15px;
+  }
+  .card .k { font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--dimmer); }
+  .card .v { margin-top: 6px; font-size: 14px; word-break: break-word; }
+
+  ol { margin: 0; padding-left: 20px; color: var(--dim); }
+  ol li { margin-bottom: 9px; }
+  ol li b { color: var(--ink); font-weight: 600; }
+
+  .sha {
+    background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px;
+    padding: 12px 14px; font-size: 12.5px; color: var(--dim);
+    word-break: break-all; line-height: 1.5;
+  }
+  .sha b { color: var(--ink); font-weight: 600; }
+
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th, td { text-align: left; padding: 9px 0; border-bottom: 1px solid var(--line); }
+  th { color: var(--dimmer); font-weight: 600; font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+  td { color: var(--dim); }
+  td:first-child { color: var(--ink); }
+
+  footer {
+    margin-top: 60px; padding-top: 22px; border-top: 1px solid var(--line);
+    color: var(--dimmer); font-size: 12px; display: flex; flex-wrap: wrap; gap: 10px 22px;
+    justify-content: space-between;
+  }
+  footer a { color: var(--dim); text-decoration: none; border-bottom: 1px dotted #3a3e46; }
+  footer a:hover { color: var(--ink); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <div class="brand">
+    <div class="glyph">D<span>.</span></div>
+    <div>
+      <h1>DarkCode Infinite</h1>
+      <p class="sub">android shell · opencode engine</p>
+    </div>
+  </div>
+
+  <div class="hero">
+    <span class="tag"><span class="dot"></span>3.8.28 · build 133 · stable</span>
+    <h2>Eight megabytes on disk.<br>The engine arrives <em>after</em>.</h2>
+    <p class="lede">
+      The APK carries the shell and nothing else. On first start it downloads the arm64 engine,
+      shows a real percentage, and then opens straight into a conversation. No terminal, no
+      manual setup, no fifteen-megabyte payload baked into the package.
+    </p>
+
+    <div class="cta">
+      <a class="btn" href="https://github.com/xxterror19/DarkCode/releases/download/v3.8.28/DarkCode-Infinite-v3.8.28.apk" download>Download APK</a>
+      <a class="btn ghost" href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.28">Release notes</a>
+    </div>
+    <p class="meta">
+      <b>8,144,485 bytes</b> · Android 8.0+ · arm64-v8a · signed v1+v2+v3
+    </p>
+  </div>
+
+  <section>
+    <h3>Checksum</h3>
+    <div class="sha"><b>SHA-256</b><br>8678dc67fef941c15cebe152838115d2e334ea28f49091a74c56e356df1a78d6</div>
+  </section>
+
+  <section>
+    <h3>Install</h3>
+    <ol>
+      <li><b>Allow the install.</b> Android will ask once: Settings → Apps → Special access → Install unknown apps → your browser.</li>
+      <li><b>Open the APK.</b> To update an existing copy, install over it — conversations and settings survive.</li>
+      <li><b>Wait for the engine.</b> First start downloads the payload into app-private storage. It takes a minute on mobile data.</li>
+      <li><b>Type.</b> The app opens on a <b>DarkCode</b> conversation in <b>Download</b> with the <b>jailbreaks</b> agent already picked.</li>
+    </ol>
+  </section>
+
+  <section>
+    <h3>In this build</h3>
+    <div class="grid">
+      <div class="card">
+        <div class="k">Conversations</div>
+        <div class="v">API answers are never cached, so an empty reply during boot can no longer stick to the screen.</div>
+      </div>
+      <div class="card">
+        <div class="k">Tunnel</div>
+        <div class="v">With a route selected the proxy answers <b>502</b> instead of leaving on the phone's real address.</div>
+      </div>
+      <div class="card">
+        <div class="k">Storage</div>
+        <div class="v">Engine lives in private storage. Three rolling copies, restored only when the engine has none.</div>
+      </div>
+      <div class="card">
+        <div class="k">Rotation</div>
+        <div class="v"><b>New IP</b> asks for a fresh address without dropping the route, and History lists each one.</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h3>Build</h3>
+    <table>
+      <tr><th>Field</th><th>Value</th></tr>
+      <tr><td>Package</td><td>com.morgan.infinite</td></tr>
+      <tr><td>Version</td><td>3.8.28 (133)</td></tr>
+      <tr><td>Engine</td><td>downloaded on first start, arm64-v8a</td></tr>
+      <tr><td>Signature</td><td>SHA-256 51b364ac…44b995</td></tr>
+      <tr><td>Min SDK</td><td>26 · Android 8.0</td></tr>
+    </table>
+  </section>
+
+  <footer>
+    <span>DarkCode Infinite · 3.8.28</span>
+    <span><a href="https://github.com/xxterror19/DarkCode/releases">All releases</a></span>
+  </footer>
+
+</div>
+</body>
+</html>
