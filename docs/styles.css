@@ -186,6 +186,8 @@ code {
   margin-top: .1rem;
 }
 
+.dl[hidden] { display: none; }
+
 .dl-bar {
   flex: 1;
   height: 7px;
