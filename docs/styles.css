@@ -573,6 +573,24 @@ code {
 .spec th { color: var(--dim); font-weight: 500; width: 7.5rem; }
 .sha { font-size: .76rem; overflow-wrap: anywhere; }
 
+.vt {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: .35rem .7rem;
+  margin: 1rem 0 0;
+  font-family: var(--mono);
+  font-size: .78rem;
+  color: var(--muted);
+}
+.vt a {
+  color: var(--mint);
+  border-bottom: 1px solid rgba(74, 222, 155, .28);
+  padding-bottom: 1px;
+}
+.vt a:hover { text-decoration: none; border-bottom-color: var(--mint); }
+.vt span { color: var(--dim); }
+
 .scan {
   border: 1px solid var(--line);
   background: rgba(14, 20, 27, .9);
