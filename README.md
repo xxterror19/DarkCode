@@ -11,7 +11,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.41 |
+| Version | 3.8.42 |
 | Size | 8.2 MB |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
@@ -77,6 +77,12 @@ quota is exhausted, the app requests a new identity, reconnects, and measures th
 before handing it to the engine. The **New IP** button forces that cycle; **Auto** keeps it running
 in the background. **History** lists the addresses used so far and how many requests each one
 served.
+
+Four routes exist under **+ → Ruta**. **WARP integrado** is the bundled tunnel and needs nothing
+else. **Proxy local** stops the bundled tunnel and sends everything through whatever listens on
+`127.0.0.1:40000`, the same port a desktop Cloudflare client exposes in proxy-local mode; the port
+is editable, and a request with nothing listening is refused instead of leaving on the phone's own
+address. **PROXY** and **SOCKS5** take lists. **Ninguna** is the plain connection.
 
 ---
 

@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.41 &middot; build 146 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.42 &middot; build 147 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>8.136.293 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">e694c9a8b50da2d836cc5d6b0479313bfe962a77bd5eaed1563b8e736146570c</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/e694c9a8b50da2d836cc5d6b0479313bfe962a77bd5eaed1563b8e736146570c" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861" rel="noopener">VirusTotal report</a>
           <span>0 / 67 engines flag this build</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,26 @@
       </div>
 
       <p class="expected">
-        Expected <code>e694c9a8b50da2d836cc5d6b0479313bfe962a77bd5eaed1563b8e736146570c</code>
-        <button class="copy" type="button" data-copy="e694c9a8b50da2d836cc5d6b0479313bfe962a77bd5eaed1563b8e736146570c">Copy</button>
+        Expected <code>4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861</code>
+        <button class="copy" type="button" data-copy="4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.42</h2>
+      <ul class="log">
+        <li><b>Proxy local.</b> A fourth route in <b>+ &rarr; Ruta</b>: the app stops its own tunnel and sends everything through whatever listens on <code>127.0.0.1:40000</code>. That is the same topology a desktop has with the Cloudflare client in <i>Proxy local</i> mode, and the port is editable.</li>
+        <li><b>No leak when nobody answers.</b> With this route selected, a request for which the local proxy is not listening is refused. It never falls back to the phone's own address.</li>
+        <li><b>Rotation steps aside.</b> The external client owns the address here, so Auto and New IP do not restart the engine tunnel behind its back; the app measures and reports instead.</li>
+        <li><b>The chip says LOCAL.</b> The engine only knows WARP, so its <code>NONE</code> label is corrected in the bar while this route is active.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.42" rel="noopener">3.8.42 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.41</h2>
       <ul class="log">
         <li><b>WARP hardening is on.</b> The engine ships its hardened tunnel path disabled; the app now writes <code>warpStable</code> into the engine settings before it starts. Twelve endpoints instead of four, MTU 1280, a 15 second keepalive, and <code>TCP_NODELAY</code> on the gate.</li>
@@ -245,7 +257,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.41 (146)</span>
+    <span>DarkCode Infinite &middot; 3.8.42 (147)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
