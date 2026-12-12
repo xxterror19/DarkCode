@@ -326,6 +326,15 @@ code {
   padding: 1.2rem;
   text-align: center;
 }
+.scan-h {
+  font-family: var(--mono);
+  font-size: .72rem;
+  font-weight: 600;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+  color: var(--dim);
+  margin: 0 0 .9rem;
+}
 .scan img { display: block; margin: 0 auto .8rem; border-radius: 8px; background: #fff; padding: 8px; }
 .scan-t { font-weight: 620; margin-bottom: .35rem; }
 .scan-s { color: var(--muted); font-size: .86rem; margin: 0; }
