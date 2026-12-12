@@ -46,22 +46,40 @@
         straight into a conversation.
       </p>
 
-      <div class="dl-box">
-        <button class="btn btn-main" type="button" data-download>
-          Download APK
-          <span class="btn-meta">8.1 MB</span>
-        </button>
-        <a class="btn btn-ghost" href="#changelog">
-          Release notes
-        </a>
-        <div class="dl" hidden>
-          <div class="dl-bar"><i></i></div>
-          <span class="dl-note">0%</span>
+      <div class="dl-panel" id="dl-panel" data-state="idle">
+        <div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+
+        <div class="dl-head">
+          <div class="dl-id">
+            <span class="dl-name">DarkCode-Infinite.apk</span>
+            <span class="dl-sub">Android 7.0+ &middot; arm64-v8a &middot; signed v1+v2+v3</span>
+          </div>
+          <div class="dl-pct"><b id="dl-pct">0</b><span>%</span></div>
+        </div>
+
+        <div class="dl-track"><i id="dl-fill"></i></div>
+
+        <dl class="dl-stats">
+          <div><dt>Transferred</dt><dd id="dl-got">0 B</dd></div>
+          <div><dt>Speed</dt><dd id="dl-speed">&mdash;</dd></div>
+          <div><dt>Left</dt><dd id="dl-eta">&mdash;</dd></div>
+          <div><dt>SHA-256</dt><dd id="dl-hash">not checked</dd></div>
+        </dl>
+
+        <div class="dl-actions">
+          <button class="btn btn-main" type="button" data-download>
+            Download APK
+            <span class="btn-meta">8.1 MB</span>
+          </button>
+          <a class="btn btn-ghost" href="#changelog">
+            Release notes
+          </a>
+          <span class="dl-status" id="dl-status" role="status" aria-live="polite">Ready</span>
         </div>
       </div>
 
       <ul class="facts">
-        <li><b>8,148,581</b> bytes</li>
+        <li><b>8,132,197</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -74,14 +92,15 @@
       <div>
         <h2>Download</h2>
         <p>
-          One file, served from this page. The button streams the package and fills the bar with
-          the real byte count; when it reaches 100 % the file is handed to Android.
+          One file, served from this page. The button streams the package, shows the real byte
+          count, the speed and the time left, then hashes the bytes in the browser and compares
+          them with the published SHA-256 before handing the file to Android.
         </p>
-        <p class="note">One file, one build. The checksum above is computed from it.</p>
+        <p class="note">One file, one build. The checksum above and the table below come from it.</p>
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
-          <tr><th>Size</th><td>8.148.581 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">d70cc96381485171daf4cb088283fac81ec4f03b2d7b2d0a11e61ff7fea9a9d0</code></td></tr>
+          <tr><th>Size</th><td>8.132.197 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">765deb68957f6b61ab68e947b841e157e49602984c4a0359e32236a36c9dca1f</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
       </div>
@@ -174,8 +193,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>a0ac346f0bb0ed42eff2aa189d05918d7f5240baef94ce0b9091564fb8734d84</code>
-        <button class="copy" type="button" data-copy="a0ac346f0bb0ed42eff2aa189d05918d7f5240baef94ce0b9091564fb8734d84">Copy</button>
+        Expected <code>765deb68957f6b61ab68e947b841e157e49602984c4a0359e32236a36c9dca1f</code>
+        <button class="copy" type="button" data-copy="765deb68957f6b61ab68e947b841e157e49602984c4a0359e32236a36c9dca1f">Copy</button>
       </p>
     </div>
   </section>

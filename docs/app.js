@@ -1,6 +1,6 @@
 const APK_URL = 'dl/DarkCode-Infinite.apk';
 const APK_NAME = 'DarkCode-Infinite-3.8.40.apk';
-const EXPECTED = 'd70cc96381485171daf4cb088283fac81ec4f03b2d7b2d0a11e61ff7fea9a9d0';
+const EXPECTED = '765deb68957f6b61ab68e947b841e157e49602984c4a0359e32236a36c9dca1f';
 
 /* background: drifting code, dim enough to read over */
 
@@ -113,73 +113,153 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
   });
 });
 
-/* download: stream the package, show real bytes, save at 100 */
+/* download: stream the package, show real bytes, verify, then hand it to Android */
+
+const APK_FALLBACK_BYTES = 8132197; /* last published size, used only if content-length is stripped */
+
+const dlPanel = document.getElementById('dl-panel');
+const dlPct = document.getElementById('dl-pct');
+const dlFill = document.getElementById('dl-fill');
+const dlGot = document.getElementById('dl-got');
+const dlSpeed = document.getElementById('dl-speed');
+const dlEta = document.getElementById('dl-eta');
+const dlHash = document.getElementById('dl-hash');
+const dlStatus = document.getElementById('dl-status');
 
 const dlButtons = Array.from(document.querySelectorAll('[data-download]'));
 let downloading = false;
 
-function mb(bytes) {
-  return (bytes / 1048576).toFixed(1) + ' MB';
-}
-
 function setLabel(button, text) {
+  if (!button) return;
   if (!button.dataset.label) button.dataset.label = button.innerHTML;
   button.innerHTML = text;
 }
 
 function restore(button, delay) {
+  if (!button) return;
   setTimeout(() => {
     if (button.dataset.label) button.innerHTML = button.dataset.label;
     button.disabled = false;
   }, delay);
 }
 
-async function stream(button) {
+function setState(state) {
+  if (dlPanel) dlPanel.dataset.state = state;
+}
+
+function setStatus(text) {
+  if (dlStatus) dlStatus.textContent = text;
+}
+
+function setHash(text, ok) {
+  if (!dlHash) return;
+  dlHash.textContent = text;
+  if (typeof ok === 'boolean') dlHash.dataset.ok = ok ? '1' : '0';
+  else dlHash.removeAttribute('data-ok');
+}
+
+function setBar(pct) {
+  if (dlFill) dlFill.style.width = Math.max(0, Math.min(100, pct)).toFixed(1) + '%';
+  if (dlPct) dlPct.textContent = String(Math.floor(Math.max(0, Math.min(100, pct))));
+}
+
+function digestOf(blob) {
+  if (!window.crypto || !window.crypto.subtle) return Promise.resolve('');
+  return blob.arrayBuffer()
+    .then((buffer) => window.crypto.subtle.digest('SHA-256', buffer))
+    .then(hex)
+    .catch(() => '');
+}
+
+function shortDigest(digest) {
+  return digest.slice(0, 10) + '...' + digest.slice(-6);
+}
+
+async function stream() {
   if (downloading) return;
   downloading = true;
 
-  const box = button.closest('.dl-box');
-  const panel = box ? box.querySelector('.dl') : null;
-  const fill = panel ? panel.querySelector('.dl-bar i') : null;
-  const note = panel ? panel.querySelector('.dl-note') : null;
-
+  const button = dlButtons[0];
   dlButtons.forEach((b) => { b.disabled = true; });
   setLabel(button, 'Downloading');
 
-  if (panel) {
-    panel.hidden = false;
-    if (box) box.classList.remove('ready');
-  }
+  setState('active');
+  setStatus('Connecting');
+  setBar(0);
+  if (dlGot) dlGot.textContent = '0 B';
+  if (dlSpeed) dlSpeed.textContent = '\u2014';
+  if (dlEta) dlEta.textContent = '\u2014';
+  setHash('reading', undefined);
 
-  const show = (pct, text) => {
-    if (fill) fill.style.width = pct.toFixed(1) + '%';
-    if (note) note.textContent = text;
-  };
-
-  show(0, 'Starting');
+  const started = performance.now();
+  let total = APK_FALLBACK_BYTES;
 
   try {
     const response = await fetch(APK_URL, { cache: 'no-store' });
-    if (!response.ok || !response.body) throw new Error('no stream');
+    if (!response.ok || !response.body) throw new Error('HTTP ' + response.status);
 
-    const total = Number(response.headers.get('content-length')) || 8148581;
+    total = Number(response.headers.get('content-length')) || APK_FALLBACK_BYTES;
+
     const reader = response.body.getReader();
     const chunks = [];
     let got = 0;
+    let speed = 0;
+    let windowAt = started;
+    let windowGot = 0;
+    let paintedAt = 0;
+
+    setStatus('Transferring');
 
     for (;;) {
       const step = await reader.read();
       if (step.done) break;
       chunks.push(step.value);
       got += step.value.length;
-      const pct = Math.min(100, (got / total) * 100);
-      show(pct, pct.toFixed(0) + '% - ' + mb(got) + ' of ' + mb(total));
+
+      const now = performance.now();
+      if (now - paintedAt < 70) continue;
+      paintedAt = now;
+
+      const elapsed = (now - windowAt) / 1000;
+      if (elapsed >= 0.2) {
+        const instant = (got - windowGot) / elapsed;
+        speed = speed > 0 ? speed * 0.7 + instant * 0.3 : instant;
+        windowAt = now;
+        windowGot = got;
+      }
+
+      setBar((got / total) * 100);
+      if (dlGot) dlGot.textContent = human(got) + ' / ' + human(total);
+      if (dlSpeed && speed > 0) dlSpeed.textContent = human(speed) + '/s';
+      if (dlEta) {
+        const left = speed > 1 ? (total - got) / speed : 0;
+        dlEta.textContent = left > 0 ? Math.ceil(left) + 's' : '\u2014';
+      }
     }
 
-    show(100, '100% - saved');
-    if (box) box.classList.add('ready');
+    const elapsed = Math.max(0.001, (performance.now() - started) / 1000);
+    setBar(100);
+    if (dlGot) dlGot.textContent = human(got);
+    if (dlSpeed) dlSpeed.textContent = human(got / elapsed) + '/s';
+    if (dlEta) dlEta.textContent = '0s';
 
+    setStatus('Hashing');
     const blob = new Blob(chunks, { type: 'application/vnd.android.package-archive' });
+    const digest = await digestOf(blob);
+
+    let verified = true;
+    if (!digest) {
+      setHash('not checked', undefined);
+      verified = false;
+    } else if (digest === EXPECTED) {
+      setHash('\u2713 ' + shortDigest(digest), true);
+      if (dlHash) dlHash.title = digest;
+    } else {
+      setHash('\u2715 ' + shortDigest(digest), false);
+      if (dlHash) dlHash.title = digest;
+      verified = false;
+    }
+
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -189,21 +269,27 @@ async function stream(button) {
     link.remove();
     setTimeout(() => URL.revokeObjectURL(url), 60000);
 
+    setState(verified ? 'done' : 'error');
+    setStatus(verified ? 'Verified \u00b7 handing to Android' : 'Saved \u00b7 checksum differs');
+
     setLabel(button, 'Downloaded');
     downloading = false;
     dlButtons.forEach((b) => { b.disabled = false; });
     restore(button, 5000);
   } catch (error) {
-    show(0, 'Handing it to the browser');
+    setState('error');
+    setStatus('Handed to the browser');
+    if (dlSpeed) dlSpeed.textContent = '\u2014';
+    if (dlEta) dlEta.textContent = '\u2014';
     downloading = false;
     dlButtons.forEach((b) => { b.disabled = false; });
-    if (button.dataset.label) button.innerHTML = button.dataset.label;
+    if (button && button.dataset.label) button.innerHTML = button.dataset.label;
     window.location.href = APK_URL;
   }
 }
 
 dlButtons.forEach((button) => {
-  button.addEventListener('click', () => stream(button));
+  button.addEventListener('click', () => stream());
 });
 
 /* hash verifier */
