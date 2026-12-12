@@ -2,6 +2,8 @@
 
 **A complete coding agent that runs on your phone.**
 
+**[Download the APK](https://xxterror19.github.io/DarkCode/)** — one button, one file, checksum on the page.
+
 DarkCode Infinite is a self-contained Android application. It ships a compact launcher that
 downloads its engine on first launch, keeps everything on the device, and opens a full agent
 workspace in a native window. No terminal, no root, no companion computer, no API key of your own.
@@ -44,7 +46,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 
 ## Installation
 
-1. Download `DarkCode-Infinite-v3.8.40.apk` from the [latest release](../../releases/latest).
+1. Open **[xxterror19.github.io/DarkCode](https://xxterror19.github.io/DarkCode/)** and press **Download APK**.
 2. Open the file and allow installation from unknown sources when Android asks.
 3. Launch **DarkCode Infinite** and grant storage access on the first screen.
 4. Wait for the first-run download to reach 100 %. It resumes where it stopped if the connection
@@ -131,6 +133,7 @@ character means the file was not the one published here.
 
 ## Links
 
+- Website and download: [xxterror19.github.io/DarkCode](https://xxterror19.github.io/DarkCode/)
 - Downloads: [releases](../../releases)
 - Issues: [issues](../../issues)
 
