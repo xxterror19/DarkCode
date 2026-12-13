@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.44 &middot; build 149 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.45 &middot; build 150 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>8.136.293 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">96ad15277362ddd1c2f10276eca72a793ec3f6f0f05499cdf039c7ad8a172a51</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/96ad15277362ddd1c2f10276eca72a793ec3f6f0f05499cdf039c7ad8a172a51" rel="noopener">VirusTotal report</a>
           <span>0 / 67 engines flag this build</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,26 @@
       </div>
 
       <p class="expected">
-        Expected <code>a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3</code>
-        <button class="copy" type="button" data-copy="a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3">Copy</button>
+        Expected <code>96ad15277362ddd1c2f10276eca72a793ec3f6f0f05499cdf039c7ad8a172a51</code>
+        <button class="copy" type="button" data-copy="96ad15277362ddd1c2f10276eca72a793ec3f6f0f05499cdf039c7ad8a172a51">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.45</h2>
+      <ul class="log">
+        <li><b>The bar stays green.</b> The overlay that painted the chip red is gone. A free-plan address that runs out is a fact about the account, not about the tunnel, and the chip now shows what it always showed: the route is up.</li>
+        <li><b>The route is kept warm on purpose.</b> A tiny request leaves through the tunnel every forty seconds &mdash; a <code>CONNECT</code> and a <code>GET</code> to the 204 endpoint, four hundred bytes. An idle free-plan session is what expires, and the turn that finds it expired is the turn the engine kills with <code>ECONNRESET</code>.</li>
+        <li><b>Rotation is counted, not triggered.</b> A route that misses once is a lost packet. Four misses in a row, one per twenty seconds, is a dead address, and only then does a registration go out. The counter clears the first time a request comes back.</li>
+        <li><b>A turn in flight owns the route.</b> The warm loop and the rotation loop both stand back while the engine is talking, so nothing competes with the traffic that matters.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.45" rel="noopener">3.8.45 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.44</h2>
       <ul class="log">
         <li><b>The route is rebuilt without touching the registration.</b> A tunnel that is merely down comes back on the profile already on disk. Only an address the gateway refuses gets a new one, and that profile is copied aside first and put back if the registration is refused &mdash; a spent address can be retried, a phone with no registration cannot connect at all.</li>
@@ -271,7 +283,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.44 (149)</span>
+    <span>DarkCode Infinite &middot; 3.8.45 (150)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
