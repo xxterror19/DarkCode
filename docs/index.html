@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.46 &middot; build 151 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.47 &middot; build 152 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>8.136.293 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">e5b5b72e72946e82ab0987f05e6295080da1d6f1de5c60dbfc3e78856c3d04c4</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">3d46da428ed209bb51af483e1966752dee07d2f78c6632f4d92b86249ad83792</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/e5b5b72e72946e82ab0987f05e6295080da1d6f1de5c60dbfc3e78856c3d04c4" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/3d46da428ed209bb51af483e1966752dee07d2f78c6632f4d92b86249ad83792" rel="noopener">VirusTotal report</a>
           <span>0 / 67 engines flag this build</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,24 @@
       </div>
 
       <p class="expected">
-        Expected <code>e5b5b72e72946e82ab0987f05e6295080da1d6f1de5c60dbfc3e78856c3d04c4</code>
-        <button class="copy" type="button" data-copy="e5b5b72e72946e82ab0987f05e6295080da1d6f1de5c60dbfc3e78856c3d04c4">Copy</button>
+        Expected <code>3d46da428ed209bb51af483e1966752dee07d2f78c6632f4d92b86249ad83792</code>
+        <button class="copy" type="button" data-copy="3d46da428ed209bb51af483e1966752dee07d2f78c6632f4d92b86249ad83792">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.47</h2>
+      <ul class="log">
+        <li><b>The registration loop is off.</b> <code>warpStable</code> was forced on in every settings file the app touched. On, the engine registers a fresh profile <em>before</em> it stops the old tunnel &mdash; fine when the engine owns rotation, ruinous when this app already does, because every tunnel restart then spends a registration. Fourteen <code>429</code> in forty-five seconds, one new address every six. It is now written off, the profile on disk is reused, and a two-minute window shows zero restarts and one address.</li>
+        <li><b>The snapshot still covers the one case that needs a new profile</b> &mdash; an address the gateway refuses.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.47" rel="noopener">3.8.47 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.46</h2>
       <ul class="log">
         <li><b>One rotator, not two.</b> The engine kept its own rotation loop on top of this app's, and both wrote registrations. Every registration spends the free-plan window, so two rotators on one phone turned a working address into <code>429</code> within seconds. The engine's copy is now switched off on boot and whenever the switch is toggled; the local preference is the only vote.</li>
@@ -293,7 +303,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.46 (151)</span>
+    <span>DarkCode Infinite &middot; 3.8.47 (152)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>

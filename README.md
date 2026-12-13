@@ -11,7 +11,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.46 |
+| Version | 3.8.47 |
 | Size | 8.2 MB |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
