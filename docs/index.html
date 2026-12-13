@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.48 &middot; build 153 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.49 &middot; build 154 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>8.136.293 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">26a1ad671512a7dd474c3ecc0f10dcb347bd297894172fc4e99de8e8738b180b</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">0084c26f436965e11d3f1841515589d5bb1d5bad7bbb15d0adfc4d997f6b085a</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/26a1ad671512a7dd474c3ecc0f10dcb347bd297894172fc4e99de8e8738b180b" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/0084c26f436965e11d3f1841515589d5bb1d5bad7bbb15d0adfc4d997f6b085a" rel="noopener">VirusTotal report</a>
           <span>0 / 66 engines flag this build</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,24 @@
       </div>
 
       <p class="expected">
-        Expected <code>26a1ad671512a7dd474c3ecc0f10dcb347bd297894172fc4e99de8e8738b180b</code>
-        <button class="copy" type="button" data-copy="26a1ad671512a7dd474c3ecc0f10dcb347bd297894172fc4e99de8e8738b180b">Copy</button>
+        Expected <code>0084c26f436965e11d3f1841515589d5bb1d5bad7bbb15d0adfc4d997f6b085a</code>
+        <button class="copy" type="button" data-copy="0084c26f436965e11d3f1841515589d5bb1d5bad7bbb15d0adfc4d997f6b085a">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.49</h2>
+      <ul class="log">
+        <li><b>The Auto chip in the footer is the switch now.</b> That chip is not the route sheet row &mdash; it is a <code>TextView</code> in the shell with its own handler, and that handler flipped the engine's copy of <code>auto</code>, which this app holds off on purpose, then painted itself from the same field. Every tap wrote <code>auto:true</code> back to the engine and the label came up &ldquo;on&rdquo; again. It reads and writes the stored key now, and the engine keeps getting <code>false</code>.</li>
+        <li><b>Verified on the device:</b> <code>on &rarr; off &rarr; on</code>, one line per tap, and the rotation loop reports <code>auto=false</code> and <code>auto=true</code> after each.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.49" rel="noopener">3.8.49 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.48</h2>
       <ul class="log">
         <li><b>Auto now points at the side it is actually on.</b> The row read the engine's <code>auto</code> field, which is held off on purpose and can come back missing &mdash; and a missing field fell through to the default, so the row said &ldquo;on&rdquo; no matter which way the switch went. The stored key is the only source now: the row, the Advanced sheet and the rotation loop all read and write it.</li>
@@ -313,7 +323,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.48 (153)</span>
+    <span>DarkCode Infinite &middot; 3.8.49 (154)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
