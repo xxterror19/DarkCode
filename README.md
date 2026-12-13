@@ -11,7 +11,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.42 |
+| Version | 3.8.44 |
 | Size | 8.2 MB |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
@@ -77,6 +77,8 @@ quota is exhausted, the app requests a new identity, reconnects, and measures th
 before handing it to the engine. The **New IP** button forces that cycle; **Auto** keeps it running
 in the background. **History** lists the addresses used so far and how many requests each one
 served.
+
+Recovery is rate limited on purpose: a tunnel that is merely down comes back on the stored registration, a fresh one waits four minutes, and a route that will not come back starts its retry at five minutes. The bar is red only when the route cannot carry a byte; a spent free-plan address is a separate mark and does not paint the chip.
 
 Four routes exist under **+ → Ruta**. **WARP integrado** is the bundled tunnel and needs nothing
 else. **Proxy local** stops the bundled tunnel and sends everything through whatever listens on

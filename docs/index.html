@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.42 &middot; build 147 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.44 &middot; build 149 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>8.136.293 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3" rel="noopener">VirusTotal report</a>
           <span>0 / 67 engines flag this build</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,28 @@
       </div>
 
       <p class="expected">
-        Expected <code>4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861</code>
-        <button class="copy" type="button" data-copy="4ac05efdece0712c13656fb32e6b7bb7363a3baf1315748b676762eadf531861">Copy</button>
+        Expected <code>a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3</code>
+        <button class="copy" type="button" data-copy="a04fadf9bb38132aa912b5f03b1692f6003f16c2f84d5dcdfd80970a428e3dd3">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.44</h2>
+      <ul class="log">
+        <li><b>The route is rebuilt without touching the registration.</b> A tunnel that is merely down comes back on the profile already on disk. Only an address the gateway refuses gets a new one, and that profile is copied aside first and put back if the registration is refused &mdash; a spent address can be retried, a phone with no registration cannot connect at all.</li>
+        <li><b>Registration runs on its own clock.</b> A fresh registration waits four minutes; a route that will not come back starts its retry at five minutes and doubles. Forty-five seconds is what kept Cloudflare's <code>429</code> alive.</li>
+        <li><b>One health test, and it is a CONNECT.</b> The sidecar port stays open while the registration behind it is being refused, so an open port read as healthy and the app re-armed every ten seconds. The check is a CONNECT that has to answer <code>200</code>, shared by the rotation loop and the bar.</li>
+        <li><b>A refused registration parks the engine.</b> Three failed arms with a dead route switch the engine to <code>NONE</code> for a widening cooldown, which stops its own supervisor from starting a tunnel every second.</li>
+        <li><b>Red means dead route, nothing else.</b> The chip no longer turns red for a spent free-plan address: a tunnel that still carried traffic was being painted as an outage. The quota stays in the History rows and in the provider's own message.</li>
+        <li><b>Red clears when the route answers</b>, whether or not the address changed, and a <code>busy</code> claim left behind by a dead turn expires after two minutes instead of blocking the probe forever.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.44" rel="noopener">3.8.44 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.42</h2>
       <ul class="log">
         <li><b>Proxy local.</b> A fourth route in <b>+ &rarr; Ruta</b>: the app stops its own tunnel and sends everything through whatever listens on <code>127.0.0.1:40000</code>. That is the same topology a desktop has with the Cloudflare client in <i>Proxy local</i> mode, and the port is editable.</li>
@@ -257,7 +271,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.42 (147)</span>
+    <span>DarkCode Infinite &middot; 3.8.44 (149)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
