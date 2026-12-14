@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.56 &middot; build 161 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.57 &middot; build 162 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -213,6 +213,15 @@
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.57</h2>
+      <ul class="log">
+        <li><b>The status renderer stops freezing the frame.</b> <code>Route.watch()</code> is reached from <code>renderStatus()</code> through <code>runOnUiThread()</code>, and it opened a CONNECT through the tunnel on every status tick &mdash; an 800 ms connect budget and a 2500 ms read one. On a slow route that is up to three and a third seconds of frozen frames, over and over, and it read as the app being slow when the network underneath was fine. <code>Tunnel</code> already cached the last measurement; the probe reads that cache now and dispatches the fresh one to a worker, with an <code>AtomicBoolean</code> so only one runs at a time. The <code>watch</code> body in the compiled dex calls <code>Ui.bg(...)</code> twice and contains no <code>invoke</code> to <code>routeLive</code> &mdash; R8 inlined the cache reads into the method, so what remains is a field read and two dispatches. The tunnel, the miss counter, the rotation gate and the New IP path are untouched.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.57" rel="noopener">3.8.57 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.56</h2>
       <ul class="log">
         <li><b>The state line stops conflating two different busy flags.</b> Every thirty seconds the rotation loop prints what it is looking at, and that line carried a single field named <code>busy=</code> reading <code>Net.routeBusy()</code> &mdash; the token counter, not the engine's own session flag. That was the one question a log could not answer when rotation stalled: whether the route was genuinely owned, or whether a session had simply never finished and the gate had latched shut behind it. It prints <code>busy=</code> and <code>turn=</code> side by side now, so the next stall reads itself off the line instead of being guessed at. No behaviour changes: the tunnel path, the miss counter, the rotation gate and the registration backoff are untouched, and <code>classes2.dex</code> grows by exactly 72 bytes.</li>
