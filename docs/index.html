@@ -217,19 +217,11 @@
       <ul class="log">
         <li><b>The engine is upstream v2.65.0 now, not the December build.</b> The Rust core behind <code>libinfinite.so</code> was copied from the GitLab release and compiled for <code>aarch64-linux-android</code> with NDK 27.1. That tree is desktop-shaped in four places, and every one of them is load-bearing on a phone: the tunnel binary is called <code>libwireproxy.so</code> and the package manager extracts it flat into <code>lib/arm64-v8a</code>, so the lookup needs an Android name list and <code>dir/name</code> next to <code>dir/bin/name</code>; Android has no <code>lsof</code> and no <code>ps -p &hellip; -o comm=</code>, so the leftover-tunnel kill walks <code>/proc</code>; <code>shout()</code> writes to logcat because an app process has no stderr; and Auto lists only WARP, because Psiphon and Lantern ship as desktop executables and walking into them changed the mode without changing the address. All four are restored and documented in <code>PATCHES.md</code>.</li>
         <li><b>A rotation no longer comes back unverified.</b> Upstream returns early with <code>checked: false</code> when <code>cli_command()</code> is <code>None</code>, and there is no <code>opencode-cli</code> on a phone at all &mdash; so every rotation answered "the new address could not be tested" and the loop could not tell a working address from a spent one. The probe asks the bundled server instead, which was already there and never reached.</li>
-        <li><b>Verified on the device:</b> <code>libwireproxy.so</code> alive beside the app, gate on 18120 answering, <code>warp=on</code> with a <code>2a09:bac5</code> address where the previous core could not start a tunnel at all.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.55" rel="noopener">3.8.55 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.54</h2>
-      <ul class="log">
         <li><b>Rotation counts three misses, ten seconds apart.</b> The old gate wanted four misses over twenty seconds before it moved, so a dead tunnel sat there for two minutes while the engine retried. Three is enough to tell a lost packet from a dead route, and the shorter window is what makes the third strike land inside a minute.</li>
         <li><b>A spent address rotates without waiting for the counter.</b> "Free limit reached" is not a lost packet; it is an answer. It takes the same path as the third miss and turns on the spot.</li>
         <li><b>New IP stops waiting for an idle turn.</b> The button announced "waiting for the turn" and then sat there for up to two minutes. A press is an instruction: it cuts whatever is in flight and goes straight to the registration.</li>
         <li><b>One stuck turn no longer disables every detector.</b> The busy gate read the engine's session flag, and a single session that never finished left it <code>true</code> forever &mdash; warm skipped every knock, the rotation loop counted zero misses, and the engine retried the tunnel nine times behind a live banner. A route is owned only while the token counter actually moves.</li>
+        <li><b>Verified on the device:</b> <code>libwireproxy.so</code> alive beside the app, gate on 18120 answering, <code>warp=on</code> with a <code>2a09:bac5</code> address where the previous core could not start a tunnel at all. New IP measured by polling the trace endpoint: <code>2a09:bac5:d3d7:aa::11:212</code> &rarr; <code>2a09:bac1:7900:18::11:220</code> in <b>four seconds</b>, no banner. A cut-network run on the previous build gave three misses then <code>rotated streak=1</code> inside eighty seconds.</li>
       </ul>
       <p class="muted">
         Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.55" rel="noopener">3.8.55 on GitHub</a>.
