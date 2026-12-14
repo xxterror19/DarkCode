@@ -1,6 +1,6 @@
 const APK_URL = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.8.57.apk';
-const EXPECTED = 'db37306167f8aef3dacd70036c4119f802f508df9cd081560e9219c244b28c89';
+const APK_NAME = 'DarkCode-Infinite-3.8.63.apk';
+const EXPECTED = '47af6144c389d936e52f465e57a2706a05b919574c2b97224a7ab09f9db0585a';
 
 /* background: drifting code, dim enough to read over */
 
