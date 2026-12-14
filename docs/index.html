@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.55 &middot; build 160 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.56 &middot; build 161 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -213,6 +213,15 @@
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.56</h2>
+      <ul class="log">
+        <li><b>The state line stops conflating two different busy flags.</b> Every thirty seconds the rotation loop prints what it is looking at, and that line carried a single field named <code>busy=</code> reading <code>Net.routeBusy()</code> &mdash; the token counter, not the engine's own session flag. That was the one question a log could not answer when rotation stalled: whether the route was genuinely owned, or whether a session had simply never finished and the gate had latched shut behind it. It prints <code>busy=</code> and <code>turn=</code> side by side now, so the next stall reads itself off the line instead of being guessed at. No behaviour changes: the tunnel path, the miss counter, the rotation gate and the registration backoff are untouched, and <code>classes2.dex</code> grows by exactly 72 bytes.</li>
+      </ul>
+      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.56" rel="noopener">3.8.56 on GitHub</a>.
+        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
+      </p>
+
       <h2>3.8.55</h2>
       <ul class="log">
         <li><b>The engine is upstream v2.65.0 now, not the December build.</b> The Rust core behind <code>libinfinite.so</code> was copied from the GitLab release and compiled for <code>aarch64-linux-android</code> with NDK 27.1. That tree is desktop-shaped in four places, and every one of them is load-bearing on a phone: the tunnel binary is called <code>libwireproxy.so</code> and the package manager extracts it flat into <code>lib/arm64-v8a</code>, so the lookup needs an Android name list and <code>dir/name</code> next to <code>dir/bin/name</code>; Android has no <code>lsof</code> and no <code>ps -p &hellip; -o comm=</code>, so the leftover-tunnel kill walks <code>/proc</code>; <code>shout()</code> writes to logcat because an app process has no stderr; and Auto lists only WARP, because Psiphon and Lantern ship as desktop executables and walking into them changed the mode without changing the address. All four are restored and documented in <code>PATCHES.md</code>.</li>

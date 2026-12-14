@@ -1,6 +1,6 @@
 const APK_URL = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.8.55.apk';
-const EXPECTED = 'bc69baa775d25d3377454f6c96cab80c9c211b07652243129fec86b2463abf2e';
+const APK_NAME = 'DarkCode-Infinite-3.8.56.apk';
+const EXPECTED = '2ee6396c91be2afe62cf250cff3622f5d78ac78e96db7ac0d09a023e38e6fd68';
 
 /* background: drifting code, dim enough to read over */
 
@@ -115,7 +115,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 
 /* download: stream the package, show real bytes, verify, then hand it to Android */
 
-const APK_FALLBACK_BYTES = 8136293; /* last published size, used only if content-length is stripped */
+const APK_FALLBACK_BYTES = 8140389; /* last published size, used only if content-length is stripped */
 
 const dlPanel = document.getElementById('dl-panel');
 const dlPct = document.getElementById('dl-pct');
