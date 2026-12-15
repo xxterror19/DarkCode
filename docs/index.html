@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.63 &middot; build 168 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.65 &middot; build 170 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -205,22 +205,23 @@
       </div>
 
       <p class="expected">
-        Expected <code>47af6144c389d936e52f465e57a2706a05b919574c2b97224a7ab09f9db0585a</code>
-        <button class="copy" type="button" data-copy="47af6144c389d936e52f465e57a2706a05b919574c2b97224a7ab09f9db0585a">Copy</button>
+        Expected <code>f741bb70e4092c78041a1f9d921764939de636202b17726529bc75f9bfef264a</code>
+        <button class="copy" type="button" data-copy="f741bb70e4092c78041a1f9d921764939de636202b17726529bc75f9bfef264a">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.63</h2>
+      <h2>3.8.65</h2>
       <ul class="log">
-        <li><b>The WARP tunnel starts again, and the relay stops answering 502 after seventeen seconds.</b> The registration answers with <code>engage.cloudflareclient.com:2408</code>; the engine writes that hostname into the cached profile and wireproxy dials it as written. The engine runs under the glibc shipped in the payload, which reads <code>/etc/resolv.conf</code> &mdash; a file Android does not have &mdash; so <code>getaddrinfo</code> fell back to <code>[::1]:53</code>, the kernel refused the connection, and wireproxy died before it took a packet: <em>The WARP tunnel stopped as soon as it started: lookup engage.cloudflareclient.com on [::1]:53: read: connection refused</em>. With no tunnel there was no address to rotate, which is why the IP never changed. <code>WarpTune.pinEndpoint()</code> rewrites the profile's endpoint to <code>162.159.192.1:2408</code> on boot, on every rotation tick and on both doors of <code>Rotate</code>; with <code>warpStable</code> off that literal address is the first candidate, so wireproxy never resolves anything. Measured on the phone: <code>warp up: ip=2a09:bac5:d3d4:aa::11:216 loc=VE</code>, the relay answering in 131&ndash;164 ms where it used to take 16 653 ms, and a New IP press landing on <code>&hellip;d3d7:323c::501:b</code>.</li>
-        <li><b>The pin was looking in the wrong folder.</b> <code>nativeInit</code> receives <code>getCacheDir()</code> as its third argument and stores it as <code>HostPaths.state_dir</code>, which <code>host::state_dir()</code> returns before it ever consults <code>XDG_STATE_HOME</code>. Every tick logged <em>sin estado del motor en .../.local/state/opencode-infinite</em> because that path does not exist. It does now point at the cache directory, and the log names the file it rewrote.</li>
-        <li><b>Opening a second chat no longer throws you back to the first one.</b> <code>Revive.inspect()</code> compared the current path against the newest session id alone, so standing in any other conversation &mdash; or in a tab &mdash; read as &ldquo;the wrong page&rdquo; and the row for the newest chat was clicked under the finger, every twelve seconds. Any session route, any id, any query or hash now means hands off: the app reports the route and does nothing. The link press and the reload are home-screen repairs and only run from <code>/</code>.</li>
+        <li><b>The engine is upstream v2.66.0, and it carries the 429 limiter.</b> A refused registration now marks a fifteen minute block. While that block is fresh the engine tries the registration twice instead of six times in 42 seconds, a rotation goes through the cached profile instead of spending a registration Cloudflare was going to refuse, and the eight-try rotate loop stops on the first refusal instead of feeding the limiter. <code>warpStable</code> still stays off &mdash; that flag is about registering on every restart, which is a different fault.</li>
+        <li><b>The rotation was dying 45 milliseconds before the pin could save it.</b> <code>endpoint_candidates()</code> kept <code>engage.cloudflareclient.com:2408</code> as a candidate whenever hardening was off, and that is the arm this app takes. A rotation restores the registration snapshot first, the snapshot carries the hostname, and the engine spawns wireproxy from it; the payload's glibc reads <code>/etc/resolv.conf</code>, which Android does not have, so the lookup fell through to <code>[::1]:53</code> and the tunnel died before it took a packet. The pin logged 45 ms <em>after</em> the spawn. The hostname is dropped unconditionally now, so every candidate is a literal and the pin's timing stops mattering. Two tests that asserted the old behaviour were rewritten.</li>
+        <li><b>Clearing a chat tab still does not throw you back to the first one.</b> The route gate is unchanged: any session route, any id, any query or hash means hands off, and the link press only runs from <code>/</code>.</li>
+        <li><b>Measured on the device:</b> <code>warp up: ip=2a09:bac1:7960:18::11:1e3 loc=VE</code>, zero <code>warp start failed</code> lines across four rotations, a clean New IP press landing in <b>3.0 s</b> (<code>&hellip;7920:18::11:1f6</code> &rarr; <code>&hellip;d3d7:aa::11:232</code>), and the relay answering <code>200</code> in 371&ndash;497 ms with <code>warp=on</code> and <code>colo=MIA</code>. <code>libinfinite.so</code> shrank from 7 771 128 to 7 507 960 bytes.</li>
       </ul>
       <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.63" rel="noopener">3.8.63 on GitHub</a>.
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.65" rel="noopener">3.8.65 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
@@ -231,7 +232,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.63 (168)</span>
+    <span>DarkCode Infinite &middot; 3.8.65 (170)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
