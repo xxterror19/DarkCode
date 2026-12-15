@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.78 &middot; build 183 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.80 &middot; build 185 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.796.899 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,22 @@
       </div>
 
       <p class="expected">
-        Expected <code>d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733</code>
-        <button class="copy" type="button" data-copy="d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733">Copy</button>
+        Expected <code>dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e</code>
+        <button class="copy" type="button" data-copy="dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.80</h2>
+      <ul class="log">
+        <li><b>The first run asks before it spends four minutes of your line.</b> The bootstrap had one way to get the 143 MB archive. Now the progress sheet carries two buttons: <b>descargar</b> pulls it from the release with range resume and five attempts, <b>importar</b> takes a document from the system picker into exactly the path the download would have used. Both answers end in the same installer &mdash; CRC pass over every entry, unpack, mirror into app-private storage, executable bits &mdash; so unproven bytes never reach the launcher.</li>
+        <li><b>The fork is drawn inside the sheet, not over it.</b> The progress screen is already the app's own surface: rain, accent, monospace stats. A platform dialog on top of it was two kinds of chrome for one question. The buttons are the same rounded shapes as the rest of the sheet, and the picker now opens on <code>Download</code> instead of Recents, with <code>EXTRA_LOCAL_ONLY</code> so a cloud provider cannot hand back a stream that dies at 80 MB.</li>
+        <li><b>The gate sits at the choke point, not at a worker.</b> 3.8.78 put the ask in the bootstrap runnable, and it did not fire: <code>ServerManager</code> starts <code>BundledServer</code> from the engine service too, and both call <code>Payload.ensure</code>. A guard on one caller is not a guard. <code>FirstRun.gate()</code> is now the first statement inside <code>Payload.ensureLocked</code>, past the already-installed check, waiting on a condition instead of a sleep loop, released the instant the answer lands. A timeout is a controlled failure with a message, not a download that opens anyway.</li>
+        <li><b>Everything from 3.8.78 stays:</b> the permission batch before the transfer, the raster icon back byte for byte, <code>Net.lastIp</code> in the shade instead of the engine's stale copy, and <code>Rotate</code> firing the service refresh the instant an address is published.</li>
+      </ul>
+      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.80" rel="noopener">3.8.80 on GitHub</a></p>
       <h2>3.8.78</h2>
       <ul class="log">
         <li><b>Permissions land before the transfer.</b> The bootstrap used to start the download and let the prompts arrive whenever they arrived; on this device that meant a transfer into a directory it could not write to, a sheet stuck at 2 %, and <code>POST_NOTIFICATIONS</code> never requested at all. <code>Grants.await()</code> now collects what is missing &mdash; storage on API 23&ndash;29, notifications on 33+ &mdash; posts one dialog and holds the worker until it is answered. A refusal is not retried: Android stops showing the dialog after the second one.</li>
