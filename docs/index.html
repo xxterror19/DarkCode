@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.67 &middot; build 172 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.68 &middot; build 173 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.768.229 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">c9f8014a43b60ab874edf8ab192167a430bea50733b9f02aa6c59ca1fa0c9a2e</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/c9f8014a43b60ab874edf8ab192167a430bea50733b9f02aa6c59ca1fa0c9a2e" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,23 +205,23 @@
       </div>
 
       <p class="expected">
-        Expected <code>c9f8014a43b60ab874edf8ab192167a430bea50733b9f02aa6c59ca1fa0c9a2e</code>
-        <button class="copy" type="button" data-copy="c9f8014a43b60ab874edf8ab192167a430bea50733b9f02aa6c59ca1fa0c9a2e">Copy</button>
+        Expected <code>875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab</code>
+        <button class="copy" type="button" data-copy="875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.67</h2>
+      <h2>3.8.68</h2>
       <ul class="log">
-        <li><b>WARP is back, and the notification says so.</b> 3.8.66 removed <code>libwireproxy.so</code> from the APK assuming the payload mirror was enough. It is not: the engine locates the tunnel through <code>HostPaths.resources_dir</code>, which is the APK's <code>nativeLibraryDir</code> (<code>lib/arm64-v8a</code>), and never looks at <code>files/engine</code>. With the file gone every <code>switch_mode WARP</code> returned &ldquo;the built-in tunnel is missing&rdquo;, the engine stayed in <code>mode = NONE</code>, the chip painted <code>Direct</code>, addresses came from the phone's own range and the notification read <code>Direct &middot; &lt;ip&gt;</code>. The library is back in the APK (10 617 126 bytes, byte-identical to the payload copy); 23 entries, 6 768 229 bytes.</li>
-        <li><b>The engine keeps its catch_unwind contract.</b> <code>libinfinite.so</code> rebuilt with the size profile (<code>opt-level = "z"</code>, <code>lto = "fat"</code>, <code>codegen-units = 1</code>, <code>strip = "symbols"</code>) but without <code>panic = "abort"</code>: the JNI entry points wrap every call in <code>catch_unwind</code> and answer a JSON error instead of taking the app down. Size 4 280 184 bytes.</li>
-        <li><b>Stays in the background.</b> The foreground service kept the engine running, but the app never asked for the battery-optimisation exemption, so Doze and the manufacturer power manager froze or closed the process after a while and the next launch painted the page from scratch. A new <b>Segundo plano</b> row in the menu shows whether the package is exempt, requests <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> once on first start and opens the manufacturer auto-launch list (HONOR, Huawei, MIUI, ColorOS, OriginOS) directly when one resolves. Verified on the phone: 90 s in the background, same pid, rotation and network jobs still ticking, the conversation intact on return.</li>        <li><b>Everything from 3.8.66 stays:</b> one 500 ms <code>Ticker</code> with named jobs, the <code>MutationObserver</code> in <code>Keep.java</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b>, <b>Diagn&oacute;stico</b>, <code>ApkProvider</code>, and <code>tools/smoke.ps1</code>.</li>
-        <li><b>Measured on the phone over wireless adb:</b> <code>warp api.ipify.org:443 via 18120 in 95&ndash;211 ms</code>; chip <code>WARP</code>; notification <code>WARP &middot; 2a09:bac1:7920:18::501:35</code>; New IP in <code>total=4939ms</code> landing on <code>2a09:bac1:7940:18::11:20c</code>; two chat replies through the route (<code>Total 78k</code>); HOME for 75 s kept the same pid and ticking jobs, and the task came back to the same conversation with no reload.</li>
+        <li><b>The background fleet re-arms itself.</b> <code>Warm</code>, <code>Net</code>, <code>Rotation</code> and <code>Pulse</code> registered only from <code>Boot.firstRun</code>, which runs from <code>MainActivity</code>. <code>EngineService</code> is <code>START_STICKY</code> and <code>BootReceiver</code> restarts it on boot, so if the system killed the process the engine came back and the notification returned but rotation and the keep-warm request stayed dead until the app was opened again. New <code>BgBoot.java</code> arms all four from <code>EngineService.onCreate</code>; each is idempotent, so the activity path and the service path converge on one fleet.</li>
+        <li><b>Verified with a kill.</b> <code>am crash com.morgan.infinite</code>: ActivityManager restarted <code>EngineService</code>, <code>ocfleet: fleet armed from service</code> in the log from the new pid, foreground notification id 41 back with <code>WARP &middot; &lt;ip&gt;</code>, then HOME for 60 s with the same pid and <code>ocnet</code>/<code>ocautorotate</code> ticking every 12 s.</li>
+        <li><b>HONOR auto-launch on.</b> In <b>Inicio de aplicaciones</b> the DarkCode switch was moved from <code>Gestionar manualmente</code> to <code>Gestionar autom&aacute;ticamente</code>, on top of the battery exemption granted in the app's own <b>Segundo plano</b> sheet (<code>Exenta &middot; el sistema no la cierra</code>). Screen off for 90 s: same pid, wake lock <code>OpenCodeInfinite::server</code> held; HONOR still throttles the Java ticker while the display is off, and the ticks resume on wake with no reload.</li>
+        <li><b>Everything from 3.8.67 stays:</b> <code>libwireproxy.so</code> back in the APK (23 entries, 6 768 229 bytes), <code>libinfinite.so</code> with its <code>catch_unwind</code> contract, the <b>Segundo plano</b> menu row and the <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> request, WARP chip and notification, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b>, <b>Diagn&oacute;stico</b>, <code>ApkProvider</code> and <code>tools/smoke.ps1</code>.</li>
       </ul>
       <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.67" rel="noopener">3.8.67 on GitHub</a>.
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.68" rel="noopener">3.8.68 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
@@ -232,7 +232,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.67 (172)</span>
+    <span>DarkCode Infinite &middot; 3.8.68 (173)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
