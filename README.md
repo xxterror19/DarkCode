@@ -11,8 +11,8 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.65 |
-| Size | 8.0 MB |
+| Version | 3.8.67 |
+| Size | 6.8 MB |
 | Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
@@ -31,7 +31,9 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 - **Rotates its outbound address.** When a free tier runs out of quota, the app obtains a new
   address and keeps working. The current address is always visible in the status bar and in the
   history panel.
-- **Dark by default.** The interface opens in dark mode on a fresh install and remembers whatever
+- **Stays in the background.** The engine runs inside a foreground service, and the app asks the
+  system for the battery-optimisation exemption on first start. **Menu → Segundo plano** shows
+  whether the package is exempt and opens the manufacturer auto-launch list in one tap.- **Dark by default.** The interface opens in dark mode on a fresh install and remembers whatever
   you choose afterwards.
 
 ---
@@ -162,6 +164,7 @@ character means the file was not the one published here.
 |---|---|
 | The app shows a blocking screen about the signature | The copy was modified. Uninstall it and install the APK from the official release. |
 | The progress bar does not move | Check the connection; the download resumes from the last byte. |
+| The app reloads after switching to another app | **Menu → Segundo plano**: grant the battery exemption and allow auto-launch and background activity in the manufacturer list. |
 | The workspace does not load | Open **Menu → Doctor** and read the report. |
 | The agent does not appear in the picker | **Menu → Repair configuration**, then reopen the app. |
 | A new address does not change anything | Turn **Auto** off, press **New IP**, and turn **Auto** back on. |
