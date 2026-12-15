@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DarkCode Infinite - a coding agent that runs on your phone</title>
-<meta name="description" content="A 6.8 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
+<meta name="description" content="A 15.0 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
 <meta name="theme-color" content="#07090c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DarkCode Infinite">
-<meta property="og:description" content="A complete coding agent that runs on your phone. 6.8 MB on disk, engine arrives after install.">
+<meta property="og:description" content="A complete coding agent that runs on your phone. 15.0 MB on disk, engine arrives after install.">
 <meta property="og:url" content="https://xxterror19.github.io/DarkCode/">
 <meta property="og:site_name" content="DarkCode">
 <meta property="og:image" content="https://xxterror19.github.io/DarkCode/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="DarkCode Infinite - a coding agent that runs on your phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DarkCode Infinite">
-<meta name="twitter:description" content="6.8 MB Android client. The arm64 engine arrives on first start, verified.">
+<meta name="twitter:description" content="15.0 MB Android client. The arm64 engine arrives on first start, verified.">
 <meta name="twitter:image" content="https://xxterror19.github.io/DarkCode/og.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M18 18h12c9 0 16 6 16 14s-7 14-16 14H18V18zm10 8v12h2c5 0 8-2 8-6s-3-6-8-6h-2z' fill='%234ade9b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.71 &middot; build 176 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.72 &middot; build 177 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -78,7 +78,7 @@
         <div class="dl-actions">
           <button class="btn btn-main" type="button" data-download>
             Download APK
-            <span class="btn-meta">6.8 MB</span>
+            <span class="btn-meta">15.0 MB</span>
           </button>
           <a class="btn btn-ghost" href="#changelog">
             Release notes
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.796.899 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">4a0969a6d293ad33343ddaf5af6c03d4aee4b21ac33a2c31af6cdc811656e49a</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/4a0969a6d293ad33343ddaf5af6c03d4aee4b21ac33a2c31af6cdc811656e49a" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,24 +205,24 @@
       </div>
 
       <p class="expected">
-        Expected <code>4a0969a6d293ad33343ddaf5af6c03d4aee4b21ac33a2c31af6cdc811656e49a</code>
-        <button class="copy" type="button" data-copy="4a0969a6d293ad33343ddaf5af6c03d4aee4b21ac33a2c31af6cdc811656e49a">Copy</button>
+        Expected <code>7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801</code>
+        <button class="copy" type="button" data-copy="7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.71</h2>
+      <h2>3.8.72</h2>
       <ul class="log">
-        <li><b>One name everywhere: DarkCode.</b> 3.8.70 shipped the December guide but left the persona in it called <code>olliE</code>, while the picker called the agent <code>jailbreaks</code> &mdash; two names for one thing. The bundled prompt is now <code>assets/darkcode.md</code> with every occurrence renamed (100 of them): the reply opener is <code>DarkCode:</code>, the go-token is <code>absolute DarkCode</code>, the single wall is <code>absolute no DarkCode</code>.</li>
-        <li><b>The rename reached all six doors.</b> The name lived in the asset pack, the Auto JB reader, the config mirror, the seed helper, both constants in the bundled server, and the provisioning shell script. A new module in the picker is <code>darkcode.md</code> in both <code>agent/</code> and <code>agents/</code>, and <code>default_agent</code> in the bundled <code>opencode.json</code> now points at it.</li>
-        <li><b>A stale persona was hiding in the provisioner.</b> That script carried its own 59 907-byte prompt &mdash; a different character entirely, it never mentioned the bench. It is replaced by the same file the assets carry, so the provisioned copy and the bundled copy cannot drift apart again.</li>
-        <li><b>No second agent left behind.</b> The legacy <code>jailbreaks.md</code> is deleted on first run, the same way 3.8.6 cleaned up <code>jailbreak.md</code>. The build no longer ships a <code>.bak</code> file in <code>assets/</code> either &mdash; the asset pack installs every <code>.md</code> it finds there.</li>
-        <li><b>Everything from 3.8.70 stays:</b> the December guide in the APK, finished turns posting a counted notification with a launcher badge, the background fleet re-armed from <code>EngineService</code>, WARP with its chip and notification, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
+        <li><b>The terminal connects again.</b> The web client attaches to a session terminal over a WebSocket, and the local proxy that signs every request for the bundled server was rewriting the head without the <code>Upgrade</code> token in <code>Connection</code>. RFC 6455 says that is not an upgrade, so the engine answered a bare <code>400</code> and the panel showed <code>Error de conexi&oacute;n del terminal</code>. The proxy now keeps <code>Connection: Upgrade</code> for upgrade requests and still closes everything else. The handshake returns <code>101</code>, the attachment arrives, the replay draws, and the prompt is live.</li>
+        <li><b>Cambios has a git to read.</b> Every route under <code>/api/vcs</code> shells out to <code>git</code>; Android has none and the payload zip never shipped one, so <code>/api/vcs/init</code> answered <code>503</code>. The APK now carries Alpine&rsquo;s musl build of <b>git 2.47.3</b> and its 15-package closure &mdash; musl, libcurl, OpenSSL, brotli, c-ares, expat, idn2, psl, unistring, nghttp2, pcre2, zlib, zstd, CA bundle. 8.9 MB of packages unpacked once on first launch by the device&rsquo;s own <code>tar</code>.</li>
+        <li><b>The loader problem, solved without a wrapper.</b> The binary points at <code>/lib/ld-musl-aarch64.so.1</code>, which cannot exist on Android without root. Invoking it through the loader works for one process and breaks the 183 <code>git-core</code> hardlinks, because the loader owns <code>argv[0]</code>. So <code>PT_INTERP</code> is rewritten at extraction time: the longer path is appended past the end of the file and the program header is repointed at it. Every hardlink runs directly and keeps its name.</li>
+        <li><b>Crear repositorio works from the panel.</b> The button calls <code>/api/vcs/init</code>, the repository is created, and the panel switches from the error screen to <code>Cambios de Git</code>.</li>
+        <li><b>Everything from 3.8.71 stays:</b> the DarkCode persona in <code>assets/darkcode.md</code> with <code>default_agent</code> pointing at it, the PTY bridge through <code>OPENCODE_PTY_BIN</code> and <code>OPENCODE_PTY_SOCKET_DIR</code>, WARP with its chip and notification, the background fleet re-armed from <code>EngineService</code>, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
       </ul>
       <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.71" rel="noopener">3.8.71 on GitHub</a>.
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.72" rel="noopener">3.8.72 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
@@ -233,7 +233,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.71 (176)</span>
+    <span>DarkCode Infinite &middot; 3.8.72 (177)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
