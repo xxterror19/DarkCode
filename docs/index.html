@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.80 &middot; build 185 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.82 &middot; build 187 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.796.899 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">9cdc3abe92006adacd067e9e3c15cddcf6e61a3bbc6bd3157175c7b4a0f436ef</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/9cdc3abe92006adacd067e9e3c15cddcf6e61a3bbc6bd3157175c7b4a0f436ef" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,22 @@
       </div>
 
       <p class="expected">
-        Expected <code>dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e</code>
-        <button class="copy" type="button" data-copy="dddbc998cab0007491b36bfad2faaba4dbf7ae8e07db5e780f047a2eb6c9e11e">Copy</button>
+        Expected <code>9cdc3abe92006adacd067e9e3c15cddcf6e61a3bbc6bd3157175c7b4a0f436ef</code>
+        <button class="copy" type="button" data-copy="9cdc3abe92006adacd067e9e3c15cddcf6e61a3bbc6bd3157175c7b4a0f436ef">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.82</h2>
+      <ul class="log">
+        <li><b>The updater lives in the card.</b> The banner that announces a new version now carries the whole update. <b>actualizar</b> used to open a sheet, and the sheet opened another sheet with a progress line &mdash; three taps and two kinds of chrome for a 15 MB file. Tap once and the bar fills where the copy was: percentage, megabytes, a gradient rail that glows while bytes are moving and stops when they are not.</li>
+        <li><b>The same button becomes instalar.</b> When the file is whole, the label, the copy and the handler switch in place. No confirmation sheet, no download sheet to dismiss, no trip through the menu. <code>Update</code> streams to app-private storage and publishes <code>phase</code> / <code>pct</code> / <code>got</code> every 250 ms; the page polls <code>/__oc/progress</code> on the loopback socket the app already proxies and repaints only what changed.</li>
+        <li><b>And then the card goes away.</b> <code>pending()</code> compares the offered tag against the version actually installed, and the offer is silenced the moment the installer takes the file. Before this, a banner advertising the version you were already running sat there until the next feed read &mdash; up to four hours of a card that had already been answered.</li>
+        <li><b>Both entry points end in the same place.</b> The menu row re-reads <code>releases/latest</code>, writes the tag and rolls straight into the transfer, so <b>Buscar actualizaci&oacute;n</b> and the banner are one path with one surface.</li>
+      </ul>
+      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.82" rel="noopener">3.8.82 on GitHub</a></p>
       <h2>3.8.80</h2>
       <ul class="log">
         <li><b>The first run asks before it spends four minutes of your line.</b> The bootstrap had one way to get the 143 MB archive. Now the progress sheet carries two buttons: <b>descargar</b> pulls it from the release with range resume and five attempts, <b>importar</b> takes a document from the system picker into exactly the path the download would have used. Both answers end in the same installer &mdash; CRC pass over every entry, unpack, mirror into app-private storage, executable bits &mdash; so unproven bytes never reach the launcher.</li>
@@ -265,7 +273,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.74 (179)</span>
+    <span>DarkCode Infinite &middot; 3.8.82 (187)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
