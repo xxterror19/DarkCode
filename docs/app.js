@@ -1,6 +1,6 @@
 const APK_URL = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.8.68.apk';
-const EXPECTED = '875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab';
+const APK_NAME = 'DarkCode-Infinite-3.8.69.apk';
+const EXPECTED = '286158f1649497494450b2a1440b9b208eb8a5012a21b0b73f95f07d43237ae0';
 
 /* background: drifting code, dim enough to read over */
 
@@ -336,7 +336,7 @@ async function check(file) {
   resultHash.textContent = digest;
   if (digest === EXPECTED) {
     result.className = 'result ok';
-    resultVerdict.textContent = 'Match. This is the published 3.8.68 APK.';
+    resultVerdict.textContent = 'Match. This is the published 3.8.69 APK.';
   } else {
     result.className = 'result bad';
     resultVerdict.textContent = 'Mismatch. This file is not the published build.';

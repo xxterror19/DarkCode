@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.68 &middot; build 173 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.69 &middot; build 174 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -88,7 +88,7 @@
       </div>
 
       <ul class="facts">
-        <li><b>6,768,229</b> bytes</li>
+        <li><b>6,772,325</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -108,12 +108,12 @@
         <p class="note">One file, one build. The checksum above and the table below come from it.</p>
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
-          <tr><th>Size</th><td>6.768.229 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab</code></td></tr>
+          <tr><th>Size</th><td>6.772.325 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">286158f1649497494450b2a1440b9b208eb8a5012a21b0b73f95f07d43237ae0</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/286158f1649497494450b2a1440b9b208eb8a5012a21b0b73f95f07d43237ae0" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,23 +205,23 @@
       </div>
 
       <p class="expected">
-        Expected <code>875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab</code>
-        <button class="copy" type="button" data-copy="875c0a2ab710c58e028e81a95a6e05ef05c976dce97fb39033986a905c49cbab">Copy</button>
+        Expected <code>286158f1649497494450b2a1440b9b208eb8a5012a21b0b73f95f07d43237ae0</code>
+        <button class="copy" type="button" data-copy="286158f1649497494450b2a1440b9b208eb8a5012a21b0b73f95f07d43237ae0">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.68</h2>
+      <h2>3.8.69</h2>
       <ul class="log">
-        <li><b>The background fleet re-arms itself.</b> <code>Warm</code>, <code>Net</code>, <code>Rotation</code> and <code>Pulse</code> registered only from <code>Boot.firstRun</code>, which runs from <code>MainActivity</code>. <code>EngineService</code> is <code>START_STICKY</code> and <code>BootReceiver</code> restarts it on boot, so if the system killed the process the engine came back and the notification returned but rotation and the keep-warm request stayed dead until the app was opened again. New <code>BgBoot.java</code> arms all four from <code>EngineService.onCreate</code>; each is idempotent, so the activity path and the service path converge on one fleet.</li>
-        <li><b>Verified with a kill.</b> <code>am crash com.morgan.infinite</code>: ActivityManager restarted <code>EngineService</code>, <code>ocfleet: fleet armed from service</code> in the log from the new pid, foreground notification id 41 back with <code>WARP &middot; &lt;ip&gt;</code>, then HOME for 60 s with the same pid and <code>ocnet</code>/<code>ocautorotate</code> ticking every 12 s.</li>
-        <li><b>HONOR auto-launch on.</b> In <b>Inicio de aplicaciones</b> the DarkCode switch was moved from <code>Gestionar manualmente</code> to <code>Gestionar autom&aacute;ticamente</code>, on top of the battery exemption granted in the app's own <b>Segundo plano</b> sheet (<code>Exenta &middot; el sistema no la cierra</code>). Screen off for 90 s: same pid, wake lock <code>OpenCodeInfinite::server</code> held; HONOR still throttles the Java ticker while the display is off, and the ticks resume on wake with no reload.</li>
-        <li><b>Everything from 3.8.67 stays:</b> <code>libwireproxy.so</code> back in the APK (23 entries, 6 768 229 bytes), <code>libinfinite.so</code> with its <code>catch_unwind</code> contract, the <b>Segundo plano</b> menu row and the <code>REQUEST_IGNORE_BATTERY_OPTIMIZATIONS</code> request, WARP chip and notification, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b>, <b>Diagn&oacute;stico</b>, <code>ApkProvider</code> and <code>tools/smoke.ps1</code>.</li>
+        <li><b>Finished turns ring the phone.</b> The shell listened to the engine's own event counter, which the watcher feeds, not the page — a normal chat turn never moved it, so the &ldquo;finished&rdquo; notice almost never appeared. Now the page observer calls <code>ocNative.done()</code> through the JS bridge at the moment the assistant stops streaming (the same hook that already played the chime) and <code>EngineService.notifyDone</code> stays as the second door. One counter, one notification id.</li>
+        <li><b>A number on the icon.</b> <code>DoneNotify</code> keeps the pending count, stamps <code>setNumber</code> on the row, sets <code>BADGE_ICON_SMALL</code> and category <code>MESSAGE</code>, and writes <code>n terminadas</code> as sub-text once a second finish piles up. Measured on the phone: <code>number=1</code> in the shade and a <code>1</code> painted on the DarkCode icon by the HONOR launcher.</li>
+        <li><b>Silent while you are in the app.</b> <code>onResume</code> clears the counter and cancels the row, <code>onPause</code> clears the foreground flag; <code>fire()</code> returns at once while the flag is on. A turn that ends with the chat open posts nothing, a turn that ends away from it is counted once.</li>
+        <li><b>Everything from 3.8.68 stays:</b> the background fleet re-armed from <code>EngineService</code> (<code>ocfleet</code>), <b>Segundo plano</b> with the battery exemption, WARP with its chip and notification, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
       </ul>
       <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.68" rel="noopener">3.8.68 on GitHub</a>.
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.69" rel="noopener">3.8.69 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
@@ -232,7 +232,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.68 (173)</span>
+    <span>DarkCode Infinite &middot; 3.8.69 (174)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
