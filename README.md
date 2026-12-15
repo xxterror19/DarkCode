@@ -11,8 +11,9 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.49 |
-| Size | 8.2 MB |
+| Version | 3.8.63 |
+| Size | 8.1 MB |
+| Engine | OpenCode Infinite v2.65.0, `aarch64-linux-android` |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
 | Internet | Required on first launch and while working |

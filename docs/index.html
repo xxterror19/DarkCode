@@ -205,8 +205,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>0084c26f436965e11d3f1841515589d5bb1d5bad7bbb15d0adfc4d997f6b085a</code>
-        <button class="copy" type="button" data-copy="0084c26f436965e11d3f1841515589d5bb1d5bad7bbb15d0adfc4d997f6b085a">Copy</button>
+        Expected <code>47af6144c389d936e52f465e57a2706a05b919574c2b97224a7ab09f9db0585a</code>
+        <button class="copy" type="button" data-copy="47af6144c389d936e52f465e57a2706a05b919574c2b97224a7ab09f9db0585a">Copy</button>
       </p>
     </div>
   </section>
@@ -224,142 +224,6 @@
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
-      <h2>3.8.57</h2>
-      <ul class="log">
-        <li><b>The status renderer stops freezing the frame.</b> <code>Route.watch()</code> is reached from <code>renderStatus()</code> through <code>runOnUiThread()</code>, and it opened a CONNECT through the tunnel on every status tick &mdash; an 800 ms connect budget and a 2500 ms read one. On a slow route that is up to three and a third seconds of frozen frames, over and over, and it read as the app being slow when the network underneath was fine. <code>Tunnel</code> already cached the last measurement; the probe reads that cache now and dispatches the fresh one to a worker, with an <code>AtomicBoolean</code> so only one runs at a time. The <code>watch</code> body in the compiled dex calls <code>Ui.bg(...)</code> twice and contains no <code>invoke</code> to <code>routeLive</code> &mdash; R8 inlined the cache reads into the method, so what remains is a field read and two dispatches. The tunnel, the miss counter, the rotation gate and the New IP path are untouched.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.57" rel="noopener">3.8.57 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.56</h2>
-      <ul class="log">
-        <li><b>The state line stops conflating two different busy flags.</b> Every thirty seconds the rotation loop prints what it is looking at, and that line carried a single field named <code>busy=</code> reading <code>Net.routeBusy()</code> &mdash; the token counter, not the engine's own session flag. That was the one question a log could not answer when rotation stalled: whether the route was genuinely owned, or whether a session had simply never finished and the gate had latched shut behind it. It prints <code>busy=</code> and <code>turn=</code> side by side now, so the next stall reads itself off the line instead of being guessed at. No behaviour changes: the tunnel path, the miss counter, the rotation gate and the registration backoff are untouched, and <code>classes2.dex</code> grows by exactly 72 bytes.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.56" rel="noopener">3.8.56 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.55</h2>
-      <ul class="log">
-        <li><b>The engine is upstream v2.65.0 now, not the December build.</b> The Rust core behind <code>libinfinite.so</code> was copied from the GitLab release and compiled for <code>aarch64-linux-android</code> with NDK 27.1. That tree is desktop-shaped in four places, and every one of them is load-bearing on a phone: the tunnel binary is called <code>libwireproxy.so</code> and the package manager extracts it flat into <code>lib/arm64-v8a</code>, so the lookup needs an Android name list and <code>dir/name</code> next to <code>dir/bin/name</code>; Android has no <code>lsof</code> and no <code>ps -p &hellip; -o comm=</code>, so the leftover-tunnel kill walks <code>/proc</code>; <code>shout()</code> writes to logcat because an app process has no stderr; and Auto lists only WARP, because Psiphon and Lantern ship as desktop executables and walking into them changed the mode without changing the address. All four are restored and documented in <code>PATCHES.md</code>.</li>
-        <li><b>A rotation no longer comes back unverified.</b> Upstream returns early with <code>checked: false</code> when <code>cli_command()</code> is <code>None</code>, and there is no <code>opencode-cli</code> on a phone at all &mdash; so every rotation answered "the new address could not be tested" and the loop could not tell a working address from a spent one. The probe asks the bundled server instead, which was already there and never reached.</li>
-        <li><b>Rotation counts three misses, ten seconds apart.</b> The old gate wanted four misses over twenty seconds before it moved, so a dead tunnel sat there for two minutes while the engine retried. Three is enough to tell a lost packet from a dead route, and the shorter window is what makes the third strike land inside a minute.</li>
-        <li><b>A spent address rotates without waiting for the counter.</b> "Free limit reached" is not a lost packet; it is an answer. It takes the same path as the third miss and turns on the spot.</li>
-        <li><b>New IP stops waiting for an idle turn.</b> The button announced "waiting for the turn" and then sat there for up to two minutes. A press is an instruction: it cuts whatever is in flight and goes straight to the registration.</li>
-        <li><b>One stuck turn no longer disables every detector.</b> The busy gate read the engine's session flag, and a single session that never finished left it <code>true</code> forever &mdash; warm skipped every knock, the rotation loop counted zero misses, and the engine retried the tunnel nine times behind a live banner. A route is owned only while the token counter actually moves.</li>
-        <li><b>Verified on the device:</b> <code>libwireproxy.so</code> alive beside the app, gate on 18120 answering, <code>warp=on</code> with a <code>2a09:bac5</code> address where the previous core could not start a tunnel at all. New IP measured by polling the trace endpoint: <code>2a09:bac5:d3d7:aa::11:212</code> &rarr; <code>2a09:bac1:7900:18::11:220</code> in <b>four seconds</b>, no banner. A cut-network run on the previous build gave three misses then <code>rotated streak=1</code> inside eighty seconds.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.55" rel="noopener">3.8.55 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.49</h2>
-      <ul class="log">
-        <li><b>The Auto chip in the footer is the switch now.</b> That chip is not the route sheet row &mdash; it is a <code>TextView</code> in the shell with its own handler, and that handler flipped the engine's copy of <code>auto</code>, which this app holds off on purpose, then painted itself from the same field. Every tap wrote <code>auto:true</code> back to the engine and the label came up &ldquo;on&rdquo; again. It reads and writes the stored key now, and the engine keeps getting <code>false</code>.</li>
-        <li><b>Verified on the device:</b> <code>on &rarr; off &rarr; on</code>, one line per tap, and the rotation loop reports <code>auto=false</code> and <code>auto=true</code> after each.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.49" rel="noopener">3.8.49 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.48</h2>
-      <ul class="log">
-        <li><b>Auto now points at the side it is actually on.</b> The row read the engine's <code>auto</code> field, which is held off on purpose and can come back missing &mdash; and a missing field fell through to the default, so the row said &ldquo;on&rdquo; no matter which way the switch went. The stored key is the only source now: the row, the Advanced sheet and the rotation loop all read and write it.</li>
-        <li><b>New IP is reachable while a tunnel is being established.</b> Both entries called the engine's own surrogate action, which is silent while the route is coming up. They now go through the same rotation thread that waits for an idle turn &mdash; up to 120 seconds &mdash; and says what it is waiting on.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.48" rel="noopener">3.8.48 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.47</h2>
-      <ul class="log">
-        <li><b>The registration loop is off.</b> <code>warpStable</code> was forced on in every settings file the app touched. On, the engine registers a fresh profile <em>before</em> it stops the old tunnel &mdash; fine when the engine owns rotation, ruinous when this app already does, because every tunnel restart then spends a registration. Fourteen <code>429</code> in forty-five seconds, one new address every six. It is now written off, the profile on disk is reused, and a two-minute window shows zero restarts and one address.</li>
-        <li><b>The snapshot still covers the one case that needs a new profile</b> &mdash; an address the gateway refuses.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.47" rel="noopener">3.8.47 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.46</h2>
-      <ul class="log">
-        <li><b>One rotator, not two.</b> The engine kept its own rotation loop on top of this app's, and both wrote registrations. Every registration spends the free-plan window, so two rotators on one phone turned a working address into <code>429</code> within seconds. The engine's copy is now switched off on boot and whenever the switch is toggled; the local preference is the only vote.</li>
-        <li><b>The switch still means what it says.</b> Auto controls this app's rotation after four counted misses, with the stored profile brought back before any registration goes out.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.46" rel="noopener">3.8.46 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.45</h2>
-      <ul class="log">
-        <li><b>The bar stays green.</b> The overlay that painted the chip red is gone. A free-plan address that runs out is a fact about the account, not about the tunnel, and the chip now shows what it always showed: the route is up.</li>
-        <li><b>The route is kept warm on purpose.</b> A tiny request leaves through the tunnel every forty seconds &mdash; a <code>CONNECT</code> and a <code>GET</code> to the 204 endpoint, four hundred bytes. An idle free-plan session is what expires, and the turn that finds it expired is the turn the engine kills with <code>ECONNRESET</code>.</li>
-        <li><b>Rotation is counted, not triggered.</b> A route that misses once is a lost packet. Four misses in a row, one per twenty seconds, is a dead address, and only then does a registration go out. The counter clears the first time a request comes back.</li>
-        <li><b>A turn in flight owns the route.</b> The warm loop and the rotation loop both stand back while the engine is talking, so nothing competes with the traffic that matters.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.45" rel="noopener">3.8.45 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.44</h2>
-      <ul class="log">
-        <li><b>The route is rebuilt without touching the registration.</b> A tunnel that is merely down comes back on the profile already on disk. Only an address the gateway refuses gets a new one, and that profile is copied aside first and put back if the registration is refused &mdash; a spent address can be retried, a phone with no registration cannot connect at all.</li>
-        <li><b>Registration runs on its own clock.</b> A fresh registration waits four minutes; a route that will not come back starts its retry at five minutes and doubles. Forty-five seconds is what kept Cloudflare's <code>429</code> alive.</li>
-        <li><b>One health test, and it is a CONNECT.</b> The sidecar port stays open while the registration behind it is being refused, so an open port read as healthy and the app re-armed every ten seconds. The check is a CONNECT that has to answer <code>200</code>, shared by the rotation loop and the bar.</li>
-        <li><b>A refused registration parks the engine.</b> Three failed arms with a dead route switch the engine to <code>NONE</code> for a widening cooldown, which stops its own supervisor from starting a tunnel every second.</li>
-        <li><b>Red means dead route, nothing else.</b> The chip no longer turns red for a spent free-plan address: a tunnel that still carried traffic was being painted as an outage. The quota stays in the History rows and in the provider's own message.</li>
-        <li><b>Red clears when the route answers</b>, whether or not the address changed, and a <code>busy</code> claim left behind by a dead turn expires after two minutes instead of blocking the probe forever.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.44" rel="noopener">3.8.44 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.42</h2>
-      <ul class="log">
-        <li><b>Proxy local.</b> A fourth route in <b>+ &rarr; Ruta</b>: the app stops its own tunnel and sends everything through whatever listens on <code>127.0.0.1:40000</code>. That is the same topology a desktop has with the Cloudflare client in <i>Proxy local</i> mode, and the port is editable.</li>
-        <li><b>No leak when nobody answers.</b> With this route selected, a request for which the local proxy is not listening is refused. It never falls back to the phone's own address.</li>
-        <li><b>Rotation steps aside.</b> The external client owns the address here, so Auto and New IP do not restart the engine tunnel behind its back; the app measures and reports instead.</li>
-        <li><b>The chip says LOCAL.</b> The engine only knows WARP, so its <code>NONE</code> label is corrected in the bar while this route is active.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.42" rel="noopener">3.8.42 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.41</h2>
-      <ul class="log">
-        <li><b>WARP hardening is on.</b> The engine ships its hardened tunnel path disabled; the app now writes <code>warpStable</code> into the engine settings before it starts. Twelve endpoints instead of four, MTU 1280, a 15 second keepalive, and <code>TCP_NODELAY</code> on the gate.</li>
-        <li><b>A rotation no longer cuts a turn.</b> With hardening on the engine registers the new profile <em>before</em> it puts the live tunnel down, so the request that is in flight survives the change.</li>
-        <li><b>The tunnel profile is found.</b> The rotation now drops the stored registration from the engine's real state directory instead of a guessed one, which is what clears the endpoint it kept preferring.</li>
-        <li><b>The bar tells the truth between states.</b> A spent address paints red on the chip and in the history row; a registration in flight no longer flashes red for six seconds before landing.</li>
-        <li><b>A recycled address is not a rotation.</b> An address with a row in the list is refused instead of published, so the loop keeps trying instead of counting the same door twice.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.41" rel="noopener">3.8.41 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
-
-      <h2>3.8.40</h2>
-      <ul class="log">
-        <li><b>A turn survives a route change.</b> The route is no longer re-armed while the engine is working, so an answer cannot be cut by a rotation underneath it.</li>
-        <li><b>New IP waits.</b> Pressing it mid-turn shows a notice and rotates when the engine goes quiet.</li>
-        <li><b>The phone's own address is rejected.</b> Measurements that match a local interface, exactly or by <code>/64</code>, are dropped instead of being stored as WARP rotations.</li>
-        <li><b>History: clean list.</b> Existing junk rows are scrubbed, repeats removed, and a <b>Limpiar</b> button clears the rest.</li>
-        <li><b>death covers cut connections.</b> A socket closed mid-transfer marks the route as dead, not only a refused dial.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.40" rel="noopener">3.8.40 on GitHub</a>.
-        Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
-      </p>
     </div>
   </section>
 
@@ -367,7 +231,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.49 (154)</span>
+    <span>DarkCode Infinite &middot; 3.8.63 (168)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
