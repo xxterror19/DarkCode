@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DarkCode Infinite - a coding agent that runs on your phone</title>
-<meta name="description" content="A 14.7 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
+<meta name="description" content="A 14.9 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
 <meta name="theme-color" content="#07090c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DarkCode Infinite">
-<meta property="og:description" content="A complete coding agent that runs on your phone. 14.7 MB on disk, engine arrives after install.">
+<meta property="og:description" content="A complete coding agent that runs on your phone. 14.9 MB on disk, engine arrives after install.">
 <meta property="og:url" content="https://xxterror19.github.io/DarkCode/">
 <meta property="og:site_name" content="DarkCode">
 <meta property="og:image" content="https://xxterror19.github.io/DarkCode/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="DarkCode Infinite - a coding agent that runs on your phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DarkCode Infinite">
-<meta name="twitter:description" content="14.7 MB Android client. The arm64 engine arrives on first start, verified.">
+<meta name="twitter:description" content="14.9 MB Android client. The arm64 engine arrives on first start, verified.">
 <meta name="twitter:image" content="https://xxterror19.github.io/DarkCode/og.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M18 18h12c9 0 16 6 16 14s-7 14-16 14H18V18zm10 8v12h2c5 0 8-2 8-6s-3-6-8-6h-2z' fill='%234ade9b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.74 &middot; build 179 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.78 &middot; build 183 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -78,7 +78,7 @@
         <div class="dl-actions">
           <button class="btn btn-main" type="button" data-download>
             Download APK
-            <span class="btn-meta">14.7 MB</span>
+            <span class="btn-meta">14.9 MB</span>
           </button>
           <a class="btn btn-ghost" href="#changelog">
             Release notes
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.796.899 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,21 @@
       </div>
 
       <p class="expected">
-        Expected <code>986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2</code>
-        <button class="copy" type="button" data-copy="986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2">Copy</button>
+        Expected <code>d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733</code>
+        <button class="copy" type="button" data-copy="d3a7afb4622d061542d85dd4d8daf7c3ae019aa5bc0f233d65c202b3e7a7e733">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.78</h2>
+      <ul class="log">
+        <li><b>Permissions land before the transfer.</b> The bootstrap used to start the download and let the prompts arrive whenever they arrived; on this device that meant a transfer into a directory it could not write to, a sheet stuck at 2 %, and <code>POST_NOTIFICATIONS</code> never requested at all. <code>Grants.await()</code> now collects what is missing &mdash; storage on API 23&ndash;29, notifications on 33+ &mdash; posts one dialog and holds the worker until it is answered. A refusal is not retried: Android stops showing the dialog after the second one.</li>
+        <li><b>The icon is the raster again.</b> 3.8.72 shipped two files under one resource name; <code>aapt2 dump resources</code> proved the 267 783-byte PNG was the live one. 3.8.74 removed it and redrew the dead vector &mdash; which is what put a green <code>&gt;</code> on the launcher. The neon plate is back byte for byte and the ghost file is deleted, so the resource has nowhere else to fall.</li>
+        <li><b>The shade keeps the address the app measured.</b> <code>notifyEngine</code> read the engine's own stale copy; it now prefers <code>Net.lastIp</code> &mdash; the value the chip paints &mdash; and <code>Rotate</code> fires the service <code>refresh</code> action the instant it publishes, instead of waiting out a 300 s reserve.</li>
+      </ul>
+      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.78" rel="noopener">3.8.78 on GitHub</a></p>
       <h2>3.8.74</h2>
       <ul class="log">
         <li><b>Cold start cut in half.</b> <code>windowBackground</code> was a flat colour, so the launch window handed over an empty dark rectangle and the app only looked alive once the WebView had inflated. It is now a gradient with the glyph centred on it: the brand paints the instant the task is created. <code>am start -W</code> went from <b>1978&ndash;2468 ms</b> to <b>1085&ndash;1615 ms</b> on the same device, three runs each.</li>
