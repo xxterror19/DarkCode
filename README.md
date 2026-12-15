@@ -8,15 +8,15 @@ DarkCode Infinite is a self-contained Android application. It ships a compact la
 downloads its engine on first launch, keeps everything on the device, and opens a full agent
 workspace in a native window. No terminal, no root, no companion computer, no API key of your own.
 
-| | |
-|---|---|
-| Package | `com.morgan.infinite` |
-| Version | 3.8.72 |
-| Size | 15.0 MB |
-| Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
-| Platform | Android 7.0 or newer · arm64-v8a |
-| Price | Free |
-| Internet | Required on first launch and while working |
+     
+ --- --- 
+  Package   `com.morgan.infinite`  
+  Version   3.8.72  
+  Size   15.0 MB  
+  Engine   OpenCode Infinite v2.66.0, `aarch64-linux-android`  
+  Platform   Android 7.0 or newer · arm64-v8a  
+  Price   Free  
+  Internet   Required on first launch and while working  
 
 ---
 
@@ -115,12 +115,12 @@ its own schedule, so the baseline is recorded and checked instead of remembered:
 `docs/upstream.json` holds the commit, the release tag and the moment it was taken. The check runs
 every three days and reports one line, not a diff. What it exists to catch, in this order:
 
-| File | Why it matters here |
-|---|---|
-| `engine/warp.rs` | endpoint pool, registration order, `warpStable` defaults |
-| `engine/mod.rs` | `new_ip`, `rotate_until_answer`, the saved settings keys |
-| `warp_direct.rs` | how the tunnel is started, stopped and rotated |
-| `engine/net.rs` | the gate, socket options, timeouts |
+  File   Why it matters here  
+ --- --- 
+  `engine/warp.rs`   endpoint pool, registration order, `warpStable` defaults  
+  `engine/mod.rs`   `new_ip`, `rotate_until_answer`, the saved settings keys  
+  `warp_direct.rs`   how the tunnel is started, stopped and rotated  
+  `engine/net.rs`   the gate, socket options, timeouts  
 
 When it moves: read the diff of those four first, rebuild with
 `build.ps1 -Version <next> -Code <next>`, publish, then re-record the baseline.
@@ -160,14 +160,14 @@ character means the file was not the one published here.
 
 ## Troubleshooting
 
-| Symptom | What to do |
-|---|---|
-| The app shows a blocking screen about the signature | The copy was modified. Uninstall it and install the APK from the official release. |
-| The progress bar does not move | Check the connection; the download resumes from the last byte. |
-| The app reloads after switching to another app | **Menu → Segundo plano**: grant the battery exemption and allow auto-launch and background activity in the manufacturer list. |
-| The workspace does not load | Open **Menu → Doctor** and read the report. |
-| The agent does not appear in the picker | **Menu → Repair configuration**, then reopen the app. |
-| A new address does not change anything | Turn **Auto** off, press **New IP**, and turn **Auto** back on. |
+  Symptom   What to do  
+ --- --- 
+  The app shows a blocking screen about the signature   The copy was modified. Uninstall it and install the APK from the official release.  
+  The progress bar does not move   Check the connection; the download resumes from the last byte.  
+  The app reloads after switching to another app   **Menu → Segundo plano**: grant the battery exemption and allow auto-launch and background activity in the manufacturer list.  
+  The workspace does not load   Open **Menu → Doctor** and read the report.  
+  The agent does not appear in the picker   **Menu → Repair configuration**, then reopen the app.  
+  A new address does not change anything   Turn **Auto** off, press **New IP**, and turn **Auto** back on.  
 
 ---
 

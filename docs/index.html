@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.72 &middot; build 177 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.73 &middot; build 178 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.796.899 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,22 @@
       </div>
 
       <p class="expected">
-        Expected <code>7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801</code>
-        <button class="copy" type="button" data-copy="7c21e52847cf19e21610e754c74300ae5a6c525a29a1135dfbb80e2ea8bf1801">Copy</button>
+        Expected <code>fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd</code>
+        <button class="copy" type="button" data-copy="fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.73</h2>
+      <ul class="log">
+        <li><b>All-files access is declared, so Android grants it.</b> 3.8.72 opened the <b>Acceso a todos los archivos</b> settings row but never declared <code>MANAGE_EXTERNAL_STORAGE</code> in the manifest. The activity resolved and the switch rendered, but it was bound to a permission the package did not request, so every tap was discarded and <code>appops get</code> kept answering <code>default</code>. The manifest now carries the line; <code>appops set &hellip; allow</code> sticks and the engine reaches shared storage from the app UID.</li>
+        <li><b>Verified on the device, not assumed.</b> <code>MANAGE_EXTERNAL_STORAGE: allow</code>, and the engine lists <code>/sdcard/Download</code> with <code>1077(external_storage)</code> in its supplementary groups.</li>
+        <li><b><code>targetSdk</code> stays 28 on purpose.</b> The boot path relies on legacy storage semantics and the payload&rsquo;s own probe in <code>Download/.ocboot-probe</code>; raising it would move the adapter paths the engine hard-codes. Declaring the permission is what the pre-30 branch checks, and 28 is what the rest of the boot expects.</li>
+        <li><b>Everything from 3.8.72 stays:</b> the proxy keeping <code>Connection: Upgrade</code> so the terminal WebSocket answers <code>101</code>, git <b>2.47.3</b> with <code>PT_INTERP</code> retargeted at extraction, the DarkCode persona, the PTY bridge, WARP with its chip and notification, the 500 ms <code>Ticker</code>, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
+      </ul>
+      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.73" rel="noopener">3.8.73 on GitHub</a></p>
       <h2>3.8.72</h2>
       <ul class="log">
         <li><b>The terminal connects again.</b> The web client attaches to a session terminal over a WebSocket, and the local proxy that signs every request for the bundled server was rewriting the head without the <code>Upgrade</code> token in <code>Connection</code>. RFC 6455 says that is not an upgrade, so the engine answered a bare <code>400</code> and the panel showed <code>Error de conexi&oacute;n del terminal</code>. The proxy now keeps <code>Connection: Upgrade</code> for upgrade requests and still closes everything else. The handshake returns <code>101</code>, the attachment arrives, the replay draws, and the prompt is live.</li>
@@ -233,7 +241,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.72 (177)</span>
+    <span>DarkCode Infinite &middot; 3.8.73 (178)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
