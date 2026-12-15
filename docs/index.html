@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DarkCode Infinite - a coding agent that runs on your phone</title>
-<meta name="description" content="A 15.0 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
+<meta name="description" content="A 14.7 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
 <meta name="theme-color" content="#07090c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DarkCode Infinite">
-<meta property="og:description" content="A complete coding agent that runs on your phone. 15.0 MB on disk, engine arrives after install.">
+<meta property="og:description" content="A complete coding agent that runs on your phone. 14.7 MB on disk, engine arrives after install.">
 <meta property="og:url" content="https://xxterror19.github.io/DarkCode/">
 <meta property="og:site_name" content="DarkCode">
 <meta property="og:image" content="https://xxterror19.github.io/DarkCode/og.png">
@@ -18,7 +18,7 @@
 <meta property="og:image:alt" content="DarkCode Infinite - a coding agent that runs on your phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DarkCode Infinite">
-<meta name="twitter:description" content="15.0 MB Android client. The arm64 engine arrives on first start, verified.">
+<meta name="twitter:description" content="14.7 MB Android client. The arm64 engine arrives on first start, verified.">
 <meta name="twitter:image" content="https://xxterror19.github.io/DarkCode/og.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M18 18h12c9 0 16 6 16 14s-7 14-16 14H18V18zm10 8v12h2c5 0 8-2 8-6s-3-6-8-6h-2z' fill='%234ade9b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
 </head>
@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.73 &middot; build 178 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.74 &middot; build 179 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -78,7 +78,7 @@
         <div class="dl-actions">
           <button class="btn btn-main" type="button" data-download>
             Download APK
-            <span class="btn-meta">15.0 MB</span>
+            <span class="btn-meta">14.7 MB</span>
           </button>
           <a class="btn btn-ghost" href="#changelog">
             Release notes
@@ -109,11 +109,11 @@
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
           <tr><th>Size</th><td>6.796.899 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,14 +205,23 @@
       </div>
 
       <p class="expected">
-        Expected <code>fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd</code>
-        <button class="copy" type="button" data-copy="fc426ad5a249f269fddb2dbd47829ee89c9530ade23a944a4e193d10d7994edd">Copy</button>
+        Expected <code>986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2</code>
+        <button class="copy" type="button" data-copy="986fe639dd7efee4d782b5b3d4ed0b8c627a54bbc858be0c1d68f23ee38514b2">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
+      <h2>3.8.74</h2>
+      <ul class="log">
+        <li><b>Cold start cut in half.</b> <code>windowBackground</code> was a flat colour, so the launch window handed over an empty dark rectangle and the app only looked alive once the WebView had inflated. It is now a gradient with the glyph centred on it: the brand paints the instant the task is created. <code>am start -W</code> went from <b>1978&ndash;2468 ms</b> to <b>1085&ndash;1615 ms</b> on the same device, three runs each.</li>
+        <li><b>The proxy stopped killing its own first page load.</b> The WebView dials <code>4098</code> before the engine on <code>4100</code> exists, and a bare <code>connect()</code> answers <code>ECONNREFUSED</code> in a millisecond &mdash; the page got a dead socket, painted its error and reloaded. The upstream dial now waits out the boot window (40 ms doubling to 250 ms, capped at 12 s, only inside the 25 s after bind). Failures log one line instead of a stack trace: <b>14 traces per boot before, 0 now</b>.</li>
+        <li><b>Buffered sockets.</b> The request head was read one <code>read()</code> syscall per byte on an unbuffered stream. Both directions are wrapped in 16 KB buffers, which is tens of thousands of syscalls off the critical path.</li>
+        <li><b>The icon lost its bitmap.</b> A 267 783-byte PNG of two strokes is now a vector &mdash; same <code>&gt;</code> and <code>_</code>, with a wide low-alpha pass and a thin highlight for the glow. Sharp at every density and <b>266 256 bytes lighter</b>: the APK went from 15 665 998 to 15 399 742.</li>
+        <li><b>The page got a skin.</b> One style tag armed from <code>onPageFinished</code>: scrollbar, selection colour, tap highlight, focus ring, code-block radius. No layout property is set, so an upstream restyle cannot fight it.</li>
+      </ul>
+      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.74" rel="noopener">3.8.74 on GitHub</a></p>
       <h2>3.8.73</h2>
       <ul class="log">
         <li><b>All-files access is declared, so Android grants it.</b> 3.8.72 opened the <b>Acceso a todos los archivos</b> settings row but never declared <code>MANAGE_EXTERNAL_STORAGE</code> in the manifest. The activity resolved and the switch rendered, but it was bound to a permission the package did not request, so every tap was discarded and <code>appops get</code> kept answering <code>default</code>. The manifest now carries the line; <code>appops set &hellip; allow</code> sticks and the engine reaches shared storage from the app UID.</li>
@@ -241,7 +250,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.73 (178)</span>
+    <span>DarkCode Infinite &middot; 3.8.74 (179)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
