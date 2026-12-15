@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.65 &middot; build 170 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.66 &middot; build 171 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -205,23 +205,23 @@
       </div>
 
       <p class="expected">
-        Expected <code>f741bb70e4092c78041a1f9d921764939de636202b17726529bc75f9bfef264a</code>
-        <button class="copy" type="button" data-copy="f741bb70e4092c78041a1f9d921764939de636202b17726529bc75f9bfef264a">Copy</button>
+        Expected <code>6747cd750469b00dea4a611798549e94da07f496e6879c319a6cbe530d78adcb</code>
+        <button class="copy" type="button" data-copy="6747cd750469b00dea4a611798549e94da07f496e6879c319a6cbe530d78adcb">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.65</h2>
+      <h2>3.8.66</h2>
       <ul class="log">
-        <li><b>The engine is upstream v2.66.0, and it carries the 429 limiter.</b> A refused registration now marks a fifteen minute block. While that block is fresh the engine tries the registration twice instead of six times in 42 seconds, a rotation goes through the cached profile instead of spending a registration Cloudflare was going to refuse, and the eight-try rotate loop stops on the first refusal instead of feeding the limiter. <code>warpStable</code> still stays off &mdash; that flag is about registering on every restart, which is a different fault.</li>
-        <li><b>The rotation was dying 45 milliseconds before the pin could save it.</b> <code>endpoint_candidates()</code> kept <code>engage.cloudflareclient.com:2408</code> as a candidate whenever hardening was off, and that is the arm this app takes. A rotation restores the registration snapshot first, the snapshot carries the hostname, and the engine spawns wireproxy from it; the payload's glibc reads <code>/etc/resolv.conf</code>, which Android does not have, so the lookup fell through to <code>[::1]:53</code> and the tunnel died before it took a packet. The pin logged 45 ms <em>after</em> the spawn. The hostname is dropped unconditionally now, so every candidate is a literal and the pin's timing stops mattering. Two tests that asserted the old behaviour were rewritten.</li>
-        <li><b>Clearing a chat tab still does not throw you back to the first one.</b> The route gate is unchanged: any session route, any id, any query or hash means hands off, and the link press only runs from <code>/</code>.</li>
-        <li><b>Measured on the device:</b> <code>warp up: ip=2a09:bac1:7960:18::11:1e3 loc=VE</code>, zero <code>warp start failed</code> lines across four rotations, a clean New IP press landing in <b>3.0 s</b> (<code>&hellip;7920:18::11:1f6</code> &rarr; <code>&hellip;d3d7:aa::11:232</code>), and the relay answering <code>200</code> in 371&ndash;497 ms with <code>warp=on</code> and <code>colo=MIA</code>. <code>libinfinite.so</code> shrank from 7 771 128 to 7 507 960 bytes.</li>
-      </ul>
-      <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.65" rel="noopener">3.8.65 on GitHub</a>.
+        <li><b>The APK is 2.4 MB instead of 8.0 MB.</b> <code>libwireproxy.so</code> was shipped twice &mdash; in the APK and byte-identical in the payload zip &mdash; and the payload copy is the one the engine actually uses; the APK copy is gone. The engine was rebuilt with a size profile (<code>opt-level = "z"</code>, <code>lto = "fat"</code>, <code>codegen-units = 1</code>): <code>libinfinite.so</code> fell from 7 507 960 to <b>3 726 456</b> bytes. Recompressing the 143 MB payload was measured (xz would save about 19 %) but needs a native decompressor, so the archive stays as it is.</li>
+        <li><b>Battery and CPU: one clock, one observer.</b> The auto-continue script now uses a <code>MutationObserver</code> with debounce instead of two <code>setInterval</code> timers reading <code>document.body.innerText</code>. Rotation, Warm and Net share one 500 ms <code>Ticker</code> with a named job per feature instead of one thread and one sleep loop each. <code>Pulse</code> keeps its deliberate sleeping state from 3.8.57.</li>
+        <li><b>The rotation is timed in four phases.</b> Each rotation logs <code>restore=… spawn=… connect=… probe=… total=…</code> and keeps the last line in <code>route.timing</code>, so a 3.9 s New IP press can be split into the profile prep, the wireproxy spawn, the tunnel CONNECT and the egress probe.</li>
+        <li><b>Check for updates from inside the app.</b> <b>Menu &rarr; Buscar actualizaci&oacute;n</b> reads the latest GitHub release, compares its tag with the installed version, downloads the APK and opens the installer through a small own content provider with <code>REQUEST_INSTALL_PACKAGES</code> declared. <b>Menu &rarr; Diagn&oacute;stico</b> shows route state, the last rotation timing and the app log, with copy and share. <code>tools/smoke.ps1</code> repeats the install, route-ready and 3&times; New IP check from a PC.</li>
+        <li><b>Not measured on the phone at build time</b> &mdash; the device was unreachable over adb, so the device half is left to <code>tools/smoke.ps1</code>. Static checks passed: APK 2 565 658 bytes, no <code>libwireproxy.so</code>, provider and permission present in the manifest, all seven JNI exports in <code>libinfinite.so</code>.</li>
+      </ul>      <p class="muted">
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.66" rel="noopener">3.8.66 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
@@ -232,7 +232,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.65 (170)</span>
+    <span>DarkCode Infinite &middot; 3.8.66 (171)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>

@@ -11,8 +11,8 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.65 |
-| Size | 8.0 MB |
+| Version | 3.8.66 |
+| Size | 2.4 MB |
 | Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
 | Platform | Android 7.0 or newer · arm64-v8a |
 | Price | Free |
@@ -97,6 +97,12 @@ Every release publishes a new APK. Installing it over the previous version keeps
 because the signing identity never changes. Only a build signed with a different key requires an
 uninstall, and that build will refuse to start by design.
 
+**Menu → Buscar actualización** checks the latest GitHub release from inside the app, downloads
+the new APK to the app's own folder and opens the system installer. On Android 8 and newer the
+first attempt opens the per-app *Install unknown apps* screen; return to the app and tap
+**Buscar actualización** again (the button reads **Instalar** once the download is on disk).
+Releases are also listed on the [releases page](../../releases).
+
 ---
 
 ## Tracking upstream
@@ -153,6 +159,15 @@ bundle includes open-source components that keep their own licences.
 Every published APK lists its SHA-256 next to the download. Compute the hash of the file you
 received with the checksum tool of your system and compare the two strings. A single different
 character means the file was not the one published here.
+
+For a repeatable device check there is `tools/smoke.ps1`: it installs the APK with `-r -d`, clears
+logcat, launches the app, waits for the WARP route to answer, taps **New IP** three times and fails
+when `warp start failed` appears in the log. Tap coordinates default to the bench phone and can be
+overridden with `-ToggleX/-ToggleY/-NewX/-NewY`.
+
+```powershell
+.\tools\smoke.ps1 -Apk .\docs\dl\DarkCode-Infinite.apk
+```
 
 ---
 
