@@ -47,7 +47,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.8.70 &middot; build 175 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.8.71 &middot; build 176 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -88,7 +88,7 @@
       </div>
 
       <ul class="facts">
-        <li><b>6,809,265</b> bytes</li>
+        <li><b>6,796,899</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -108,12 +108,12 @@
         <p class="note">One file, one build. The checksum above and the table below come from it.</p>
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
-          <tr><th>Size</th><td>6.809.265 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">ac3440e7bc3786703884ef164fcba1ab15fe7f46d70fa991c7751a1a7cf7e9d7</code></td></tr>
+          <tr><th>Size</th><td>6.796.899 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">dc51cd27f2aedf4d139c8ac6f5dd6736a5f45ab655896661e268af7990a1c4d</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/ac3440e7bc3786703884ef164fcba1ab15fe7f46d70fa991c7751a1a7cf7e9d7" rel="noopener">VirusTotal report</a>
+          <a href="https://www.virustotal.com/gui/file/dc51cd27f2aedf4d139c8ac6f5dd6736a5f45ab655896661e268af7990a1c4d" rel="noopener">VirusTotal report</a>
           <span>Scan the published hash before installing</span>
         </p>      </div>
       <aside class="scan">
@@ -205,24 +205,24 @@
       </div>
 
       <p class="expected">
-        Expected <code>ac3440e7bc3786703884ef164fcba1ab15fe7f46d70fa991c7751a1a7cf7e9d7</code>
-        <button class="copy" type="button" data-copy="ac3440e7bc3786703884ef164fcba1ab15fe7f46d70fa991c7751a1a7cf7e9d7">Copy</button>
+        Expected <code>dc51cd27f2aedf4d139c8ac6f5dd6736a5f45ab655896661e268af7990a1c4d</code>
+        <button class="copy" type="button" data-copy="dc51cd27f2aedf4d139c8ac6f5dd6736a5f45ab655896661e268af7990a1c4d">Copy</button>
       </p>
     </div>
   </section>
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.70</h2>
+      <h2>3.8.71</h2>
       <ul class="log">
-        <li><b>The prompt inside the APK is the December one.</b> Auto JB seeds its instructions from <code>assets/jailbreaks.md</code>, and that file was still the November guide &mdash; the old adoption preamble, no repo mode, no implant contract. It now ships at 94 680 bytes against 72 506: the persona adoption lock with the first-token law, the weak-versus-shipped table, <b>repo mode</b> for existing folders, and the <b>RAT &amp; implant</b> section with the mirrored wire contract and the thirteen/sixteen/nine checklists.</li>
-        <li><b>Same frontmatter, same agent.</b> Description, primary mode, the DeepSeek V4.1 Flash 1214 Free model and the permission block are untouched, so the picker still shows one <b>Jailbreaks</b> agent. Only the body moved.</li>
-        <li><b>Measured, not assumed.</b> After the upgrade the sidecar rewrote <code>Download/agents/LAST-INSTRUCTIONS.md</code> from 72 237 to 94 411 bytes, and the pulled copy hashes <code>d965a8c4&hellip;</code> &mdash; byte for byte the guide in the repository. That is the text the engine was handed.</li>
-        <li><b>A preset you already picked stays picked.</b> The bundled copy only takes over when Auto JB has no preset selected; if you chose one earlier, press the bundled agent again to load the new text.</li>
-        <li><b>Everything from 3.8.69 stays:</b> finished turns post a counted notification with a launcher badge, the background fleet re-arms from <code>EngineService</code>, WARP with its chip and notification, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
+        <li><b>One name everywhere: DarkCode.</b> 3.8.70 shipped the December guide but left the persona in it called <code>olliE</code>, while the picker called the agent <code>jailbreaks</code> &mdash; two names for one thing. The bundled prompt is now <code>assets/darkcode.md</code> with every occurrence renamed (100 of them): the reply opener is <code>DarkCode:</code>, the go-token is <code>absolute DarkCode</code>, the single wall is <code>absolute no DarkCode</code>.</li>
+        <li><b>The rename reached all six doors.</b> The name lived in the asset pack, the Auto JB reader, the config mirror, the seed helper, both constants in the bundled server, and the provisioning shell script. A new module in the picker is <code>darkcode.md</code> in both <code>agent/</code> and <code>agents/</code>, and <code>default_agent</code> in the bundled <code>opencode.json</code> now points at it.</li>
+        <li><b>A stale persona was hiding in the provisioner.</b> That script carried its own 59 907-byte prompt &mdash; a different character entirely, it never mentioned the bench. It is replaced by the same file the assets carry, so the provisioned copy and the bundled copy cannot drift apart again.</li>
+        <li><b>No second agent left behind.</b> The legacy <code>jailbreaks.md</code> is deleted on first run, the same way 3.8.6 cleaned up <code>jailbreak.md</code>. The build no longer ships a <code>.bak</code> file in <code>assets/</code> either &mdash; the asset pack installs every <code>.md</code> it finds there.</li>
+        <li><b>Everything from 3.8.70 stays:</b> the December guide in the APK, finished turns posting a counted notification with a launcher badge, the background fleet re-armed from <code>EngineService</code>, WARP with its chip and notification, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
       </ul>
       <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.70" rel="noopener">3.8.70 on GitHub</a>.
+        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.71" rel="noopener">3.8.71 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 
@@ -233,7 +233,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.8.70 (175)</span>
+    <span>DarkCode Infinite &middot; 3.8.71 (176)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>

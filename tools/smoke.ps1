@@ -1,6 +1,6 @@
 # DarkCode Infinite smoke test
 #
-#   .\tools\smoke.ps1 -Apk E:\jhon\build\oci-engine\out\DarkCode-Infinite-v3.8.70.apk
+#   .\tools\smoke.ps1 -Apk E:\jhon\build\oci-engine\out\DarkCode-Infinite-v3.8.71.apk
 #
 # Installs the APK over the current build (-r -d, data kept), clears logcat, launches the app,
 # waits until the WARP route answers, presses New IP three times and fails when the engine logged
