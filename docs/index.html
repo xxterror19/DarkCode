@@ -4,11 +4,11 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>DarkCode Infinite - a coding agent that runs on your phone</title>
-<meta name="description" content="A 14.9 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
+<meta name="description" content="A 15 MB Android client that downloads its engine on first start and opens a full agent workspace on the device. No root, no computer, no API key of your own.">
 <meta name="theme-color" content="#07090c">
 <meta property="og:type" content="website">
 <meta property="og:title" content="DarkCode Infinite">
-<meta property="og:description" content="A complete coding agent that runs on your phone. 14.9 MB on disk, engine arrives after install.">
+<meta property="og:description" content="A complete coding agent that runs on your phone. 15 MB on disk, engine arrives after install.">
 <meta property="og:url" content="https://xxterror19.github.io/DarkCode/">
 <meta property="og:site_name" content="DarkCode">
 <meta property="og:image" content="https://xxterror19.github.io/DarkCode/og.png">
@@ -18,9 +18,28 @@
 <meta property="og:image:alt" content="DarkCode Infinite - a coding agent that runs on your phone">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="DarkCode Infinite">
-<meta name="twitter:description" content="14.9 MB Android client. The arm64 engine arrives on first start, verified.">
+<meta name="twitter:description" content="15 MB Android client. The arm64 engine arrives on first start, verified.">
 <meta name="twitter:image" content="https://xxterror19.github.io/DarkCode/og.png"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230b0f14'/%3E%3Cpath d='M18 18h12c9 0 16 6 16 14s-7 14-16 14H18V18zm10 8v12h2c5 0 8-2 8-6s-3-6-8-6h-2z' fill='%234ade9b'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="styles.css">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "SoftwareApplication",
+  "name": "DarkCode Infinite",
+  "applicationCategory": "DeveloperApplication",
+  "applicationSubCategory": "Coding agent",
+  "operatingSystem": "Android 7.0 or newer",
+  "processorRequirements": "arm64-v8a",
+  "softwareVersion": "3.8.82",
+  "fileSize": "15674174",
+  "datePublished": "2026-12-15",
+  "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
+  "installUrl": "https://xxterror19.github.io/DarkCode/",
+  "softwareHelp": "https://github.com/xxterror19/DarkCode",
+  "license": "https://github.com/xxterror19/DarkCode#security-and-licence",
+  "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" }
+}
+</script>
 </head>
 <body>
 
@@ -37,7 +56,7 @@
       <a href="#features">Features</a>
       <a href="#install">Install</a>
       <a href="#verify">Verify</a>
-      <a href="#changelog">Changelog</a>
+      <a href="#changelog">Releases</a>
       <a class="nav-out" href="https://github.com/xxterror19/DarkCode" rel="noopener">GitHub</a>
     </nav>
   </div>
@@ -78,7 +97,7 @@
         <div class="dl-actions">
           <button class="btn btn-main" type="button" data-download>
             Download APK
-            <span class="btn-meta">14.9 MB</span>
+            <span class="btn-meta">15.0 MB</span>
           </button>
           <a class="btn btn-ghost" href="#changelog">
             Release notes
@@ -88,7 +107,7 @@
       </div>
 
       <ul class="facts">
-        <li><b>6,800,995</b> bytes</li>
+        <li><b>15,674,174</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -108,7 +127,7 @@
         <p class="note">One file, one build. The checksum above and the table below come from it.</p>
         <table class="spec">
           <tr><th>File</th><td>DarkCode-Infinite.apk</td></tr>
-          <tr><th>Size</th><td>6.796.899 bytes</td></tr>
+          <tr><th>Size</th><td>15.674.174 bytes</td></tr>
           <tr><th>SHA-256</th><td><code class="sha">9cdc3abe92006adacd067e9e3c15cddcf6e61a3bbc6bd3157175c7b4a0f436ef</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
@@ -178,7 +197,7 @@
         </li>
         <li>
           <h3>Start typing</h3>
-          <p>The workspace opens on a <b>DarkCode</b> conversation with the <b>jailbreaks</b> agent already selected.</p>
+          <p>The workspace opens on a <b>DarkCode</b> conversation with the <b>DarkCode</b> agent already selected.</p>
         </li>
       </ol>
     </div>
@@ -213,56 +232,50 @@
 
   <section id="changelog" class="band">
     <div class="wrap narrow">
-      <h2>3.8.82</h2>
-      <ul class="log">
-        <li><b>The updater lives in the card.</b> The banner that announces a new version now carries the whole update. <b>actualizar</b> used to open a sheet, and the sheet opened another sheet with a progress line &mdash; three taps and two kinds of chrome for a 15 MB file. Tap once and the bar fills where the copy was: percentage, megabytes, a gradient rail that glows while bytes are moving and stops when they are not.</li>
-        <li><b>The same button becomes instalar.</b> When the file is whole, the label, the copy and the handler switch in place. No confirmation sheet, no download sheet to dismiss, no trip through the menu. <code>Update</code> streams to app-private storage and publishes <code>phase</code> / <code>pct</code> / <code>got</code> every 250 ms; the page polls <code>/__oc/progress</code> on the loopback socket the app already proxies and repaints only what changed.</li>
-        <li><b>And then the card goes away.</b> <code>pending()</code> compares the offered tag against the version actually installed, and the offer is silenced the moment the installer takes the file. Before this, a banner advertising the version you were already running sat there until the next feed read &mdash; up to four hours of a card that had already been answered.</li>
-        <li><b>Both entry points end in the same place.</b> The menu row re-reads <code>releases/latest</code>, writes the tag and rolls straight into the transfer, so <b>Buscar actualizaci&oacute;n</b> and the banner are one path with one surface.</li>
-      </ul>
-      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.82" rel="noopener">3.8.82 on GitHub</a></p>
-      <h2>3.8.80</h2>
-      <ul class="log">
-        <li><b>The first run asks before it spends four minutes of your line.</b> The bootstrap had one way to get the 143 MB archive. Now the progress sheet carries two buttons: <b>descargar</b> pulls it from the release with range resume and five attempts, <b>importar</b> takes a document from the system picker into exactly the path the download would have used. Both answers end in the same installer &mdash; CRC pass over every entry, unpack, mirror into app-private storage, executable bits &mdash; so unproven bytes never reach the launcher.</li>
-        <li><b>The fork is drawn inside the sheet, not over it.</b> The progress screen is already the app's own surface: rain, accent, monospace stats. A platform dialog on top of it was two kinds of chrome for one question. The buttons are the same rounded shapes as the rest of the sheet, and the picker now opens on <code>Download</code> instead of Recents, with <code>EXTRA_LOCAL_ONLY</code> so a cloud provider cannot hand back a stream that dies at 80 MB.</li>
-        <li><b>The gate sits at the choke point, not at a worker.</b> 3.8.78 put the ask in the bootstrap runnable, and it did not fire: <code>ServerManager</code> starts <code>BundledServer</code> from the engine service too, and both call <code>Payload.ensure</code>. A guard on one caller is not a guard. <code>FirstRun.gate()</code> is now the first statement inside <code>Payload.ensureLocked</code>, past the already-installed check, waiting on a condition instead of a sleep loop, released the instant the answer lands. A timeout is a controlled failure with a message, not a download that opens anyway.</li>
-        <li><b>Everything from 3.8.78 stays:</b> the permission batch before the transfer, the raster icon back byte for byte, <code>Net.lastIp</code> in the shade instead of the engine's stale copy, and <code>Rotate</code> firing the service refresh the instant an address is published.</li>
-      </ul>
-      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.80" rel="noopener">3.8.80 on GitHub</a></p>
-      <h2>3.8.78</h2>
-      <ul class="log">
-        <li><b>Permissions land before the transfer.</b> The bootstrap used to start the download and let the prompts arrive whenever they arrived; on this device that meant a transfer into a directory it could not write to, a sheet stuck at 2 %, and <code>POST_NOTIFICATIONS</code> never requested at all. <code>Grants.await()</code> now collects what is missing &mdash; storage on API 23&ndash;29, notifications on 33+ &mdash; posts one dialog and holds the worker until it is answered. A refusal is not retried: Android stops showing the dialog after the second one.</li>
-        <li><b>The icon is the raster again.</b> 3.8.72 shipped two files under one resource name; <code>aapt2 dump resources</code> proved the 267 783-byte PNG was the live one. 3.8.74 removed it and redrew the dead vector &mdash; which is what put a green <code>&gt;</code> on the launcher. The neon plate is back byte for byte and the ghost file is deleted, so the resource has nowhere else to fall.</li>
-        <li><b>The shade keeps the address the app measured.</b> <code>notifyEngine</code> read the engine's own stale copy; it now prefers <code>Net.lastIp</code> &mdash; the value the chip paints &mdash; and <code>Rotate</code> fires the service <code>refresh</code> action the instant it publishes, instead of waiting out a 300 s reserve.</li>
-      </ul>
-      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.78" rel="noopener">3.8.78 on GitHub</a></p>
-      <h2>3.8.74</h2>
-      <ul class="log">
-        <li><b>Cold start cut in half.</b> <code>windowBackground</code> was a flat colour, so the launch window handed over an empty dark rectangle and the app only looked alive once the WebView had inflated. It is now a gradient with the glyph centred on it: the brand paints the instant the task is created. <code>am start -W</code> went from <b>1978&ndash;2468 ms</b> to <b>1085&ndash;1615 ms</b> on the same device, three runs each.</li>
-        <li><b>The proxy stopped killing its own first page load.</b> The WebView dials <code>4098</code> before the engine on <code>4100</code> exists, and a bare <code>connect()</code> answers <code>ECONNREFUSED</code> in a millisecond &mdash; the page got a dead socket, painted its error and reloaded. The upstream dial now waits out the boot window (40 ms doubling to 250 ms, capped at 12 s, only inside the 25 s after bind). Failures log one line instead of a stack trace: <b>14 traces per boot before, 0 now</b>.</li>
-        <li><b>Buffered sockets.</b> The request head was read one <code>read()</code> syscall per byte on an unbuffered stream. Both directions are wrapped in 16 KB buffers, which is tens of thousands of syscalls off the critical path.</li>
-        <li><b>The icon lost its bitmap.</b> A 267 783-byte PNG of two strokes is now a vector &mdash; same <code>&gt;</code> and <code>_</code>, with a wide low-alpha pass and a thin highlight for the glow. Sharp at every density and <b>266 256 bytes lighter</b>: the APK went from 15 665 998 to 15 399 742.</li>
-        <li><b>The page got a skin.</b> One style tag armed from <code>onPageFinished</code>: scrollbar, selection colour, tap highlight, focus ring, code-block radius. No layout property is set, so an upstream restyle cannot fight it.</li>
-      </ul>
-      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.74" rel="noopener">3.8.74 on GitHub</a></p>
-      <h2>3.8.73</h2>
-      <ul class="log">
-        <li><b>All-files access is declared, so Android grants it.</b> 3.8.72 opened the <b>Acceso a todos los archivos</b> settings row but never declared <code>MANAGE_EXTERNAL_STORAGE</code> in the manifest. The activity resolved and the switch rendered, but it was bound to a permission the package did not request, so every tap was discarded and <code>appops get</code> kept answering <code>default</code>. The manifest now carries the line; <code>appops set &hellip; allow</code> sticks and the engine reaches shared storage from the app UID.</li>
-        <li><b>Verified on the device, not assumed.</b> <code>MANAGE_EXTERNAL_STORAGE: allow</code>, and the engine lists <code>/sdcard/Download</code> with <code>1077(external_storage)</code> in its supplementary groups.</li>
-        <li><b><code>targetSdk</code> stays 28 on purpose.</b> The boot path relies on legacy storage semantics and the payload&rsquo;s own probe in <code>Download/.ocboot-probe</code>; raising it would move the adapter paths the engine hard-codes. Declaring the permission is what the pre-30 branch checks, and 28 is what the rest of the boot expects.</li>
-        <li><b>Everything from 3.8.72 stays:</b> the proxy keeping <code>Connection: Upgrade</code> so the terminal WebSocket answers <code>101</code>, git <b>2.47.3</b> with <code>PT_INTERP</code> retargeted at extraction, the DarkCode persona, the PTY bridge, WARP with its chip and notification, the 500 ms <code>Ticker</code>, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
-      </ul>
-      <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.73" rel="noopener">3.8.73 on GitHub</a></p>
-      <h2>3.8.72</h2>
-      <ul class="log">
-        <li><b>The terminal connects again.</b> The web client attaches to a session terminal over a WebSocket, and the local proxy that signs every request for the bundled server was rewriting the head without the <code>Upgrade</code> token in <code>Connection</code>. RFC 6455 says that is not an upgrade, so the engine answered a bare <code>400</code> and the panel showed <code>Error de conexi&oacute;n del terminal</code>. The proxy now keeps <code>Connection: Upgrade</code> for upgrade requests and still closes everything else. The handshake returns <code>101</code>, the attachment arrives, the replay draws, and the prompt is live.</li>
-        <li><b>Cambios has a git to read.</b> Every route under <code>/api/vcs</code> shells out to <code>git</code>; Android has none and the payload zip never shipped one, so <code>/api/vcs/init</code> answered <code>503</code>. The APK now carries Alpine&rsquo;s musl build of <b>git 2.47.3</b> and its 15-package closure &mdash; musl, libcurl, OpenSSL, brotli, c-ares, expat, idn2, psl, unistring, nghttp2, pcre2, zlib, zstd, CA bundle. 8.9 MB of packages unpacked once on first launch by the device&rsquo;s own <code>tar</code>.</li>
-        <li><b>The loader problem, solved without a wrapper.</b> The binary points at <code>/lib/ld-musl-aarch64.so.1</code>, which cannot exist on Android without root. Invoking it through the loader works for one process and breaks the 183 <code>git-core</code> hardlinks, because the loader owns <code>argv[0]</code>. So <code>PT_INTERP</code> is rewritten at extraction time: the longer path is appended past the end of the file and the program header is repointed at it. Every hardlink runs directly and keeps its name.</li>
-        <li><b>Crear repositorio works from the panel.</b> The button calls <code>/api/vcs/init</code>, the repository is created, and the panel switches from the error screen to <code>Cambios de Git</code>.</li>
-        <li><b>Everything from 3.8.71 stays:</b> the DarkCode persona in <code>assets/darkcode.md</code> with <code>default_agent</code> pointing at it, the PTY bridge through <code>OPENCODE_PTY_BIN</code> and <code>OPENCODE_PTY_SOCKET_DIR</code>, WARP with its chip and notification, the background fleet re-armed from <code>EngineService</code>, one 500 ms <code>Ticker</code>, timed rotations, <b>Buscar actualizaci&oacute;n</b> and <b>Diagn&oacute;stico</b>.</li>
-      </ul>
+      <h2>Release history</h2>
+      <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
+
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.8.82</h3>
+          <span class="rel-meta">build 187 &middot; 15.0 MB &middot; 15 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The updater lives in the card.</b> The banner that announces a new version now carries the whole update. <b>actualizar</b> used to open a sheet, and that sheet opened another one with a progress line &mdash; three taps and two kinds of chrome for a 15 MB file. Tap once and the bar fills where the copy was: percentage, megabytes, a gradient rail that glows while bytes are moving and stops when they are not.</li>
+          <li><b>The same button becomes instalar.</b> When the file is whole, the label, the copy and the handler switch in place. No confirmation sheet, no download sheet to dismiss, no trip through the menu. <code>Update</code> streams to app-private storage and publishes <code>phase</code> / <code>pct</code> / <code>got</code> every 250 ms; the page polls <code>/__oc/progress</code> on the loopback socket the app already proxies and repaints only what changed.</li>
+          <li><b>And then the card goes away.</b> <code>pending()</code> compares the offered tag against the version actually installed, and the offer is silenced the moment the installer takes the file. A banner advertising the version you were already running no longer waits four hours for the next feed read to disappear.</li>
+          <li><b>Both entry points end in the same place.</b> The menu row re-reads <code>releases/latest</code>, writes the tag and rolls straight into the transfer, so <b>Buscar actualizaci&oacute;n</b> and the banner are one path with one surface.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.82" rel="noopener">3.8.82 on GitHub</a></p>
+      </article>
+
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.8.81</h3>
+          <span class="rel-meta">build 186 &middot; 15.0 MB &middot; 15 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The build the updater points at.</b> Same code as 3.8.80 apart from <code>versionName</code> and <code>versionCode</code>, published so the banner, the transfer and the installer sheet could be exercised end to end against a real tag instead of a mock.</li>
+          <li><b>Upgrading is the feature.</b> The whole point of this build is that it can be installed from inside the previous one, without a computer, without losing the engine payload, the conversations or the settings.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.81" rel="noopener">3.8.81 on GitHub</a></p>
+      </article>
+
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.8.80</h3>
+          <span class="rel-meta">build 185 &middot; 15.0 MB &middot; 15 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The first run asks before it spends four minutes of your line.</b> The bootstrap had one way to get the 143 MB archive. Now the progress sheet carries two buttons: <b>descargar</b> pulls it from the release with range resume and five attempts, <b>importar</b> takes a document from the system picker into exactly the path the download would have used. Both answers end in the same installer &mdash; CRC pass over every entry, unpack, mirror into app-private storage, executable bits &mdash; so unproven bytes never reach the launcher.</li>
+          <li><b>The fork is drawn inside the sheet, not over it.</b> The progress screen is already the app&rsquo;s own surface: rain, accent, monospace stats. A platform dialog on top of it was two kinds of chrome for one question. The buttons are the same rounded shapes as the rest of the sheet, and the picker opens on <code>Download</code> instead of Recents, with <code>EXTRA_LOCAL_ONLY</code> so a cloud provider cannot hand back a stream that dies at 80 MB.</li>
+          <li><b>The gate sits at the choke point, not at a caller.</b> <code>ServerManager</code> starts <code>BundledServer</code> from the engine service and the bootstrap runnable does the same, and both call <code>Payload.ensure</code> &mdash; a guard on one caller is not a guard. <code>FirstRun.gate()</code> is the first statement inside <code>Payload.ensureLocked</code>, past the already-installed check, waiting on a condition instead of a sleep loop, released the instant the answer lands. A timeout is a controlled failure with a message, not a download that opens anyway.</li>
+          <li><b>Also in this build:</b> the permission batch before the transfer, the raster icon back byte for byte, <code>Net.lastIp</code> in the shade instead of the engine&rsquo;s stale copy, and <code>Rotate</code> firing the service refresh the instant an address is published.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.80" rel="noopener">3.8.80 on GitHub</a></p>
+      </article>
+
       <p class="muted">
-        Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.72" rel="noopener">3.8.72 on GitHub</a>.
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
 

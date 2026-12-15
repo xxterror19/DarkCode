@@ -2,21 +2,23 @@
 
 **A complete coding agent that runs on your phone.**
 
-**[Download the APK](https://xxterror19.github.io/DarkCode/)** — one button, one file, checksum on the page.
+**[Download the APK](https://xxterror19.github.io/DarkCode/)** — one file, checksum on the page.
 
 DarkCode Infinite is a self-contained Android application. It ships a compact launcher that
 downloads its engine on first launch, keeps everything on the device, and opens a full agent
 workspace in a native window. No terminal, no root, no companion computer, no API key of your own.
 
-     
- --- --- 
-  Package   `com.morgan.infinite`  
-  Version   3.8.82  
-  Size   15.0 MB  
-  Engine   OpenCode Infinite v2.66.0, `aarch64-linux-android`  
-  Platform   Android 7.0 or newer · arm64-v8a  
-  Price   Free  
-  Internet   Required on first launch and while working  
+| | |
+|---|---|
+| Package | `com.morgan.infinite` |
+| Version | 3.8.82 (build 187) |
+| Size | 15 674 174 bytes (15.0 MB) |
+| Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
+| Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
+| Platform | Android 7.0 or newer · arm64-v8a |
+| Published | 15 December 2026 |
+| Price | Free |
+| Internet | Required on first launch and while working |
 
 ---
 
@@ -26,14 +28,18 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
   the application sandbox. Nothing is exposed to your local network.
 - **Opens straight into the conversation.** A single screen, a composer, a menu, and a status bar
   that reports the live connection.
-- **Ships with a ready agent.** The `jailbreaks` agent is installed and selected on first launch,
+- **Ships with a ready agent.** The `DarkCode` agent is installed and selected on first launch,
   bound to a free model. You can start typing immediately.
 - **Rotates its outbound address.** When a free tier runs out of quota, the app obtains a new
   address and keeps working. The current address is always visible in the status bar and in the
   history panel.
 - **Stays in the background.** The engine runs inside a foreground service, and the app asks the
   system for the battery-optimisation exemption on first start. **Menu → Segundo plano** shows
-  whether the package is exempt and opens the manufacturer auto-launch list in one tap.- **Dark by default.** The interface opens in dark mode on a fresh install and remembers whatever
+  whether the package is exempt and opens the manufacturer auto-launch list in one tap.
+- **Updates itself.** A newer release is announced inside the app, downloaded from the same card
+  that announces it, and handed to the system installer. No computer, no file manager, no manual
+  download.
+- **Dark by default.** The interface opens in dark mode on a fresh install and remembers whatever
   you choose afterwards.
 
 ---
@@ -49,20 +55,47 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 
 ## Installation
 
-1. Open **[xxterror19.github.io/DarkCode](https://xxterror19.github.io/DarkCode/)** and press **Download APK**.
+1. Open **[xxterror19.github.io/DarkCode](https://xxterror19.github.io/DarkCode/)** and press
+   **Download APK**.
 2. Open the file and allow installation from unknown sources when Android asks.
 3. Launch **DarkCode Infinite** and grant storage access on the first screen.
-4. Wait for the first-run download to reach 100 %. It resumes where it stopped if the connection
-   drops, and it verifies every file before using it.
+4. Choose how the engine arrives: **descargar** pulls the 143 MB payload from the release with
+   range resume, **importar** takes a `.zip` you already have through the system picker. Both paths
+   verify every entry before unpacking.
 5. The workspace opens on its own.
 
 Updates install over the top and keep your sessions, settings, and downloaded engine.
 
 ---
 
+## Updating
+
+Two ways in, one behaviour:
+
+- **From the app.** When a release is published, a card appears at the top of the workspace with
+  the new version. **actualizar** fills a progress bar inside that same card; when the bytes are
+  whole the button becomes **instalar**; the card is gone as soon as the system installer takes the
+  file. The check runs at most once every four hours, and **Menu → Buscar actualización** forces it.
+- **From the website.** Download the new APK and open it. Installing over the previous version
+  keeps your data, because the signing identity never changes.
+
+Only a build signed with a different key requires an uninstall, and that build refuses to start by
+design.
+
+| Version | Build | SHA-256 (prefix) | Notes |
+|---|---|---|---|
+| 3.8.82 | 187 | `9cdc3abe…f436ef` | Updater drawn inside the card; card disappears after install |
+| 3.8.81 | 186 | `d57da62f…98edc8` | Target release for the in-app updater |
+| 3.8.80 | 185 | `a5f6b30b…3aac37` | First-run fork `descargar` / `importar` inside the progress sheet |
+
+Full notes for each build live in `RELEASE-NOTES-<version>.md` and on the
+[releases page](../../releases).
+
+---
+
 ## The agent
 
-The app ships with one agent, `jailbreaks`, already selected:
+The app ships with one agent, `DarkCode`, already selected:
 
 - Bound to a free model out of the box, with no account and no key.
 - Allowed to read, write, search and run commands inside the workspace.
@@ -77,35 +110,36 @@ without losing the conversation.
 
 The status bar shows the address the app is currently using. When a free tier reports that its
 quota is exhausted, the app requests a new identity, reconnects, and measures the new address
-before handing it to the engine. The **New IP** button forces that cycle; **Auto** keeps it running
-in the background. **History** lists the addresses used so far and how many requests each one
-served.
+before handing it to the engine. **New IP** forces that cycle; **Auto** keeps it running in the
+background. **History** lists the addresses used so far and how many requests each one served.
 
-The route is also kept warm: one small request through the tunnel every forty seconds, because an idle free-plan session is what expires and the turn that finds it expired is the one the engine kills. The bar stays green; a route that misses four times in a row, one per twenty seconds, is what triggers a registration.
+The route is kept warm: one small request through the tunnel every forty seconds, because an idle
+free-plan session is what expires, and the turn that finds it expired is the one the engine kills.
+The bar stays green; a route that misses four times in a row, one per twenty seconds, is what
+triggers a registration.
 
-Recovery is rate limited on purpose: a tunnel that is merely down comes back on the stored registration, a fresh one waits four minutes, and a route that will not come back starts its retry at five minutes. The bar is red only when the route cannot carry a byte; a spent free-plan address is a separate mark and does not paint the chip.
+Recovery is rate limited on purpose: a tunnel that is merely down comes back on the stored
+registration, a fresh one waits four minutes, and a route that will not come back starts its retry
+at five minutes. The bar is red only when the route cannot carry a byte; a spent free-plan address
+is a separate mark and does not paint the chip.
 
-Four routes exist under **+ → Ruta**. **WARP integrado** is the bundled tunnel and needs nothing
-else. **Proxy local** stops the bundled tunnel and sends everything through whatever listens on
-`127.0.0.1:40000`, the same port a desktop Cloudflare client exposes in proxy-local mode; the port
-is editable, and a request with nothing listening is refused instead of leaving on the phone's own
-address. **PROXY** and **SOCKS5** take lists. **Ninguna** is the plain connection.
+Four routes exist under **+ → Ruta**:
 
----
-
-## Updating
-
-Every release publishes a new APK. Installing it over the previous version keeps your data,
-because the signing identity never changes. Only a build signed with a different key requires an
-uninstall, and that build will refuse to start by design.
+| Route | Behaviour |
+|---|---|
+| **WARP integrado** | The bundled tunnel. Needs nothing else. |
+| **Proxy local** | Stops the bundled tunnel and sends everything through whatever listens on `127.0.0.1:40000`. The port is editable; a request with nothing listening is refused instead of leaving on the phone's own address. |
+| **PROXY / SOCKS5** | Take lists of endpoints. |
+| **Ninguna** | The plain connection. |
 
 ---
 
 ## Tracking upstream
 
-The engine this app carries is built from [OpenCode Infinite](https://gitlab.com/jekooo/opencode-infinite),
-which is where the route, the tunnel and the free-lane behaviour actually live. The tree moves on
-its own schedule, so the baseline is recorded and checked instead of remembered:
+The engine this app carries is built from
+[OpenCode Infinite](https://gitlab.com/jekooo/opencode-infinite), which is where the route, the
+tunnel and the free-lane behaviour actually live. The tree moves on its own schedule, so the
+baseline is recorded and checked instead of remembered:
 
 ```powershell
 .\tools\upstream.ps1            # compare with docs/upstream.json, exit 2 when something moved
@@ -115,12 +149,12 @@ its own schedule, so the baseline is recorded and checked instead of remembered:
 `docs/upstream.json` holds the commit, the release tag and the moment it was taken. The check runs
 every three days and reports one line, not a diff. What it exists to catch, in this order:
 
-  File   Why it matters here  
- --- --- 
-  `engine/warp.rs`   endpoint pool, registration order, `warpStable` defaults  
-  `engine/mod.rs`   `new_ip`, `rotate_until_answer`, the saved settings keys  
-  `warp_direct.rs`   how the tunnel is started, stopped and rotated  
-  `engine/net.rs`   the gate, socket options, timeouts  
+| File | Why it matters here |
+|---|---|
+| `engine/warp.rs` | Endpoint pool, registration order, `warpStable` defaults |
+| `engine/mod.rs` | `new_ip`, `rotate_until_answer`, the saved settings keys |
+| `warp_direct.rs` | How the tunnel is started, stopped and rotated |
+| `engine/net.rs` | The gate, socket options, timeouts |
 
 When it moves: read the diff of those four first, rebuild with
 `build.ps1 -Version <next> -Code <next>`, publish, then re-record the baseline.
@@ -135,8 +169,8 @@ application under **Menu → Licence**.
 What the build does to protect itself and you:
 
 - **Signed release identity.** The package is signed with the developer key and verifies its own
-  certificate on every launch. A copy re-signed with another key stops on a blocking screen
-  instead of running.
+  certificate on every launch. A copy re-signed with another key stops on a blocking screen instead
+  of running.
 - **Hardened code.** The application dex is compiled with shrinking and renaming enabled; class and
   method names in the release build do not match the source.
 - **Not debuggable.** The manifest forbids debugging and the app refuses to run with a debugger
@@ -156,18 +190,22 @@ Every published APK lists its SHA-256 next to the download. Compute the hash of 
 received with the checksum tool of your system and compare the two strings. A single different
 character means the file was not the one published here.
 
+The download page does this for you: it streams the file, hashes the bytes in the browser and
+compares them with the published digest before handing the package to Android.
+
 ---
 
 ## Troubleshooting
 
-  Symptom   What to do  
- --- --- 
-  The app shows a blocking screen about the signature   The copy was modified. Uninstall it and install the APK from the official release.  
-  The progress bar does not move   Check the connection; the download resumes from the last byte.  
-  The app reloads after switching to another app   **Menu → Segundo plano**: grant the battery exemption and allow auto-launch and background activity in the manufacturer list.  
-  The workspace does not load   Open **Menu → Doctor** and read the report.  
-  The agent does not appear in the picker   **Menu → Repair configuration**, then reopen the app.  
-  A new address does not change anything   Turn **Auto** off, press **New IP**, and turn **Auto** back on.  
+| Symptom | What to do |
+|---|---|
+| The app shows a blocking screen about the signature | The copy was modified. Uninstall it and install the APK from the official release. |
+| The download bar does not move | Check the connection; the transfer resumes from the last byte. |
+| The update card never appears | **Menu → Buscar actualización** re-reads the release feed and forces the check. |
+| The app reloads after switching to another app | **Menu → Segundo plano**: grant the battery exemption and allow auto-launch and background activity in the manufacturer list. |
+| The workspace does not load | Open **Menu → Doctor** and read the report. |
+| The agent does not appear in the picker | **Menu → Repair configuration**, then reopen the app. |
+| A new address does not change anything | Turn **Auto** off, press **New IP**, and turn **Auto** back on. |
 
 ---
 
