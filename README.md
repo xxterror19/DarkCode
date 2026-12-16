@@ -11,7 +11,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.8.82 (build 187) |
+| Version | 3.9.0 (build 193) |
 | Size | 15 674 174 bytes (15.0 MB) |
 | Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
@@ -84,9 +84,8 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.0 | 193 | `e374d921…b9d1d1` | Menu translated end to end; language reaches the workspace; notifications row asks for notifications; sheet no longer stacks |
 | 3.8.82 | 187 | `9cdc3abe…f436ef` | Updater drawn inside the card; card disappears after install |
-| 3.8.81 | 186 | `d57da62f…98edc8` | Target release for the in-app updater |
-| 3.8.80 | 185 | `a5f6b30b…3aac37` | First-run fork `descargar` / `importar` inside the progress sheet |
 
 Full notes for each build live in `RELEASE-NOTES-<version>.md` and on the
 [releases page](../../releases).
