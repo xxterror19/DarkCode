@@ -238,7 +238,7 @@
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.1</h3>
-          <span class="rel-meta">build 194 &middot; 15.0 MB &middot; 15 December 2026</span>
+          <span class="rel-meta">build 194 &middot; 15.0 MB &middot; 15 December 2026 &middot; rolls up 3.9.0</span>
         </header>
         <ul class="log">
           <li><b>Two leftovers from the language pass.</b> <code>elige c&oacute;mo instalar</code> above the fork buttons was keyed but missing from the lookup table, so it fell through as Spanish; it reads <code>choose how to install</code> now. And <code>143.1 MB de 143.1 MB</code> came from the payload thread with the Spanish preposition baked into the format &mdash; it is <code>143.1 MB / 143.1 MB</code>, formatted with <code>Locale.US</code> so a comma locale cannot flip the separator.</li>
@@ -248,7 +248,7 @@
           <li><b>Notifications asks for notifications.</b> That row described the wrong job and ran a configuration repair. It requests <code>POST_NOTIFICATIONS</code> now, and falls back to the app&rsquo;s own notification screen once Android stops showing the dialog &mdash; a plain <code>requestPermissions</code> after a denial looks like a button that does nothing. Its state follows <code>areNotificationsEnabled()</code>, not just the grant.</li>
           <li><b>The settings sheet stops stacking.</b> Every handler dismissed the card and rebuilt it; the dismissed one was still animating out while the new one came up, so the next tap landed on a row that had already moved. Built once now, repainted in place.</li>
         </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.1" rel="noopener">3.9.0 on GitHub</a></p>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.1" rel="noopener">3.9.1 on GitHub</a></p>
       </article>
       <article class="rel">
         <header class="rel-head">
