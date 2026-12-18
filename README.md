@@ -12,7 +12,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 |---|---|
 | Package | `com.morgan.infinite` |
 | Version | 3.9.1 (build 194) |
-| Size | 15 674 174 bytes (15.0 MB) |
+| Size | 15 690 558 bytes (15.0 MB) |
 | Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |

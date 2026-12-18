@@ -115,7 +115,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 
 /* download: stream the package, show real bytes, verify, then hand it to Android */
 
-const APK_FALLBACK_BYTES = 15674174; /* last published size, used only if content-length is stripped */
+const APK_FALLBACK_BYTES = 15690558; /* last published size, used only if content-length is stripped */
 
 const dlPanel = document.getElementById('dl-panel');
 const dlPct = document.getElementById('dl-pct');
