@@ -1,11 +1,11 @@
 ﻿{
     "ref":  "main",
     "projectUrl":  "https://gitlab.com/jekooo/opencode-infinite",
-    "release":  "v2.66.1",
-    "committed":  "2026-12-15T18:36:00.000+00:00",
+    "release":  "v2.67.0",
+    "committed":  "2026-12-18T17:26:02.000+00:00",
     "project":  "88367491",
-    "commit":  "72a64d31f094a60e2a35cc4c3bf2c1cb19df26f4",
-    "subject":  "Merge branch \u0027release-2.66.1\u0027 into \u0027main\u0027",
-    "checkedAt":  "2026-12-15T20:00:56Z",
-    "released":  "2026-12-15T18:36:19.410Z"
+    "commit":  "3a86aa19a828722941456ea34eee69b6cf6fa938",
+    "subject":  "Merge branch \u0027release-2.67.0\u0027 into \u0027main\u0027",
+    "checkedAt":  "2026-12-18T20:24:41Z",
+    "released":  "2026-12-18T17:26:04.660Z"
 }
