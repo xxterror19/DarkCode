@@ -16,7 +16,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
-| Published | 15 December 2026 |
+| Published | 18 December 2026 |
 | Price | Free |
 | Internet | Required on first launch and while working |
 

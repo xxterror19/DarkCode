@@ -32,7 +32,7 @@
   "processorRequirements": "arm64-v8a",
   "softwareVersion": "3.9.2",
   "fileSize": "15690558",
-  "datePublished": "2026-12-15",
+  "datePublished": "2026-12-18",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
   "installUrl": "https://xxterror19.github.io/DarkCode/",
   "softwareHelp": "https://github.com/xxterror19/DarkCode",
@@ -243,9 +243,9 @@
           <span class="rel-meta">build 195 &middot; 15.0 MB &middot; 18 December 2026</span>
         </header>
         <ul class="log">
-          <li><b>The assets stopped pretending to be APKs.</b> Sixteen Alpine packages shipped in <code>assets/git/</code> under the <code>.apk</code> extension, because that is what Alpine calls its package format. None of them is an Android package: every one opens with <code>1f 8b</code>, gzip, a tar of a Linux tree &mdash; <code>git</code>, <code>libcrypto3</code>, <code>libcurl</code>, <code>musl</code>, <code>zstd</code>. They are unpacked with <code>tar -xzf</code>, which never reads the suffix. The name was doing nothing except telling a scanner that sixteen APKs live inside an APK, which is the shape of a dropper. They are <code>.tgz</code> now, which is what they are.
-          <li><b>The bytes did not move.</b> Renamed, not rebuilt: every file is identical to its 3.9.1 counterpart, and <code>Git.ASSETS</code> lists the new names in the same order it listed the old ones. The local <code>File</code> went from <code>apk</code> to <code>pkg</code>, because the old name stopped describing anything true.
-          <li><b>Zero <code>.apk</code> entries remain under <code>assets/</code>.</b> Sixteen <code>.tgz</code>, no <code>.apk</code>. <code>tar -xzf</code> was run against the renamed files and reads the stream: <code>git-2.47.3-r0.tgz</code> lands <code>usr/bin/git</code> and the <code>musl</code> loader. The entries that fail on a Windows host are the hardlinks, and refusing those is the exact reason the app unpacks with the device&rsquo;s own tar.
+          <li><b>The assets stopped pretending to be APKs.</b> Sixteen Alpine packages shipped in <code>assets/git/</code> under the <code>.apk</code> extension, because that is what Alpine calls its package format. None of them is an Android package: every one opens with <code>1f 8b</code>, gzip, a tar of a Linux tree &mdash; <code>git</code>, <code>libcrypto3</code>, <code>libcurl</code>, <code>musl</code>, <code>zstd</code>. They are unpacked with <code>tar -xzf</code>, which never reads the suffix. The name was doing nothing except telling a scanner that sixteen APKs live inside an APK, which is the shape of a dropper. They are <code>.tgz</code> now, which is what they are.</li>
+          <li><b>The bytes did not move.</b> Renamed, not rebuilt: every file is identical to its 3.9.1 counterpart, and <code>Git.ASSETS</code> lists the new names in the same order it listed the old ones. The local <code>File</code> went from <code>apk</code> to <code>pkg</code>, because the old name stopped describing anything true.</li>
+          <li><b>Zero <code>.apk</code> entries remain under <code>assets/</code>.</b> Sixteen <code>.tgz</code>, no <code>.apk</code>. <code>tar -xzf</code> was run against the renamed files and reads the stream: <code>git-2.47.3-r0.tgz</code> lands <code>usr/bin/git</code> and the <code>musl</code> loader. The entries that fail on a Windows host are the hardlinks, and refusing those is the exact reason the app unpacks with the device&rsquo;s own tar.</li>
           <li><b>Nothing else changed.</b> Same signing certificate, so this installs over 3.9.1 and keeps sessions, settings and the downloaded engine. Same byte size, new hash.</li>
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.2" rel="noopener">3.9.2 on GitHub</a></p>
