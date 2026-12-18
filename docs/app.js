@@ -1,6 +1,13 @@
-const APK_URL = 'dl/DarkCode-Infinite.apk';
+const APK_PATH = 'dl/DarkCode-Infinite.apk';
 const APK_NAME = 'DarkCode-Infinite-3.9.2.apk';
 const EXPECTED = 'fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95';
+
+/* The bytes behind a fixed filename go stale the moment a new build ships, and GitHub
+ * Pages answers this path with Cache-Control: max-age=600. Both the fetch below and the
+ * browser fallback would otherwise be free to hand back the previous build under the
+ * current page's promise. Keying the query on the published hash gives every build its
+ * own URL, so no browser cache and no edge cache can serve the one before it. */
+const APK_URL = APK_PATH + '?v=' + EXPECTED.slice(0, 12);
 
 /* background: drifting code, dim enough to read over */
 
