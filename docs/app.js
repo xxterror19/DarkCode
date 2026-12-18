@@ -1,6 +1,6 @@
 const APK_PATH = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.9.2.apk';
-const EXPECTED = 'fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95';
+const APK_NAME = 'DarkCode-Infinite-3.9.3.apk';
+const EXPECTED = '135022726bfa5616dcf49f17621b9957ef2adcaf2667d5036d1d271b54e73a22';
 
 /* The bytes behind a fixed filename go stale the moment a new build ships, and GitHub
  * Pages answers this path with Cache-Control: max-age=600. Both the fetch below and the

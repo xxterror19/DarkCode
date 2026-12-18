@@ -30,7 +30,7 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.2",
+  "softwareVersion": "3.9.3",
   "fileSize": "15690558",
   "datePublished": "2026-12-18",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.2 &middot; build 195 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.3 &middot; build 196 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.2.apk</td></tr>
-          <tr><th>Version</th><td>3.9.2 &middot; build 195</td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.3.apk</td></tr>
+          <tr><th>Version</th><td>3.9.3 &middot; build 196</td></tr>
           <tr><th>Size</th><td>15.690.558 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">135022726bfa5616dcf49f17621b9957ef2adcaf2667d5036d1d271b54e73a22</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.2" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/135022726bfa5616dcf49f17621b9957ef2adcaf2667d5036d1d271b54e73a22" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.3" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95</code>
-        <button class="copy" type="button" data-copy="fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95">Copy</button>
+        Expected <code>135022726bfa5616dcf49f17621b9957ef2adcaf2667d5036d1d271b54e73a22</code>
+        <button class="copy" type="button" data-copy="135022726bfa5616dcf49f17621b9957ef2adcaf2667d5036d1d271b54e73a22">Copy</button>
       </p>
     </div>
   </section>
@@ -238,6 +238,22 @@
       <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
       <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.3</h3>
+          <span class="rel-meta">build 196 &middot; 15.0 MB &middot; 18 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The first frame is no longer held hostage by the boot.</b> <code>Boot.firstRun</code> ran its whole setup on the UI thread before <code>setContentView</code>: battery dialog, payload prompt, update check, tunnel warm-up, net counter, rotation loop, old-payload move, auto-connect. The page could not paint until all of it finished. Only what the first screen needs stays synchronous &mdash; signature guard, password seed, WARP tune, loopback proxy, tunnel and curl shims, git unpack, cache wipe &mdash; and the rest is posted behind the first drawn frame through the decor view, logging <code>ocboot: first frame up, finishing boot</code>.</li>
+          <li><b>The resume flash is gone.</b> <code>MainActivity$Redraw</code> hid the WebView for 40&nbsp;ms with <code>setVisibility(4)</code> and posted itself back to show it, so the compositor rebuilt the layer from scratch on every resume. It stays composed now: one <code>postInvalidateOnAnimation</code> and a <code>resize</code> event.</li>
+          <li><b>Release builds stop exposing a debug socket.</b> <code>setWebContentsDebuggingEnabled(true)</code> was compiled into release. It is <code>false</code> now.</li>
+          <li><b>The wallpaper stops blurring four elements offscreen.</b> The embedded SVG carried three <code>feGaussianBlur</code> filters applied four times, rasterised at 1080&times;2400. Filters and uses are stripped (8&nbsp;637 &rarr; 8&nbsp;163 bytes of SVG, zero blur nodes); the glyph layer stays.</li>
+          <li><b>Two forced layouts per tick are gone.</b> The busy and send pollers read <code>innerText</code> across every button on a 400&nbsp;ms interval; they read <code>textContent</code> now, which asks the layout engine for nothing.</li>
+          <li><b>One palette.</b> The accent moves off the launch green <code>#7ee787</code> onto the skin cyan <code>#67e8f9</code>, the launch window gradient is violet and cyan instead of a green radial, and the native bar starts collapsed on a fresh install.</li>
+          <li><b>Nothing else changed.</b> Same signing certificate, so it installs over 3.9.2 and keeps sessions, settings and the downloaded engine. Same byte size, new hash.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.3" rel="noopener">3.9.3 on GitHub</a></p>
+      </article>
+<article class="rel">
         <header class="rel-head">
           <h3>3.9.2</h3>
           <span class="rel-meta">build 195 &middot; 15.0 MB &middot; 18 December 2026</span>
@@ -250,7 +266,7 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.2" rel="noopener">3.9.2 on GitHub</a></p>
       </article>
-      <article class="rel">
+<article class="rel">
         <header class="rel-head">
           <h3>3.9.1</h3>
           <span class="rel-meta">build 194 &middot; 15.0 MB &middot; 15 December 2026 &middot; rolls up 3.9.0</span>
@@ -265,19 +281,6 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.1" rel="noopener">3.9.1 on GitHub</a></p>
       </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.8.82</h3>
-          <span class="rel-meta">build 187 &middot; 15.0 MB &middot; 15 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>The updater lives in the card.</b> The banner that announces a new version now carries the whole update. <b>actualizar</b> used to open a sheet, and that sheet opened another one with a progress line &mdash; three taps and two kinds of chrome for a 15 MB file. Tap once and the bar fills where the copy was: percentage, megabytes, a gradient rail that glows while bytes are moving and stops when they are not.</li>
-          <li><b>The same button becomes instalar.</b> When the file is whole, the label, the copy and the handler switch in place. No confirmation sheet, no download sheet to dismiss, no trip through the menu. <code>Update</code> streams to app-private storage and publishes <code>phase</code> / <code>pct</code> / <code>got</code> every 250 ms; the page polls <code>/__oc/progress</code> on the loopback socket the app already proxies and repaints only what changed.</li>
-          <li><b>And then the card goes away.</b> <code>pending()</code> compares the offered tag against the version actually installed, and the offer is silenced the moment the installer takes the file. A banner advertising the version you were already running no longer waits four hours for the next feed read to disappear.</li>
-          <li><b>Both entry points end in the same place.</b> The menu row re-reads <code>releases/latest</code>, writes the tag and rolls straight into the transfer, so <b>Buscar actualizaci&oacute;n</b> and the banner are one path with one surface.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.8.82" rel="noopener">3.8.82 on GitHub</a></p>
-      </article>
 
      
       <p class="muted">
@@ -291,7 +294,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.2 (195)</span>
+    <span>DarkCode Infinite &middot; 3.9.3 (196)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
