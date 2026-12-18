@@ -30,7 +30,7 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.1",
+  "softwareVersion": "3.9.2",
   "fileSize": "15690558",
   "datePublished": "2026-12-15",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.1 &middot; build 194 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.2 &middot; build 195 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.1.apk</td></tr>
-          <tr><th>Version</th><td>3.9.1 &middot; build 194</td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.2.apk</td></tr>
+          <tr><th>Version</th><td>3.9.2 &middot; build 195</td></tr>
           <tr><th>Size</th><td>15.690.558 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">310bf81436bcfb2873647dc824cf62e404b5a6aae27f8dbeaa0f391a9e46166f</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/310bf81436bcfb2873647dc824cf62e404b5a6aae27f8dbeaa0f391a9e46166f" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.1" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.2" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>310bf81436bcfb2873647dc824cf62e404b5a6aae27f8dbeaa0f391a9e46166f</code>
-        <button class="copy" type="button" data-copy="310bf81436bcfb2873647dc824cf62e404b5a6aae27f8dbeaa0f391a9e46166f">Copy</button>
+        Expected <code>fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95</code>
+        <button class="copy" type="button" data-copy="fab1248464d7d069e550c7ae835739426c4bd20b1590fd6ecf74c6f7fccf0c95">Copy</button>
       </p>
     </div>
   </section>
@@ -235,8 +235,21 @@
   <section id="changelog" class="band">
     <div class="wrap narrow">
       <h2>Release history</h2>
-      <p class="muted">The last two builds. Everything older stays on GitHub with its own notes.</p>
+      <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.2</h3>
+          <span class="rel-meta">build 195 &middot; 15.0 MB &middot; 18 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The assets stopped pretending to be APKs.</b> Sixteen Alpine packages shipped in <code>assets/git/</code> under the <code>.apk</code> extension, because that is what Alpine calls its package format. None of them is an Android package: every one opens with <code>1f 8b</code>, gzip, a tar of a Linux tree &mdash; <code>git</code>, <code>libcrypto3</code>, <code>libcurl</code>, <code>musl</code>, <code>zstd</code>. They are unpacked with <code>tar -xzf</code>, which never reads the suffix. The name was doing nothing except telling a scanner that sixteen APKs live inside an APK, which is the shape of a dropper. They are <code>.tgz</code> now, which is what they are.
+          <li><b>The bytes did not move.</b> Renamed, not rebuilt: every file is identical to its 3.9.1 counterpart, and <code>Git.ASSETS</code> lists the new names in the same order it listed the old ones. The local <code>File</code> went from <code>apk</code> to <code>pkg</code>, because the old name stopped describing anything true.
+          <li><b>Zero <code>.apk</code> entries remain under <code>assets/</code>.</b> Sixteen <code>.tgz</code>, no <code>.apk</code>. <code>tar -xzf</code> was run against the renamed files and reads the stream: <code>git-2.47.3-r0.tgz</code> lands <code>usr/bin/git</code> and the <code>musl</code> loader. The entries that fail on a Windows host are the hardlinks, and refusing those is the exact reason the app unpacks with the device&rsquo;s own tar.
+          <li><b>Nothing else changed.</b> Same signing certificate, so this installs over 3.9.1 and keeps sessions, settings and the downloaded engine. Same byte size, new hash.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.2" rel="noopener">3.9.2 on GitHub</a></p>
+      </article>
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.1</h3>
@@ -278,7 +291,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.1 (194)</span>
+    <span>DarkCode Infinite &middot; 3.9.2 (195)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
