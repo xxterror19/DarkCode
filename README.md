@@ -11,8 +11,8 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.3 (build 196) |
-| Size | 15 690 558 bytes (15.0 MB) |
+| Version | 3.9.4 (build 197) |
+| Size | 15 698 750 bytes (15.0 MB) |
 | Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
@@ -84,6 +84,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.4 | 197 | `c21d7a8e...5849ca` | Engine merged to upstream main fcb1c40b: 429 cooldown for WARP registrations, rate-limited Auto, rotate-forever keeps retrying, rotation waits for parallel sessions; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.3 | 196 | `13502272...e73a22` | Boot finishes after the first frame; resume redraw no longer hides the WebView; release builds ship WebView debugging off; wallpaper blur filters stripped; pollers read `textContent`; cyan accent, collapsed native bar, violet launch window |
 | 3.9.2 | 195 | `fab12484…f0c95` | Bundled git shipped as `.tgz` instead of `.apk`; same bytes, no nested-APK pattern |
 | 3.9.1 | 194 | `310bf814…41666f` | Menu translated end to end; language reaches the workspace; notifications row asks for notifications; sheet no longer stacks |

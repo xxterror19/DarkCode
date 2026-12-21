@@ -2,10 +2,10 @@
     "ref":  "main",
     "projectUrl":  "https://gitlab.com/jekooo/opencode-infinite",
     "release":  "v2.67.0",
-    "committed":  "2026-12-18T17:26:02.000+00:00",
+    "committed":  "2026-12-21T18:33:32.000+01:00",
     "project":  "88367491",
-    "commit":  "3a86aa19a828722941456ea34eee69b6cf6fa938",
-    "subject":  "Merge branch \u0027release-2.67.0\u0027 into \u0027main\u0027",
-    "checkedAt":  "2026-12-18T20:24:41Z",
+    "commit":  "fcb1c40beb9dcd7f82d11edbdae39101bc3a3d7d",
+    "subject":  "fix(ci): use plain cc for host linker in electron builds",
+    "checkedAt":  "2026-12-21T20:32:59Z",
     "released":  "2026-12-18T17:26:04.660Z"
 }
