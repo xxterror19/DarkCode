@@ -11,12 +11,12 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.4 (build 197) |
-| Size | 15 698 750 bytes (15.0 MB) |
-| Engine | OpenCode Infinite v2.66.0, `aarch64-linux-android` |
+| Version | 3.9.5 (build 198) |
+| Size | 15 723 326 bytes (15.0 MB) |
+| Engine | OpenCode Infinite main `f7f1fa09` (plugin v0.5.0), `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
-| Published | 18 December 2026 |
+| Published | 23 December 2026 |
 | Price | Free |
 | Internet | Required on first launch and while working |
 
@@ -84,6 +84,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.5 | 198 | `9a8bc42d...e2e46e00` | Engine merged to upstream main f7f1fa09 (plugin v0.5.0): save lock and egress epoch, public-IP/DNS validation on fetch_list, WARP registers before downloading and survives a 429, rotate-forever counter base, recovery hook and limit session excluded from blockers, auto-resume markers, provider keys in an Android vault, atomic token flushes; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.4 | 197 | `c21d7a8e...5849ca` | Engine merged to upstream main fcb1c40b: 429 cooldown for WARP registrations, rate-limited Auto, rotate-forever keeps retrying, rotation waits for parallel sessions; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.3 | 196 | `13502272...e73a22` | Boot finishes after the first frame; resume redraw no longer hides the WebView; release builds ship WebView debugging off; wallpaper blur filters stripped; pollers read `textContent`; cyan accent, collapsed native bar, violet launch window |
 | 3.9.2 | 195 | `fab12484…f0c95` | Bundled git shipped as `.tgz` instead of `.apk`; same bytes, no nested-APK pattern |
