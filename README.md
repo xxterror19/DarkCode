@@ -11,12 +11,12 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.5 (build 198) |
-| Size | 15 723 326 bytes (15.0 MB) |
-| Engine | OpenCode Infinite main `f7f1fa09` (plugin v0.5.0), `aarch64-linux-android` |
+| Version | 3.9.6 (build 199) |
+| Size | 15 756 094 bytes (15.0 MB) |
+| Engine | OpenCode Infinite main `2d43de90` (plugin v0.6.1), `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
-| Published | 23 December 2026 |
+| Published | 25 December 2026 |
 | Price | Free |
 | Internet | Required on first launch and while working |
 
@@ -33,6 +33,10 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 - **Rotates its outbound address.** When a free tier runs out of quota, the app obtains a new
   address and keeps working. The current address is always visible in the status bar and in the
   history panel.
+- **Compacts before spending a fresh address.** When a resume on a new address hits the free limit
+  right away, the session is compacted once before the next resume. **+ → Ruta → Auto-compact**
+  and **+ → Plugins y skills → OpenCode Infinite 0.6.1** toggle the same switch; it is on by
+  default and needs no restart.
 - **Stays in the background.** The engine runs inside a foreground service, and the app asks the
   system for the battery-optimisation exemption on first start. **Menu → Segundo plano** shows
   whether the package is exempt and opens the manufacturer auto-launch list in one tap.
@@ -84,6 +88,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.6 | 199 | `5a5280cf...b665c07b` | Engine merged to upstream main 2d43de90 (plugin v0.6.1): stop generation and latch, pending purge on Stop, fail-closed session and cleanup checks, watches with generation guard, quarantined stores and token file, auto-compact before resuming on a fresh address (`OPENCODE_INFINITE_COMPACT_TOKENS`); switches in Ruta and Plugins y skills (`plugin.compact`, `plugin.env`, JNI `set_env`); history keyed by address with ×N per row, rotations counted apart from unique IPs, duplicates folded |
 | 3.9.5 | 198 | `9a8bc42d...e2e46e00` | Engine merged to upstream main f7f1fa09 (plugin v0.5.0): save lock and egress epoch, public-IP/DNS validation on fetch_list, WARP registers before downloading and survives a 429, rotate-forever counter base, recovery hook and limit session excluded from blockers, auto-resume markers, provider keys in an Android vault, atomic token flushes; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.4 | 197 | `c21d7a8e...5849ca` | Engine merged to upstream main fcb1c40b: 429 cooldown for WARP registrations, rate-limited Auto, rotate-forever keeps retrying, rotation waits for parallel sessions; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.3 | 196 | `13502272...e73a22` | Boot finishes after the first frame; resume redraw no longer hides the WebView; release builds ship WebView debugging off; wallpaper blur filters stripped; pollers read `textContent`; cyan accent, collapsed native bar, violet launch window |
@@ -113,7 +118,8 @@ without losing the conversation.
 The status bar shows the address the app is currently using. When a free tier reports that its
 quota is exhausted, the app requests a new identity, reconnects, and measures the new address
 before handing it to the engine. **New IP** forces that cycle; **Auto** keeps it running in the
-background. **History** lists the addresses used so far and how many requests each one served.
+background. **History** lists one row per address used so far, `×N` for how many times it came
+back, and a header that counts rotations apart from the unique addresses.
 
 The route is kept warm: one small request through the tunnel every forty seconds, because an idle
 free-plan session is what expires, and the turn that finds it expired is the one the engine kills.
@@ -133,6 +139,11 @@ Four routes exist under **+ → Ruta**:
 | **Proxy local** | Stops the bundled tunnel and sends everything through whatever listens on `127.0.0.1:40000`. The port is editable; a request with nothing listening is refused instead of leaving on the phone's own address. |
 | **PROXY / SOCKS5** | Take lists of endpoints. |
 | **Ninguna** | The plain connection. |
+
+The same panel carries **Auto-compact**: after a resume on a fresh address hits the free limit
+right away, the session is compacted once before the next resume instead of spending the new
+address on the same context. On by default; **+ → Plugins y skills → OpenCode Infinite 0.6.1**
+flips the same switch.
 
 ---
 

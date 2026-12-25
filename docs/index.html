@@ -30,9 +30,9 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.5",
-  "fileSize": "15723326",
-  "datePublished": "2026-12-23",
+  "softwareVersion": "3.9.6",
+  "fileSize": "15756094",
+  "datePublished": "2026-12-25",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
   "installUrl": "https://xxterror19.github.io/DarkCode/",
   "softwareHelp": "https://github.com/xxterror19/DarkCode",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.5 &middot; build 198 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.6 &middot; build 199 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -107,7 +107,7 @@
       </div>
 
       <ul class="facts">
-        <li><b>15,723,326</b> bytes</li>
+        <li><b>15,756,094</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.5.apk</td></tr>
-          <tr><th>Version</th><td>3.9.5 &middot; build 198</td></tr>
-          <tr><th>Size</th><td>15.723.326 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">9a8bc42d0ebab0cbfdd525fd9f0bab5afc9a8bb75d62f5b985e04591e2e46e00</code></td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.6.apk</td></tr>
+          <tr><th>Version</th><td>3.9.6 &middot; build 199</td></tr>
+          <tr><th>Size</th><td>15.756.094 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/9a8bc42d0ebab0cbfdd525fd9f0bab5afc9a8bb75d62f5b985e04591e2e46e00" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.5" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.6" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -167,7 +167,7 @@
         </article>
         <article class="card">
           <h3>History that adds up</h3>
-          <p>One row per rotation, one press to clear the list. Addresses that belong to the phone itself are rejected instead of being counted as rotations.</p>
+          <p>One row per address, with a <b>&times;N</b> for how many times it came back; the header counts rotations and distinct addresses separately. Addresses that belong to the phone itself are rejected instead of being counted as rotations.</p>
         </article>
         <article class="card">
           <h3>No account</h3>
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>9a8bc42d0ebab0cbfdd525fd9f0bab5afc9a8bb75d62f5b985e04591e2e46e00</code>
-        <button class="copy" type="button" data-copy="9a8bc42d0ebab0cbfdd525fd9f0bab5afc9a8bb75d62f5b985e04591e2e46e00">Copy</button>
+        Expected <code>5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b</code>
+        <button class="copy" type="button" data-copy="5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b">Copy</button>
       </p>
     </div>
   </section>
@@ -237,6 +237,21 @@
       <h2>Release history</h2>
       <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.6</h3>
+          <span class="rel-meta">build 199 &middot; 15.0 MB &middot; 25 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The engine moves to upstream main <code>2d43de90</code> (plugin v0.6.1).</b> Merged from the <code>f7f1fa09</code> base with zero conflicts; <code>libinfinite.so</code> is rebuilt (4&nbsp;402&nbsp;808 bytes). Stop becomes a generation and latch so a Stop pressed mid-turn cannot be lost, pending input is purged when a turn is stopped, active-session and cleanup checks fail closed, and credential and routing updates are synchronised.</li>
+          <li><b>Resuming on a fresh address compacts before it burns the new address.</b> <code>maybe_compact_before_resume</code> / <code>CompactPolicy</code> / <code>session_needs_compact</code> in <code>engine/probe.rs</code> fire when a resume hits the free limit right away: the session is compacted once per cooldown and the next resume starts on a shorter context. <code>OPENCODE_INFINITE_COMPACT_TOKENS</code> picks the policy &mdash; absent compacts any uncompacted context, a number is the minimum token count, <code>0</code> turns it off.</li>
+          <li><b>A switch for that compact, inside the app.</b> <b>+ &rarr; Ruta &rarr; Auto-compact</b> and <b>+ &rarr; Plugins y skills &rarr; OpenCode Infinite 0.6.1</b> flip the same key (<code>plugin.compact</code>, on by default). The value is written to <code>filesDir/plugin.env</code> for the next start and pushed to the running engine through the JNI action <code>set_env</code>, so toggling needs no restart.</li>
+          <li><b>Namespaces, watches and tokens hold their ground.</b> Async watch results carry a generation and stale ones are dropped, stopped turns purge their pending work, stores are quarantined rather than reset, and an unreadable token file is renamed aside and kept instead of overwritten. New upstream test <code>stop_reset.rs</code> covers the stop latch.</li>
+          <li><b>The history stops repeating the same address.</b> WARP returns the same IPv4 and IPv6 pool, and every return was logged as a new line. Now one row per address, moved to the top with a <b>&times;N</b> counter; <code>Net.rotationCount()</code> keeps the real number of changes apart from the unique addresses, old duplicates are folded at load (<code>history scrubbed</code>), and the header reads <code>N rotaciones &middot; M IPs</code>.</li>
+          <li><b>Nothing else changed.</b> <code>engine/warp.rs</code>, <code>warp_direct.rs</code>, <code>host.rs</code>, <code>lib.rs</code>, <code>providers.rs</code>, <code>secret_vault.rs</code> and <code>urnetwork.rs</code> did not move upstream; <code>net.rs</code>, <code>probe.rs</code>, <code>watch.rs</code> and <code>infinite-tokens</code> were taken byte for byte. The engine zip and manifest are unchanged, <code>targetSdk</code> stays 28, and the signing certificate is the same.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.6" rel="noopener">3.9.6 on GitHub</a></p>
+      </article>
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.5</h3>
@@ -266,24 +281,6 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.4" rel="noopener">3.9.4 on GitHub</a></p>
       </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.9.3</h3>
-          <span class="rel-meta">build 196 &middot; 15.0 MB &middot; 18 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>The first frame is no longer held hostage by the boot.</b> <code>Boot.firstRun</code> ran its whole setup on the UI thread before <code>setContentView</code>: battery dialog, payload prompt, update check, tunnel warm-up, net counter, rotation loop, old-payload move, auto-connect. The page could not paint until all of it finished. Only what the first screen needs stays synchronous &mdash; signature guard, password seed, WARP tune, loopback proxy, tunnel and curl shims, git unpack, cache wipe &mdash; and the rest is posted behind the first drawn frame through the decor view, logging <code>ocboot: first frame up, finishing boot</code>.</li>
-          <li><b>The resume flash is gone.</b> <code>MainActivity$Redraw</code> hid the WebView for 40&nbsp;ms with <code>setVisibility(4)</code> and posted itself back to show it, so the compositor rebuilt the layer from scratch on every resume. It stays composed now: one <code>postInvalidateOnAnimation</code> and a <code>resize</code> event.</li>
-          <li><b>Release builds stop exposing a debug socket.</b> <code>setWebContentsDebuggingEnabled(true)</code> was compiled into release. It is <code>false</code> now.</li>
-          <li><b>The wallpaper stops blurring four elements offscreen.</b> The embedded SVG carried three <code>feGaussianBlur</code> filters applied four times, rasterised at 1080&times;2400. Filters and uses are stripped (8&nbsp;637 &rarr; 8&nbsp;163 bytes of SVG, zero blur nodes); the glyph layer stays.</li>
-          <li><b>Two forced layouts per tick are gone.</b> The busy and send pollers read <code>innerText</code> across every button on a 400&nbsp;ms interval; they read <code>textContent</code> now, which asks the layout engine for nothing.</li>
-          <li><b>One palette.</b> The accent moves off the launch green <code>#7ee787</code> onto the skin cyan <code>#67e8f9</code>, the launch window gradient is violet and cyan instead of a green radial, and the native bar starts collapsed on a fresh install.</li>
-          <li><b>Nothing else changed.</b> Same signing certificate, so it installs over 3.9.2 and keeps sessions, settings and the downloaded engine. Same byte size, new hash.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.3" rel="noopener">3.9.3 on GitHub</a></p>
-      </article>
-
-     
       <p class="muted">
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
@@ -295,7 +292,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.5 (198)</span>
+    <span>DarkCode Infinite &middot; 3.9.6 (199)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
