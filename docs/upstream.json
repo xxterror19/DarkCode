@@ -1,11 +1,11 @@
 ﻿{
     "ref":  "main",
     "projectUrl":  "https://gitlab.com/jekooo/opencode-infinite",
-    "release":  "plugin-v0.5.0",
-    "committed":  "2026-12-24T01:39:07.000+07:00",
+    "release":  "plugin-v0.6.1",
+    "committed":  "2026-12-25T17:44:35.000+07:00",
     "project":  "88367491",
-    "commit":  "f7f1fa090ad720ca4ffd9c295497af9c4cf704f3",
-    "subject":  "chore(release): publish the plugin v0.5.0 archive and notes",
-    "checkedAt":  "2026-12-24T03:47:30Z",
-    "released":  "2026-12-23T18:40:47.100Z"
+    "commit":  "2d43de9055b3d24129d622d44ee3db1f36d03e5f",
+    "subject":  "Revert \"feat(plugin): add opt-in Desktop wallpaper overlay and Kitty launcher\"",
+    "checkedAt":  "2026-12-25T21:54:06Z",
+    "released":  "2026-12-25T10:14:24.589Z"
 }
