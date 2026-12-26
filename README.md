@@ -11,7 +11,7 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.7 (build 200) |
+| Version | 3.9.8 (build 201) |
 | Size | 15 760 190 bytes (15.0 MB) |
 | Engine | OpenCode Infinite main `2d43de90` (plugin v0.6.1), `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
@@ -88,6 +88,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.8 | 201 | `06730767...d72a830e` | Boot prep (proxy bind, WarpTune, tunnel, shim, git unpack, cache wipe) moved to the ocboot-prep worker, Boot.awaitPrep gates EngineHost.ensure, old-payload adopt off the UI thread, Shim skips the chmod fork when the file is fresh and executable; MainActivity onDestroy shutdown + Progress.detach, singleTop + widened configChanges + onNewIntent; EngineService.onTaskRemoved arms a 2 s wake-up alarm to BootReceiver (com.morgan.infinite.RESTART); libinfinite.so, zip and manifest unchanged |
 | 3.9.7 | 200 | `bee45b4d...23c8c0ee` | Engine dead-exit ledger in Rust: probe limit and the app's quota reader (etryAfterMs) mark the exit with its own window (Saved.dead, JNI mark_dead), rotation skips known-spent addresses without spending a probe, says so when the whole pool came back dead, clear_burned clears both lists; WARP pool, zip and manifest unchanged |
 | 3.9.6 | 199 | `5a5280cf...b665c07b` | Engine merged to upstream main 2d43de90 (plugin v0.6.1): stop generation and latch, pending purge on Stop, fail-closed session and cleanup checks, watches with generation guard, quarantined stores and token file, auto-compact before resuming on a fresh address (`OPENCODE_INFINITE_COMPACT_TOKENS`); switches in Ruta and Plugins y skills (`plugin.compact`, `plugin.env`, JNI `set_env`); history keyed by address with ×N per row, rotations counted apart from unique IPs, duplicates folded |
 | 3.9.5 | 198 | `9a8bc42d...e2e46e00` | Engine merged to upstream main f7f1fa09 (plugin v0.5.0): save lock and egress epoch, public-IP/DNS validation on fetch_list, WARP registers before downloading and survives a 429, rotate-forever counter base, recovery hook and limit session excluded from blockers, auto-resume markers, provider keys in an Android vault, atomic token flushes; warp_direct.rs and net.rs unchanged, Java/smali untouched |
