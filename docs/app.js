@@ -1,6 +1,6 @@
 const APK_PATH = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.9.6.apk';
-const EXPECTED = '5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b';
+const APK_NAME = 'DarkCode-Infinite-3.9.7.apk';
+const EXPECTED = 'bee45b4dc49dd2c80574e15e579f7f4ef8e3940ee4ebddb5c434a7e423c8c0ee';
 
 /* The bytes behind a fixed filename go stale the moment a new build ships, and GitHub
  * Pages answers this path with Cache-Control: max-age=600. Both the fetch below and the
@@ -122,7 +122,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 
 /* download: stream the package, show real bytes, verify, then hand it to Android */
 
-const APK_FALLBACK_BYTES = 15756094; /* last published size, used only if content-length is stripped */
+const APK_FALLBACK_BYTES = 15760190; /* last published size, used only if content-length is stripped */
 
 const dlPanel = document.getElementById('dl-panel');
 const dlPct = document.getElementById('dl-pct');

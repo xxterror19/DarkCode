@@ -30,8 +30,8 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.6",
-  "fileSize": "15756094",
+  "softwareVersion": "3.9.7",
+  "fileSize": "15760190",
   "datePublished": "2026-12-25",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
   "installUrl": "https://xxterror19.github.io/DarkCode/",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.6 &middot; build 199 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.7 &middot; build 200 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -107,7 +107,7 @@
       </div>
 
       <ul class="facts">
-        <li><b>15,756,094</b> bytes</li>
+        <li><b>15,760,190</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.6.apk</td></tr>
-          <tr><th>Version</th><td>3.9.6 &middot; build 199</td></tr>
-          <tr><th>Size</th><td>15.756.094 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b</code></td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.7.apk</td></tr>
+          <tr><th>Version</th><td>3.9.7 &middot; build 200</td></tr>
+          <tr><th>Size</th><td>15.760.190 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">bee45b4dc49dd2c80574e15e579f7f4ef8e3940ee4ebddb5c434a7e423c8c0ee</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.6" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/bee45b4dc49dd2c80574e15e579f7f4ef8e3940ee4ebddb5c434a7e423c8c0ee" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.7" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b</code>
-        <button class="copy" type="button" data-copy="5a5280cf35be85fc38115610db54d7bbb322d49d939fc08d3fa95acdb665c07b">Copy</button>
+        Expected <code>bee45b4dc49dd2c80574e15e579f7f4ef8e3940ee4ebddb5c434a7e423c8c0ee</code>
+        <button class="copy" type="button" data-copy="bee45b4dc49dd2c80574e15e579f7f4ef8e3940ee4ebddb5c434a7e423c8c0ee">Copy</button>
       </p>
     </div>
   </section>
@@ -237,6 +237,19 @@
       <h2>Release history</h2>
       <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.7</h3>
+          <span class="rel-meta">build 200 &middot; 15.0 MB &middot; 25 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The engine remembers the exits the free lane refused.</b> <code>Saved.dead</code> keeps <code>ip &rarr; epoch ms</code> with each address's own window (<code>mark_dead</code>, one hour by default, pruned on load, capped at 64); every probe that answers <code>limit</code> lands there, and the entry is mirrored into <code>burned</code> so <b>Ajustes &rarr; Avanzado &rarr; IPs quemadas</b> and <b>Limpiar quemadas</b> cover it. <code>clear_burned</code> clears both lists.</li>
+          <li><b>Rotation stops probing what it already knows is dead.</b> A new address that is in the ledger is skipped without spending a free-lane probe, and when every address of the round was already dead the message reads <code>every address this round was already spent (N known dead)</code> instead of <code>still limited after N addresses</code>.</li>
+          <li><b>The gateway's own retry window.</b> <code>Quota.classify</code> already knew which exit the refusal belongs to and how long it holds (<code>retryAfterMs</code>, capped at 24&nbsp;h); it now hands both to the engine through the JNI action <code>mark_dead</code> (<code>ocquota: mark_dead &lt;ip&gt; -&gt; {"ok":true}</code>), so the skip lasts exactly as long as the gateway said.</li>
+          <li><b>Nothing else changed.</b> <code>engine/warp.rs</code>, <code>warp_direct.rs</code>, <code>probe.rs</code>, <code>net.rs</code>, <code>watch.rs</code> and <code>infinite-tokens</code> are untouched: the WARP pool is Cloudflare's per-colo pool and no local change makes it bigger. The engine zip and manifest are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.7" rel="noopener">3.9.7 on GitHub</a></p>
+      </article>
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.6</h3>
@@ -267,20 +280,6 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.5" rel="noopener">3.9.5 on GitHub</a></p>
       </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.9.4</h3>
-          <span class="rel-meta">build 197 &middot; 15.0 MB &middot; 21 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>WARP registrations stop ping-ponging on HTTP 429.</b> Upstream main <code>fcb1c40b</code> merged into the Android engine tree. <code>registration_refused()</code> now also matches warp-cli's generic <code>Failed to communicate with the WARP API.</code> line, a refusal starts a 15-minute cooldown, and while it is hot the engine reconnects the bundled tunnel from a cached profile instead of calling the registration API again, returning <code>rateLimited</code> with the remaining minutes.</li>
-          <li><b>Auto falls through instead of retrying a blocked route.</b> <code>rotate_until_answer</code> returns the <code>rateLimited</code> result and tries <code>auto_next</code>; the probe hunt breaks on it instead of counting a rotation failure.</li>
-          <li><b>Rotate-forever keeps retrying and keeps its pause visible.</b> With <code>rotate_forever</code> on, a failed rotation retries while chats wait instead of stopping at three; the pause and cooldown messages are no longer overwritten by the generic retry text.</li>
-          <li><b>A rotation waits for parallel chats.</b> Before changing the exit IP the watcher asks <code>/api/session/active</code> and waits for the other active sessions to finish, reporting how many are running; SSE completion events wake the wait.</li>
-          <li><b>Nothing else changed.</b> <code>warp_direct.rs</code> and <code>engine/net.rs</code> are byte-identical upstream; Java and smali are untouched, <code>libinfinite.so</code> is the only file rebuilt (4&nbsp;301&nbsp;048 bytes), and the engine zip and manifest are unchanged. Same signing certificate.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.4" rel="noopener">3.9.4 on GitHub</a></p>
-      </article>
       <p class="muted">
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
@@ -292,7 +291,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.6 (199)</span>
+    <span>DarkCode Infinite &middot; 3.9.7 (200)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>

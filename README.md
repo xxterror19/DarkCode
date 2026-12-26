@@ -11,8 +11,8 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.6 (build 199) |
-| Size | 15 756 094 bytes (15.0 MB) |
+| Version | 3.9.7 (build 200) |
+| Size | 15 760 190 bytes (15.0 MB) |
 | Engine | OpenCode Infinite main `2d43de90` (plugin v0.6.1), `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
@@ -88,6 +88,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.7 | 200 | `bee45b4d...23c8c0ee` | Engine dead-exit ledger in Rust: probe limit and the app's quota reader (etryAfterMs) mark the exit with its own window (Saved.dead, JNI mark_dead), rotation skips known-spent addresses without spending a probe, says so when the whole pool came back dead, clear_burned clears both lists; WARP pool, zip and manifest unchanged |
 | 3.9.6 | 199 | `5a5280cf...b665c07b` | Engine merged to upstream main 2d43de90 (plugin v0.6.1): stop generation and latch, pending purge on Stop, fail-closed session and cleanup checks, watches with generation guard, quarantined stores and token file, auto-compact before resuming on a fresh address (`OPENCODE_INFINITE_COMPACT_TOKENS`); switches in Ruta and Plugins y skills (`plugin.compact`, `plugin.env`, JNI `set_env`); history keyed by address with ×N per row, rotations counted apart from unique IPs, duplicates folded |
 | 3.9.5 | 198 | `9a8bc42d...e2e46e00` | Engine merged to upstream main f7f1fa09 (plugin v0.5.0): save lock and egress epoch, public-IP/DNS validation on fetch_list, WARP registers before downloading and survives a 429, rotate-forever counter base, recovery hook and limit session excluded from blockers, auto-resume markers, provider keys in an Android vault, atomic token flushes; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.4 | 197 | `c21d7a8e...5849ca` | Engine merged to upstream main fcb1c40b: 429 cooldown for WARP registrations, rate-limited Auto, rotate-forever keeps retrying, rotation waits for parallel sessions; warp_direct.rs and net.rs unchanged, Java/smali untouched |
@@ -120,6 +121,11 @@ quota is exhausted, the app requests a new identity, reconnects, and measures th
 before handing it to the engine. **New IP** forces that cycle; **Auto** keeps it running in the
 background. **History** lists one row per address used so far, `×N` for how many times it came
 back, and a header that counts rotations apart from the unique addresses.
+
+An address the free lane refuses is remembered in the engine with the gateway's own retry window
+(`retryAfterMs`): the next rotation skips it instead of probing a spent exit, and when the pool
+hands back only known-dead addresses the status says so. **Ajustes → Avanzado → IPs quemadas**
+counts them; **Limpiar quemadas** empties both the burned and dead lists.
 
 The route is kept warm: one small request through the tunnel every forty seconds, because an idle
 free-plan session is what expires, and the turn that finds it expired is the one the engine kills.
