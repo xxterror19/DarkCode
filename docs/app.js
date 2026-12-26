@@ -1,6 +1,6 @@
 const APK_PATH = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.9.8.apk';
-const EXPECTED = '06730767a32e6efdd23608c791be1bd2f2022344376f3a328759a52fd72a830e';
+const APK_NAME = 'DarkCode-Infinite-3.9.9.apk';
+const EXPECTED = '78bb06db11dab517eac1285f69e5197c4e9374616591c8c0f611c6953bb6e1c8';
 
 /* The bytes behind a fixed filename go stale the moment a new build ships, and GitHub
  * Pages answers this path with Cache-Control: max-age=600. Both the fetch below and the
@@ -122,7 +122,7 @@ document.querySelectorAll('[data-copy]').forEach((button) => {
 
 /* download: stream the package, show real bytes, verify, then hand it to Android */
 
-const APK_FALLBACK_BYTES = 15760190; /* last published size, used only if content-length is stripped */
+const APK_FALLBACK_BYTES = 15747902; /* last published size, used only if content-length is stripped */
 
 const dlPanel = document.getElementById('dl-panel');
 const dlPct = document.getElementById('dl-pct');
@@ -343,7 +343,7 @@ async function check(file) {
   resultHash.textContent = digest;
   if (digest === EXPECTED) {
     result.className = 'result ok';
-    resultVerdict.textContent = 'Match. This is the published 3.9.8 APK.';
+    resultVerdict.textContent = 'Match. This is the published 3.9.9 APK.';
   } else {
     result.className = 'result bad';
     resultVerdict.textContent = 'Mismatch. This file is not the published build.';

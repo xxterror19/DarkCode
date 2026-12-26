@@ -30,8 +30,8 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.8",
-  "fileSize": "15760190",
+  "softwareVersion": "3.9.9",
+  "fileSize": "15747902",
   "datePublished": "2026-12-25",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
   "installUrl": "https://xxterror19.github.io/DarkCode/",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.8 &middot; build 201 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.9 &middot; build 202 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -107,7 +107,7 @@
       </div>
 
       <ul class="facts">
-        <li><b>15,760,190</b> bytes</li>
+        <li><b>15,747,902</b> bytes</li>
         <li>Android 7.0+</li>
         <li>arm64-v8a</li>
         <li>signed v1+v2+v3</li>
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.8.apk</td></tr>
-          <tr><th>Version</th><td>3.9.8 &middot; build 201</td></tr>
-          <tr><th>Size</th><td>15.760.190 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">06730767a32e6efdd23608c791be1bd2f2022344376f3a328759a52fd72a830e</code></td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.9.apk</td></tr>
+          <tr><th>Version</th><td>3.9.9 &middot; build 202</td></tr>
+          <tr><th>Size</th><td>15.747.902 bytes</td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">78bb06db11dab517eac1285f69e5197c4e9374616591c8c0f611c6953bb6e1c8</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/06730767a32e6efdd23608c791be1bd2f2022344376f3a328759a52fd72a830e" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.8" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/78bb06db11dab517eac1285f69e5197c4e9374616591c8c0f611c6953bb6e1c8" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.9" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>06730767a32e6efdd23608c791be1bd2f2022344376f3a328759a52fd72a830e</code>
-        <button class="copy" type="button" data-copy="06730767a32e6efdd23608c791be1bd2f2022344376f3a328759a52fd72a830e">Copy</button>
+        Expected <code>78bb06db11dab517eac1285f69e5197c4e9374616591c8c0f611c6953bb6e1c8</code>
+        <button class="copy" type="button" data-copy="78bb06db11dab517eac1285f69e5197c4e9374616591c8c0f611c6953bb6e1c8">Copy</button>
       </p>
     </div>
   </section>
@@ -237,6 +237,20 @@
       <h2>Release history</h2>
       <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.9</h3>
+          <span class="rel-meta">build 202 &middot; 15.0 MB &middot; 26 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The engine moves to upstream main <code>d86225e9</code> (plugin v0.7.1).</b> Only <code>libinfinite.so</code> is rebuilt (4&nbsp;393&nbsp;336 bytes); Java, smali and the manifest are untouched.</li>
+          <li><b>Auto stops cancelling its own rotation.</b> <code>switch_mode_inner(next, cancel_active_rotation)</code> keeps Auto's route hand-offs out of the rotation cancel token; a fixed attempt budget is spent in full instead of breaking after two failures; <code>rotate_until_answer_from</code> sets <code>ok</code> only after the fresh exit answers. Under Auto, WARP's HTTP 429 cooldown is waited out up to 16 minutes (<code>WARP_COOLDOWN_WAIT_MAX_MS</code>) without spending the three automatic retries, and <code>/auto-connect</code> rotates and verifies a fresh exit.</li>
+          <li><b>A failed compaction no longer passes for a done one.</b> A failed <code>compaction</code> row no longer counts as already compacted; after <code>/compact</code> the engine classifies the result (<code>CompactOutcome</code>, <code>classify_compaction_result</code>). A compaction that hits <code>provider.free-limit</code> records the failure, the watch loop re-queues the chat and retries after 1.5&nbsp;s; other compaction failures skip auto-resume. A failed rotation no longer re-runs the request on the same limited IP.</li>
+          <li><b>Android patches carried over.</b> Three-way merge on <code>engine/mod.rs</code> with zero conflicts; <code>engine/probe.rs</code> and <code>watch.rs</code> taken byte for byte from <code>d86225e9</code> (<code>shout</code>, <code>AUTO_ORDER</code>, the CLI-less probe, <code>Saved.dead</code>, <code>sidecar()</code> stay); <code>warp.rs</code>, <code>warp_direct.rs</code>, <code>host.rs</code>, <code>providers.rs</code>, <code>secret_vault.rs</code>, <code>urnetwork.rs</code> and <code>infinite-tokens</code> did not move upstream.</li>
+          <li><b>Nothing else changed.</b> The engine zip and <code>MANIFEST.json</code> are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.9" rel="noopener">3.9.9 on GitHub</a></p>
+      </article>
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.8</h3>
@@ -264,21 +278,6 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.7" rel="noopener">3.9.7 on GitHub</a></p>
       </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.9.6</h3>
-          <span class="rel-meta">build 199 &middot; 15.0 MB &middot; 25 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>The engine moves to upstream main <code>2d43de90</code> (plugin v0.6.1).</b> Merged from the <code>f7f1fa09</code> base with zero conflicts; <code>libinfinite.so</code> is rebuilt (4&nbsp;402&nbsp;808 bytes). Stop becomes a generation and latch so a Stop pressed mid-turn cannot be lost, pending input is purged when a turn is stopped, active-session and cleanup checks fail closed, and credential and routing updates are synchronised.</li>
-          <li><b>Resuming on a fresh address compacts before it burns the new address.</b> <code>maybe_compact_before_resume</code> / <code>CompactPolicy</code> / <code>session_needs_compact</code> in <code>engine/probe.rs</code> fire when a resume hits the free limit right away: the session is compacted once per cooldown and the next resume starts on a shorter context. <code>OPENCODE_INFINITE_COMPACT_TOKENS</code> picks the policy &mdash; absent compacts any uncompacted context, a number is the minimum token count, <code>0</code> turns it off.</li>
-          <li><b>A switch for that compact, inside the app.</b> <b>+ &rarr; Ruta &rarr; Auto-compact</b> and <b>+ &rarr; Plugins y skills &rarr; OpenCode Infinite 0.6.1</b> flip the same key (<code>plugin.compact</code>, on by default). The value is written to <code>filesDir/plugin.env</code> for the next start and pushed to the running engine through the JNI action <code>set_env</code>, so toggling needs no restart.</li>
-          <li><b>Namespaces, watches and tokens hold their ground.</b> Async watch results carry a generation and stale ones are dropped, stopped turns purge their pending work, stores are quarantined rather than reset, and an unreadable token file is renamed aside and kept instead of overwritten. New upstream test <code>stop_reset.rs</code> covers the stop latch.</li>
-          <li><b>The history stops repeating the same address.</b> WARP returns the same IPv4 and IPv6 pool, and every return was logged as a new line. Now one row per address, moved to the top with a <b>&times;N</b> counter; <code>Net.rotationCount()</code> keeps the real number of changes apart from the unique addresses, old duplicates are folded at load (<code>history scrubbed</code>), and the header reads <code>N rotaciones &middot; M IPs</code>.</li>
-          <li><b>Nothing else changed.</b> <code>engine/warp.rs</code>, <code>warp_direct.rs</code>, <code>host.rs</code>, <code>lib.rs</code>, <code>providers.rs</code>, <code>secret_vault.rs</code> and <code>urnetwork.rs</code> did not move upstream; <code>net.rs</code>, <code>probe.rs</code>, <code>watch.rs</code> and <code>infinite-tokens</code> were taken byte for byte. The engine zip and manifest are unchanged, <code>targetSdk</code> stays 28, and the signing certificate is the same.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.6" rel="noopener">3.9.6 on GitHub</a></p>
-      </article>
       <p class="muted">
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
@@ -290,7 +289,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.8 (201)</span>
+    <span>DarkCode Infinite &middot; 3.9.9 (202)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
