@@ -30,7 +30,7 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.10",
+  "softwareVersion": "3.9.11",
   "fileSize": "15747902",
   "datePublished": "2026-12-27",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.10 &middot; build 203 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.11 &middot; build 204 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.10.apk</td></tr>
-          <tr><th>Version</th><td>3.9.10 &middot; build 203</td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.11.apk</td></tr>
+          <tr><th>Version</th><td>3.9.11 &middot; build 204</td></tr>
           <tr><th>Size</th><td>15.747.902 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">a3409dedc2fd33b10d9cd00017b3bfc4717d1355d5bbe90aa6f3e97ef45fd28c</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">76799c852a85e81db6d7bcccf887c5bced7f8210796fadd2ce17093e1b6b236f</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/a3409dedc2fd33b10d9cd00017b3bfc4717d1355d5bbe90aa6f3e97ef45fd28c" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.10" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/76799c852a85e81db6d7bcccf887c5bced7f8210796fadd2ce17093e1b6b236f" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.11" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>a3409dedc2fd33b10d9cd00017b3bfc4717d1355d5bbe90aa6f3e97ef45fd28c</code>
-        <button class="copy" type="button" data-copy="a3409dedc2fd33b10d9cd00017b3bfc4717d1355d5bbe90aa6f3e97ef45fd28c">Copy</button>
+        Expected <code>76799c852a85e81db6d7bcccf887c5bced7f8210796fadd2ce17093e1b6b236f</code>
+        <button class="copy" type="button" data-copy="76799c852a85e81db6d7bcccf887c5bced7f8210796fadd2ce17093e1b6b236f">Copy</button>
       </p>
     </div>
   </section>
@@ -237,6 +237,20 @@
       <h2>Release history</h2>
       <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.11</h3>
+          <span class="rel-meta">build 204 &middot; 15.0 MB &middot; 27 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>New IP reads the native reply and reconnects instead of giving up.</b> <code>Rotate.call</code> returns a <code>Call</code> that keeps the <code>new_ip</code> JSON; <code>waitForChange</code> breaks the poll the moment <code>rateLimited</code> is true, and <code>afterRateLimited</code> restores the <code>WarpReset</code> snapshot, hops the cached profile to another WARP endpoint and sends <code>switch_mode WARP</code>. A different exit lands in about two seconds; only an unchanged address shows the cooldown note, with the timing line at <code>probe=0ms</code>.</li>
+          <li><b>Endpoint hop without spending a registration.</b> <code>WarpTune.hopEndpoint</code> walks eight literal WARP edges (<code>162.159.192.1:2408</code>, <code>162.159.195.1:2408</code>, <code>162.159.193.1:2408</code>, <code>188.114.97.1:4500</code>, <code>188.114.96.1:2408</code>, <code>162.159.192.1:500</code>, <code>162.159.192.1:1701</code>, <code>162.159.192.1:4500</code>), rewriting <code>warp-direct.json</code> and <code>warp-direct.conf</code>; the index lives in prefs under <code>warp.hop</code>.</li>
+          <li><b>A refused fresh attempt now answers <code>rateLimited</code>.</b> In <code>engine/warp.rs</code> the <code>connect_builtin(true)</code> return path checks <code>registration_blocked()</code> and sets <code>ok:false, rateLimited:true</code> with the cooldown message and a <code>shout</code> line, same as the pre-check branch.</li>
+          <li><b>Automatic loop is brisker.</b> <code>Rotation.BASE_RETRY_MS</code> 45&nbsp;s &rarr; 15&nbsp;s after a rotation that changed the exit; same exit with <code>Quota.hit()</code> waits <code>min(registrationWait, 20&nbsp;s)</code> instead of five minutes; <code>Quota.GAP_MS</code> 10&nbsp;s &rarr; 5&nbsp;s so a <code>provider.free-limit</code> refusal is seen sooner.</li>
+          <li><b>Nothing else changed.</b> The engine zip and <code>MANIFEST.json</code> are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.11" rel="noopener">3.9.11 on GitHub</a></p>
+      </article>
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.10</h3>
@@ -252,20 +266,6 @@
           <li><b>Nothing else changed.</b> The engine zip and <code>MANIFEST.json</code> are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.10" rel="noopener">3.9.10 on GitHub</a></p>
-      </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.9.9</h3>
-          <span class="rel-meta">build 202 &middot; 15.0 MB &middot; 26 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>The engine moves to upstream main <code>d86225e9</code> (plugin v0.7.1).</b> Only <code>libinfinite.so</code> is rebuilt (4&nbsp;393&nbsp;336 bytes); Java, smali and the manifest are untouched.</li>
-          <li><b>Auto stops cancelling its own rotation.</b> <code>switch_mode_inner(next, cancel_active_rotation)</code> keeps Auto's route hand-offs out of the rotation cancel token; a fixed attempt budget is spent in full instead of breaking after two failures; <code>rotate_until_answer_from</code> sets <code>ok</code> only after the fresh exit answers. Under Auto, WARP's HTTP 429 cooldown is waited out up to 16 minutes (<code>WARP_COOLDOWN_WAIT_MAX_MS</code>) without spending the three automatic retries, and <code>/auto-connect</code> rotates and verifies a fresh exit.</li>
-          <li><b>A failed compaction no longer passes for a done one.</b> A failed <code>compaction</code> row no longer counts as already compacted; after <code>/compact</code> the engine classifies the result (<code>CompactOutcome</code>, <code>classify_compaction_result</code>). A compaction that hits <code>provider.free-limit</code> records the failure, the watch loop re-queues the chat and retries after 1.5&nbsp;s; other compaction failures skip auto-resume. A failed rotation no longer re-runs the request on the same limited IP.</li>
-          <li><b>Android patches carried over.</b> Three-way merge on <code>engine/mod.rs</code> with zero conflicts; <code>engine/probe.rs</code> and <code>watch.rs</code> taken byte for byte from <code>d86225e9</code> (<code>shout</code>, <code>AUTO_ORDER</code>, the CLI-less probe, <code>Saved.dead</code>, <code>sidecar()</code> stay); <code>warp.rs</code>, <code>warp_direct.rs</code>, <code>host.rs</code>, <code>providers.rs</code>, <code>secret_vault.rs</code>, <code>urnetwork.rs</code> and <code>infinite-tokens</code> did not move upstream.</li>
-          <li><b>Nothing else changed.</b> The engine zip and <code>MANIFEST.json</code> are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.9" rel="noopener">3.9.9 on GitHub</a></p>
       </article>
       <article class="rel">
         <header class="rel-head">
@@ -292,7 +292,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.10 (203)</span>
+    <span>DarkCode Infinite &middot; 3.9.11 (204)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
