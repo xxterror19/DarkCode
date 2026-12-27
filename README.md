@@ -11,8 +11,8 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.10 (build 203) |
-| Size | 15 747 902 bytes (15.0 MB) |
+| Version | 3.9.12 (build 205) |
+| Size | 15 756 094 bytes (15.0 MB) |
 | Engine | OpenCode Infinite main `06f7b994` (plugin v0.8.0), `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
@@ -88,6 +88,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.12 | 205 | `39e108a6...ffd6ff` | Fresh registration path stops killing the tunnel: `verify_tunnel_trace` with `warp_stable` off probes the live proxy with a direct `api.ipify.org` request over 127.0.0.1:18120 instead of returning `Ok(None)`, so a dead or silent edge is dropped in ~7 s and `try_profile_endpoints` walks to the next candidate (`wait_warp_proxy` + its 30 s curl shim no longer delays the rotation and tears the wireproxy down mid-registration); `try_profile_endpoints` persists the endpoint that actually carried traffic and `connect_builtin` no longer overwrites it with the hostname; `probe_warp_ip` timeouts cut to 1.5 s connect / 3 s read / 1.5 s write; `warp_reconnect` added to the JNI surface and used by `Rotate` on a 429 (`Rotate.Call` keeps the reply, `warp_reconnect` redials the cached profile without `/reg`); `Rotate` runs single-shot `rotate` instead of `new_ip` (no runaway rotation loop on `provider.free-limit`); smoke on the Honor PASS 3/3, timings 3.4 s / 3.5 s / 7.1 s |
 | 3.9.11 | 204 | `76799c85...1b6b236f` | New IP no longer stuck on 429: `Rotate.Call` keeps the `new_ip` reply, `waitForChange` breaks on `rateLimited`, `afterRateLimited` restores the snapshot, hops the cached profile to the next WARP endpoint (`WarpTune.hopEndpoint`, 8 literals, index in prefs `warp.hop`) and asks `switch_mode WARP` — a different exit in ~2 s, the cooldown note only when the address holds (`probe=0ms`); `engine/warp.rs` converts a refused `connect_builtin(true)` into `rateLimited` plus a `shout`; `Rotation` `BASE_RETRY_MS` 45 s→15 s and same-exit-with-quota capped at 20 s instead of `registrationWait`; `Quota.GAP_MS` 10 s→5 s; smali/manifest untouched, zip and manifest unchanged |
 | 3.9.10 | 203 | `a3409ded...f45fd28c` | Engine merged to upstream main 06f7b994 (plugin v0.8.0): a blocked Auto sets `auto_blocked` and keeps the saved route instead of reconnecting a dead one (cleared by a working result, a manual switch or turning Auto/fail-closed off); `auto_route_plan(preferred)` tries the saved route first and every route in `AUTO_ORDER` once, `auto_connect_preferring` / `auto_at_startup` spawn through `prepare_mode`; status notes persisted to `state_dir/recent-status.json`; `warp_live_port` / `warp_builtin_live` take the live listener on 40001 as tie-breaker after a restart, `warp_status_connected` needs a real Connected line, `should_warp_direct` rebuilt on `WarpEngineChoice`; three-way merge on `engine/mod.rs` and `engine/warp.rs` with zero conflicts, Android patches carried over; New IP reads the `new_ip` reply (`Rotate.Call`), cuts the poll on `rateLimited`, restores the snapshot and toasts the 429 cooldown instead of 40 s of polls ending in "no cambió"; engine shouts the cooldown; smali/manifest untouched, zip and manifest unchanged |
 | 3.9.9 | 202 | `78bb06db...3bb6e1c8` | Engine merged to upstream main d86225e9 (plugin v0.7.1): Auto's own route switches no longer cancel the active rotation, fixed attempt budget spent in full, `ok` only after the fresh exit answers, WARP 429 cooldown honored under Auto (up to 16 min) without spending retries, `/auto-connect` rotates and verifies under Auto; failed compaction no longer counts as compacted, compaction hitting `provider.free-limit` aborts resume and re-queues the chat for another rotation, failed rotation no longer retries on the same limited IP; Java/smali untouched, zip and manifest unchanged |
@@ -98,7 +99,6 @@ design.
 | 3.9.4 | 197 | `c21d7a8e...5849ca` | Engine merged to upstream main fcb1c40b: 429 cooldown for WARP registrations, rate-limited Auto, rotate-forever keeps retrying, rotation waits for parallel sessions; warp_direct.rs and net.rs unchanged, Java/smali untouched |
 | 3.9.3 | 196 | `13502272...e73a22` | Boot finishes after the first frame; resume redraw no longer hides the WebView; release builds ship WebView debugging off; wallpaper blur filters stripped; pollers read `textContent`; cyan accent, collapsed native bar, violet launch window |
 | 3.9.2 | 195 | `fab12484…f0c95` | Bundled git shipped as `.tgz` instead of `.apk`; same bytes, no nested-APK pattern |
-| 3.9.1 | 194 | `310bf814…41666f` | Menu translated end to end; language reaches the workspace; notifications row asks for notifications; sheet no longer stacks |
 
 Full notes for each build live in `RELEASE-NOTES-<version>.md` and on the
 [releases page](../../releases).
