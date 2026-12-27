@@ -11,12 +11,12 @@ workspace in a native window. No terminal, no root, no companion computer, no AP
 | | |
 |---|---|
 | Package | `com.morgan.infinite` |
-| Version | 3.9.9 (build 202) |
+| Version | 3.9.10 (build 203) |
 | Size | 15 747 902 bytes (15.0 MB) |
-| Engine | OpenCode Infinite main `d86225e9` (plugin v0.7.1), `aarch64-linux-android` |
+| Engine | OpenCode Infinite main `06f7b994` (plugin v0.8.0), `aarch64-linux-android` |
 | Toolchain | git 2.47.3 (Alpine, musl) bundled in the payload |
 | Platform | Android 7.0 or newer · arm64-v8a |
-| Published | 25 December 2026 |
+| Published | 27 December 2026 |
 | Price | Free |
 | Internet | Required on first launch and while working |
 
@@ -88,6 +88,7 @@ design.
 
 | Version | Build | SHA-256 (prefix) | Notes |
 |---|---|---|---|
+| 3.9.10 | 203 | `a3409ded...f45fd28c` | Engine merged to upstream main 06f7b994 (plugin v0.8.0): a blocked Auto sets `auto_blocked` and keeps the saved route instead of reconnecting a dead one (cleared by a working result, a manual switch or turning Auto/fail-closed off); `auto_route_plan(preferred)` tries the saved route first and every route in `AUTO_ORDER` once, `auto_connect_preferring` / `auto_at_startup` spawn through `prepare_mode`; status notes persisted to `state_dir/recent-status.json`; `warp_live_port` / `warp_builtin_live` take the live listener on 40001 as tie-breaker after a restart, `warp_status_connected` needs a real Connected line, `should_warp_direct` rebuilt on `WarpEngineChoice`; three-way merge on `engine/mod.rs` and `engine/warp.rs` with zero conflicts, Android patches carried over; New IP reads the `new_ip` reply (`Rotate.Call`), cuts the poll on `rateLimited`, restores the snapshot and toasts the 429 cooldown instead of 40 s of polls ending in "no cambió"; engine shouts the cooldown; smali/manifest untouched, zip and manifest unchanged |
 | 3.9.9 | 202 | `78bb06db...3bb6e1c8` | Engine merged to upstream main d86225e9 (plugin v0.7.1): Auto's own route switches no longer cancel the active rotation, fixed attempt budget spent in full, `ok` only after the fresh exit answers, WARP 429 cooldown honored under Auto (up to 16 min) without spending retries, `/auto-connect` rotates and verifies under Auto; failed compaction no longer counts as compacted, compaction hitting `provider.free-limit` aborts resume and re-queues the chat for another rotation, failed rotation no longer retries on the same limited IP; Java/smali untouched, zip and manifest unchanged |
 | 3.9.8 | 201 | `06730767...d72a830e` | Boot prep (proxy bind, WarpTune, tunnel, shim, git unpack, cache wipe) moved to the ocboot-prep worker, Boot.awaitPrep gates EngineHost.ensure, old-payload adopt off the UI thread, Shim skips the chmod fork when the file is fresh and executable; MainActivity onDestroy shutdown + Progress.detach, singleTop + widened configChanges + onNewIntent; EngineService.onTaskRemoved arms a 2 s wake-up alarm to BootReceiver (com.morgan.infinite.RESTART); libinfinite.so, zip and manifest unchanged |
 | 3.9.7 | 200 | `bee45b4d...23c8c0ee` | Engine dead-exit ledger in Rust: probe limit and the app's quota reader (etryAfterMs) mark the exit with its own window (Saved.dead, JNI mark_dead), rotation skips known-spent addresses without spending a probe, says so when the whole pool came back dead, clear_burned clears both lists; WARP pool, zip and manifest unchanged |

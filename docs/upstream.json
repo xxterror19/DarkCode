@@ -1,11 +1,11 @@
 ﻿{
     "ref":  "main",
     "projectUrl":  "https://gitlab.com/jekooo/opencode-infinite",
-    "release":  "plugin-v0.7.1",
-    "committed":  "2026-12-27T01:09:40.000+07:00",
+    "release":  "plugin-v0.8.0",
+    "committed":  "2026-12-27T22:00:18.000+07:00",
     "project":  "88367491",
-    "commit":  "d86225e93c14ac6be49cc01c64670a067b6929e6",
-    "subject":  "chore(release): publish the plugin v0.7.1 archive and notes",
-    "checkedAt":  "2026-12-26T21:43:58Z",
-    "released":  "2026-12-26T18:11:38.970Z"
+    "commit":  "06f7b9941ec6019d17418fb6c0ff65684a3eb384",
+    "subject":  "chore(release): publish plugin v0.8.0 with usage dashboard and update notes",
+    "checkedAt":  "2026-12-27T16:47:42Z",
+    "released":  "2026-12-27T15:03:32.181Z"
 }

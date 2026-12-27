@@ -1,6 +1,6 @@
 const APK_PATH = 'dl/DarkCode-Infinite.apk';
-const APK_NAME = 'DarkCode-Infinite-3.9.9.apk';
-const EXPECTED = '78bb06db11dab517eac1285f69e5197c4e9374616591c8c0f611c6953bb6e1c8';
+const APK_NAME = 'DarkCode-Infinite-3.9.10.apk';
+const EXPECTED = 'a3409dedc2fd33b10d9cd00017b3bfc4717d1355d5bbe90aa6f3e97ef45fd28c';
 
 /* The bytes behind a fixed filename go stale the moment a new build ships, and GitHub
  * Pages answers this path with Cache-Control: max-age=600. Both the fetch below and the
@@ -343,7 +343,7 @@ async function check(file) {
   resultHash.textContent = digest;
   if (digest === EXPECTED) {
     result.className = 'result ok';
-    resultVerdict.textContent = 'Match. This is the published 3.9.9 APK.';
+    resultVerdict.textContent = 'Match. This is the published 3.9.10 APK.';
   } else {
     result.className = 'result bad';
     resultVerdict.textContent = 'Mismatch. This file is not the published build.';
