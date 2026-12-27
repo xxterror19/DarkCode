@@ -30,7 +30,7 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.12",
+  "softwareVersion": "3.9.15",
   "fileSize": "15756094",
   "datePublished": "2026-12-27",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.12 &middot; build 205 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.15 &middot; build 208 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.12.apk</td></tr>
-          <tr><th>Version</th><td>3.9.12 &middot; build 205</td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.15.apk</td></tr>
+          <tr><th>Version</th><td>3.9.15 &middot; build 208</td></tr>
           <tr><th>Size</th><td>15.756.094 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">39e108a6881d57a7f2ecdcbc1d705ff6d1b5f02171c6d7bcc074606482ffd6ff</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">a8e1ec672c9e9dfa0f096ac8f6a9950655b5d729903506ad7be659ddcca7c347</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/39e108a6881d57a7f2ecdcbc1d705ff6d1b5f02171c6d7bcc074606482ffd6ff" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.12" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/a8e1ec672c9e9dfa0f096ac8f6a9950655b5d729903506ad7be659ddcca7c347" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.15" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -239,6 +239,21 @@
 
       <article class="rel">
         <header class="rel-head">
+          <h3>3.9.15</h3>
+          <span class="rel-meta">build 208 &middot; 15.0 MB &middot; 27 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>The quota probe now runs a real turn.</b> <code>Rotate.probe()</code> replaces the raw <code>gate()</code> POST that opened <code>opencode.ai:443</code> with <code>Bearer public</code>, <code>max_tokens: 1</code>, no <code>tools</code> and no <code>x-opencode-session</code> &mdash; the gateway answers <code>429 FreeUsageLimitError</code> to that shape on every address, so it said nothing about quota. The probe now creates a throwaway session on the bundled server (<code>POST /api/session</code>, title <code>IP probe</code>, model <code>deepseek-v4.1-flash-free</code>, <code>variant: default</code>), prompts <code>Reply with exactly: pong</code> through <code>/api/session/&lt;id&gt;/prompt</code>, polls <code>/api/session/&lt;id&gt;/message?limit=8</code> for up to 20&nbsp;s and deletes the session in a <code>finally</code>. Same client shape, same gates, same tunnel as a chat message.</li>
+          <li><b>Clear verdicts.</b> <code>verdictOf()</code> maps <code>free-limit</code> / <code>quota</code> / <code>rate</code> / status 429 or 403 / <code>free usage limit</code> text to <code>limit</code>, any non-empty text part on a non-user row to <code>works</code>, another error to <code>error</code>. <code>judge()</code> settles on <code>works</code>, hops on <code>limit</code>, keeps the measured exit alive on anything else.</li>
+          <li><b>Two hops, not eight.</b> <code>hopForClean()</code> walks at most <code>GATE_HOPS = 2</code> cached <code>warp_reconnect</code> hops (<code>WarpTune.hopEndpoint</code> + <code>pinEndpoint</code>) with a probe after each; when every hop still answers <code>limit</code> the exit comes back <code>Result(ip, true, null, false, refused = true)</code> and the log says <code>every exit still answers limit, keeping &lt;ip&gt; alive</code> &mdash; the tunnel stays up instead of flapping.</li>
+          <li><b><code>Result.refused</code> keeps the quota mark.</b> <code>Quota</code> is not cleared on a refused exit; the toast reads <code>Salida nueva &lt;ip&gt; en límite gratis; vuelve a probar cuando reinicie.</code></li>
+          <li><b>The hunt stops churning every 20 seconds.</b> <code>SAME_EXIT_RETRY_MS</code> is gone; <code>REFUSED_RETRY_MS = 120 000</code> doubles through <code>refusedWait(n)</code> to the 15-minute ceiling for both <code>recycled</code> and <code>refused</code>, so the route no longer leaves the proxy in <code>502</code> mid-chat.</li>
+          <li><b>Live on the Honor, 17:56 local:</b> <code>Pong315</code> from the chat &rarr; 429 (<code>provider.free-limit</code>, <code>hold=62min</code>) &rarr; rotation alone: probe <code>2a09:bac5:a6f4:197d::28a:1b</code> &rarr; <code>limit</code>, hop 1 <code>2a09:bac5:a6f4:292d::41a:c</code> &rarr; <code>limit</code>, hop 2 <code>2a09:bac5:a6f1:292d::41a:f</code> &rarr; <code>limit</code>, exit parked alive, <code>gateway-refused exit ..., next in 120s</code>. <code>libinfinite.so</code> unchanged, <code>targetSdk</code> 28, same signing certificate.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.15" rel="noopener">3.9.15 on GitHub</a></p>
+      </article>
+      <article class="rel">
+        <header class="rel-head">
           <h3>3.9.12</h3>
           <span class="rel-meta">build 205 &middot; 15.0 MB &middot; 27 December 2026</span>
         </header>
@@ -266,22 +281,6 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.11" rel="noopener">3.9.11 on GitHub</a></p>
       </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.9.10</h3>
-          <span class="rel-meta">build 203 &middot; 15.0 MB &middot; 27 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>The engine moves to upstream main <code>06f7b994</code> (plugin v0.8.0).</b> Only <code>libinfinite.so</code> is rebuilt (4&nbsp;389&nbsp;240 bytes); Java, smali and the manifest are untouched.</li>
-          <li><b>A blocked Auto now says so and stays put.</b> <code>State.auto_blocked</code> (<code>set_auto_blocked</code> / <code>auto_blocked</code>) is set when fail-closed leaves Auto with no route and cleared by a working result, a manual mode switch, turning <code>autoRoute</code> off or turning fail-closed off; the fail-closed branch keeps the current route saved instead of reconnecting a dead one.</li>
-          <li><b>Auto tries the saved route first, once each.</b> <code>auto_route_plan(preferred)</code> puts the saved route at the head of <code>AUTO_ORDER</code> and visits every route exactly once; <code>auto_connect_preferring</code> gives each route a single attempt, <code>prepare_mode</code> spawns <code>auto_at_startup</code> when Auto has a saved route.</li>
-          <li><b>Status survives a restart.</b> Recent notes are persisted to <code>state_dir/recent-status.json</code> (<code>ensure_notes_loaded</code>, <code>save_notes</code>, <code>status_note</code>, <code>format_age</code>), so the last Auto action is still there after the process comes back.</li>
-          <li><b>WARP reads the live listener.</b> <code>warp_live_port</code> / <code>warp_builtin_live</code> take port 40001 as the tie-breaker when the in-memory flag is gone after a restart; <code>warp_status_connected</code> requires a real <code>Connected</code> line, and <code>should_warp_direct</code> is rebuilt on <code>WarpEngineChoice</code> / <code>warp_engine_choice</code>.</li>
-          <li><b>Android patches carried over.</b> Three-way merge with zero conflicts on both <code>engine/mod.rs</code> and <code>engine/warp.rs</code>; <code>probe.rs</code>, <code>watch.rs</code>, <code>warp_direct.rs</code>, <code>host.rs</code>, <code>providers.rs</code>, <code>secret_vault.rs</code>, <code>urnetwork.rs</code> and <code>infinite-tokens</code> did not move upstream.</li>
-          <li><b>Nothing else changed.</b> The engine zip and <code>MANIFEST.json</code> are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.10" rel="noopener">3.9.10 on GitHub</a></p>
-      </article>
       <p class="muted">
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
@@ -293,7 +292,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.12 (205)</span>
+    <span>DarkCode Infinite &middot; 3.9.15 (208)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
