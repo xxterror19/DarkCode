@@ -30,7 +30,7 @@
   "applicationSubCategory": "Coding agent",
   "operatingSystem": "Android 7.0 or newer",
   "processorRequirements": "arm64-v8a",
-  "softwareVersion": "3.9.15",
+  "softwareVersion": "3.9.16",
   "fileSize": "15756094",
   "datePublished": "2026-12-27",
   "downloadUrl": "https://xxterror19.github.io/DarkCode/dl/DarkCode-Infinite.apk",
@@ -66,7 +66,7 @@
 
   <section class="hero">
     <div class="wrap hero-in">
-      <p class="badge"><span class="pulse"></span>3.9.15 &middot; build 208 &middot; stable</p>
+      <p class="badge"><span class="pulse"></span>3.9.16 &middot; build 209 &middot; stable</p>
       <h1>A coding agent that runs<br><em>on your phone.</em></h1>
       <p class="lede">
         DarkCode Infinite is a small Android client. The package carries the shell and nothing else;
@@ -126,15 +126,15 @@
         </p>
         <p class="note">One file, one build. The checksum and the table below come from it.</p>
         <table class="spec">
-          <tr><th>File</th><td>DarkCode-Infinite-3.9.15.apk</td></tr>
-          <tr><th>Version</th><td>3.9.15 &middot; build 208</td></tr>
+          <tr><th>File</th><td>DarkCode-Infinite-3.9.16.apk</td></tr>
+          <tr><th>Version</th><td>3.9.16 &middot; build 209</td></tr>
           <tr><th>Size</th><td>15.756.094 bytes</td></tr>
-          <tr><th>SHA-256</th><td><code class="sha">a8e1ec672c9e9dfa0f096ac8f6a9950655b5d729903506ad7be659ddcca7c347</code></td></tr>
+          <tr><th>SHA-256</th><td><code class="sha">e9289de13e911d18a0ddb8e345796c57ab0288d0ca949456ebc34411e5a43286</code></td></tr>
           <tr><th>Signature</th><td><code>51b364ace84452d672f4a659889b47319cb6c9c30ccf6565f217f5db2d44b995</code></td></tr>
         </table>
         <p class="vt">
-          <a href="https://www.virustotal.com/gui/file/a8e1ec672c9e9dfa0f096ac8f6a9950655b5d729903506ad7be659ddcca7c347" rel="noopener">VirusTotal report</a>
-          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.15" rel="noopener">Release notes</a>
+          <a href="https://www.virustotal.com/gui/file/e9289de13e911d18a0ddb8e345796c57ab0288d0ca949456ebc34411e5a43286" rel="noopener">VirusTotal report</a>
+          <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.16" rel="noopener">Release notes</a>
         </p>
       </div>
       <aside class="scan">
@@ -226,8 +226,8 @@
       </div>
 
       <p class="expected">
-        Expected <code>39e108a6881d57a7f2ecdcbc1d705ff6d1b5f02171c6d7bcc074606482ffd6ff</code>
-        <button class="copy" type="button" data-copy="39e108a6881d57a7f2ecdcbc1d705ff6d1b5f02171c6d7bcc074606482ffd6ff">Copy</button>
+        Expected <code>e9289de13e911d18a0ddb8e345796c57ab0288d0ca949456ebc34411e5a43286</code>
+        <button class="copy" type="button" data-copy="e9289de13e911d18a0ddb8e345796c57ab0288d0ca949456ebc34411e5a43286">Copy</button>
       </p>
     </div>
   </section>
@@ -237,6 +237,19 @@
       <h2>Release history</h2>
       <p class="muted">The last three builds. Everything older stays on GitHub with its own notes.</p>
 
+      <article class="rel">
+        <header class="rel-head">
+          <h3>3.9.16</h3>
+          <span class="rel-meta">build 209 &middot; 15.0 MB &middot; 28 December 2026</span>
+        </header>
+        <ul class="log">
+          <li><b>A working exit clears the quota mark and the hunt keeps a steady pace.</b> When <code>Rotate.probe()</code> answers <code>works</code>, <code>judge()</code> and <code>hopForClean()</code> call <code>Quota.clear()</code> before settling, so the address that just served a real turn is no longer held as limited.</li>
+          <li><b>A refused exit takes the mark instead of clearing it.</b> <code>Quota.mark(ip)</code> pins the 60-minute hold to the address the gateway answered 429 for; <code>Rotation</code> calls it on <code>r.refused</code> and records the exit as <code>last</code>, so <code>Quota.hit()</code> keeps reading the refusal and the loop keeps hunting instead of stopping until the next chat failure.</li>
+          <li><b>Backoff capped at five minutes while the gateway still refuses.</b> <code>refusedWait(n)</code> doubles <code>REFUSED_RETRY_MS = 120 000</code> only up to <code>REFUSED_CEILING_MS = 300 000</code> (was the 15-minute registration ceiling), so the hunt checks the free window every five minutes instead of sleeping for fifteen.</li>
+          <li><b>Live on the Honor, 14:00 UTC:</b> after <code>Pong316</code> &rarr; 429, the fresh exit <code>2a09:bac1:7940:18::11:232</code> answered <code>limit</code>, hop 1 <code>2a09:bac5:d3d3:323c::501:3a</code> answered <code>works</code> in 12.3&nbsp;s, <code>Quota.clear()</code> ran, and <code>Pong318</code> from the chat got a real reply: <b>&ldquo;DarkCode: rail&rsquo;s clear, shop hum steady. pong, pong, pong &mdash; 316, 316, 318 back at you. what&rsquo;s the order?&rdquo;</b> on <code>deepseek-v4.1-flash-free</code>, <code>finish: stop</code>, 39 output tokens. <code>libinfinite.so</code> unchanged.</li>
+        </ul>
+        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.16" rel="noopener">3.9.16 on GitHub</a></p>
+      </article>
       <article class="rel">
         <header class="rel-head">
           <h3>3.9.15</h3>
@@ -267,20 +280,6 @@
         </ul>
         <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.12" rel="noopener">3.9.12 on GitHub</a></p>
       </article>
-      <article class="rel">
-        <header class="rel-head">
-          <h3>3.9.11</h3>
-          <span class="rel-meta">build 204 &middot; 15.0 MB &middot; 27 December 2026</span>
-        </header>
-        <ul class="log">
-          <li><b>New IP reads the native reply and reconnects instead of giving up.</b> <code>Rotate.call</code> returns a <code>Call</code> that keeps the <code>new_ip</code> JSON; <code>waitForChange</code> breaks the poll the moment <code>rateLimited</code> is true, and <code>afterRateLimited</code> restores the <code>WarpReset</code> snapshot, hops the cached profile to another WARP endpoint and sends <code>switch_mode WARP</code>. A different exit lands in about two seconds; only an unchanged address shows the cooldown note, with the timing line at <code>probe=0ms</code>.</li>
-          <li><b>Endpoint hop without spending a registration.</b> <code>WarpTune.hopEndpoint</code> walks eight literal WARP edges (<code>162.159.192.1:2408</code>, <code>162.159.195.1:2408</code>, <code>162.159.193.1:2408</code>, <code>188.114.97.1:4500</code>, <code>188.114.96.1:2408</code>, <code>162.159.192.1:500</code>, <code>162.159.192.1:1701</code>, <code>162.159.192.1:4500</code>), rewriting <code>warp-direct.json</code> and <code>warp-direct.conf</code>; the index lives in prefs under <code>warp.hop</code>.</li>
-          <li><b>A refused fresh attempt now answers <code>rateLimited</code>.</b> In <code>engine/warp.rs</code> the <code>connect_builtin(true)</code> return path checks <code>registration_blocked()</code> and sets <code>ok:false, rateLimited:true</code> with the cooldown message and a <code>shout</code> line, same as the pre-check branch.</li>
-          <li><b>Automatic loop is brisker.</b> <code>Rotation.BASE_RETRY_MS</code> 45&nbsp;s &rarr; 15&nbsp;s after a rotation that changed the exit; same exit with <code>Quota.hit()</code> waits <code>min(registrationWait, 20&nbsp;s)</code> instead of five minutes; <code>Quota.GAP_MS</code> 10&nbsp;s &rarr; 5&nbsp;s so a <code>provider.free-limit</code> refusal is seen sooner.</li>
-          <li><b>Nothing else changed.</b> The engine zip and <code>MANIFEST.json</code> are unchanged, <code>targetSdk</code> stays 28, same signing certificate.</li>
-        </ul>
-        <p class="more">Full notes: <a href="https://github.com/xxterror19/DarkCode/releases/tag/v3.9.11" rel="noopener">3.9.11 on GitHub</a></p>
-      </article>
       <p class="muted">
         Earlier builds: <a href="https://github.com/xxterror19/DarkCode/releases" rel="noopener">all releases</a>.
       </p>
@@ -292,7 +291,7 @@
 
 <footer class="foot">
   <div class="wrap foot-in">
-    <span>DarkCode Infinite &middot; 3.9.15 (208)</span>
+    <span>DarkCode Infinite &middot; 3.9.16 (209)</span>
     <span class="foot-mid">Static page: HTML, CSS and JavaScript. No trackers.</span>
     <span><a href="https://github.com/xxterror19/DarkCode" rel="noopener">Source and releases</a></span>
   </div>
