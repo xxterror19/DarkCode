@@ -1,11 +1,11 @@
 ﻿{
     "ref":  "main",
     "projectUrl":  "https://gitlab.com/jekooo/opencode-infinite",
-    "release":  "plugin-v0.8.0",
-    "committed":  "2026-12-27T22:00:18.000+07:00",
+    "release":  "plugin-v0.9.1",
+    "committed":  "2026-12-29T19:10:02.000+01:00",
     "project":  "88367491",
-    "commit":  "06f7b9941ec6019d17418fb6c0ff65684a3eb384",
-    "subject":  "chore(release): publish plugin v0.8.0 with usage dashboard and update notes",
-    "checkedAt":  "2026-12-27T16:47:42Z",
-    "released":  "2026-12-27T15:03:32.181Z"
+    "commit":  "b931b4b7e396c642949603f863bb8747cd89574f",
+    "subject":  "fix(infinite-core): resolve repo agents/ dir when vendored under plugin/sidecar",
+    "checkedAt":  "2026-12-30T20:16:40Z",
+    "released":  "2026-12-29T13:19:12.191Z"
 }
